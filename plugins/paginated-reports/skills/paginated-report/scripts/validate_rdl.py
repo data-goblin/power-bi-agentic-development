@@ -336,7 +336,8 @@ class Report:
         self, expr, scope, where, datasets, params, items, report, case_hint
     ) -> None:
         strings = {m.group(1).replace('""', '"') for m in QUOTED_RE.finditer(expr)}
-        for m in COLLECTION_RE.finditer(QUOTED_RE.sub('""', expr)):
+        expr = QUOTED_RE.sub('""', expr)
+        for m in COLLECTION_RE.finditer(expr):
             if m.group(1) not in KNOWN_COLLECTIONS:
                 self.warn(
                     f"{m.group(1)}!{m.group(2)} in {where}: {m.group(1)} is not an RDL collection "
