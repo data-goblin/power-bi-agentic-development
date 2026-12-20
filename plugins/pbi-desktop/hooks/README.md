@@ -1,6 +1,6 @@
 # pbi-desktop hooks
 
-Windows only. Power BI Desktop and its local Analysis Services engine exist only on Windows, so on Linux and macOS these hooks are off. They say so: a SessionStart message names the missing piece (not Windows, or `te` not on PATH). When everything is on the hook is silent.
+Windows only. Power BI Desktop and its local Analysis Services engine exist only on Windows, so on Linux and macOS these hooks are off. They say so: a SessionStart message names the missing piece (not Windows, or no `te`). When everything is on the hook is silent. When `te` on PATH is a self-updating wrapper, the hook calls the binary it manages and skips the wrapper; with no managed binary yet, the check is off.
 
 ## What runs
 
