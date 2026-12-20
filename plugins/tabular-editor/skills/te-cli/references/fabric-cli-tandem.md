@@ -97,7 +97,7 @@ WS_ID=$(fab get "Production.Workspace" -q "id" | tr -d '"')
 MODEL_ID=$(fab get "Production.Workspace/Sales Model.SemanticModel" -q "id" | tr -d '"')
 
 fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes" -X post -i '{"type":"Full"}'
-fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes?\$top=1" -q "value[0].{status:status,started:startTime}"
+fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes?\$top=1" -q "text.value[0].{status:status,started:startTime}"
 ```
 
 `fab get -q "id"` returns a quoted JSON string; always pipe through `tr -d '"'` or the GUID carries literal quotes that break URL construction. `te refresh --type full -s ws -d model --execute --force` also triggers a refresh over XMLA and blocks until it completes (without `--execute` it only prints the refresh TMSL; `--execute` alone asks for confirmation, so unattended runs need `--force`; `--output-format json` adds per-table `progress` and, with `vertipaqOnRefresh` enabled, `vertipaq` arrays); use `fab api` when the GUIDs are already in scope or when XMLA refresh is not available. The REST refresh is async; the `?$top=1` check is a sanity probe, not a completion wait.
@@ -137,18 +137,18 @@ te bpa run --fail-on error --ci vsts --non-interactive -m ./dev-export/Sales.Sem
 # Optional: emit the TMSL a direct XMLA deploy WOULD run, as an audit artifact (dry run is the default; nothing executes)
 te deploy -m ./dev-export/Sales.SemanticModel/definition --target-server "Dev" --target-database "Sales" > ./audit/deploy.tmsl
 
-PIPELINE_ID=$(fab api "deploymentPipelines" -q "value[?displayName=='Sales Pipeline'].id | [0]" | tr -d '"')
-DEV_STAGE=$(fab api "deploymentPipelines/$PIPELINE_ID/stages" -q "value[?order==\`0\`].id | [0]" | tr -d '"')
-TEST_STAGE=$(fab api "deploymentPipelines/$PIPELINE_ID/stages" -q "value[?order==\`1\`].id | [0]" | tr -d '"')
+PIPELINE_ID=$(fab api "deploymentPipelines" -q "text.value[?displayName=='Sales Pipeline'].id | [0]" | tr -d '"')
+DEV_STAGE=$(fab api "deploymentPipelines/$PIPELINE_ID/stages" -q "text.value[?order==\`0\`].id | [0]" | tr -d '"')
+TEST_STAGE=$(fab api "deploymentPipelines/$PIPELINE_ID/stages" -q "text.value[?order==\`1\`].id | [0]" | tr -d '"')
 
 # Promote; capture the LRO id from the response header
 fab api -X post "deploymentPipelines/$PIPELINE_ID/deploy" \
   -i "{\"sourceStageId\":\"$DEV_STAGE\",\"targetStageId\":\"$TEST_STAGE\",\"note\":\"BPA-gated\"}" \
   --show_headers
 
-# Poll the LRO to completion
-until s=$(fab api "operations/$OPERATION_ID" -q "status" | tr -d '"'); [ "$s" = "Succeeded" ] || [ "$s" = "Failed" ]; do sleep 30; done
 ```
+
+Set `OPERATION_ID` from the response header. Poll `fab api "operations/$OPERATION_ID" -q "text.status"` using the server retry interval. Continue only on `Succeeded`.
 
 The TMSL audit artifact describes a direct XMLA deploy from the local source, not what the pipeline promotion will do; treat it as a reference, not a contract. The dry run still connects read-only to the target to decide between create and alter, so the target must be reachable; informational output goes to stderr, so the redirected file holds only the script. Capture `OPERATION_ID` from the `x-ms-operation-id` header immediately; it is not reliably retrievable later. Pipelines copy definitions only; refresh separately (workflow 5).
 
@@ -161,13 +161,16 @@ WS_ID=$(fab get "Test.Workspace" -q "id" | tr -d '"')
 MODEL_ID=$(fab get "Test.Workspace/Sales.SemanticModel" -q "id" | tr -d '"')
 fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes" -X post -i '{"type":"Full"}'
 
-# Wait for the async refresh before asserting (the REST refresh has no blocking wait; poll in a loop)
-until s=$(fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes?\$top=1" -q "value[0].status" | tr -d '"'); [ "$s" = "Completed" ] || [ "$s" = "Failed" ]; do sleep 30; done
-
-te test run --suite ./.te-tests/ --ci vsts --trx test-results.trx --non-interactive -s "Test Workspace" -d "Sales"
+fab api -A powerbi "groups/$WS_ID/datasets/$MODEL_ID/refreshes?\$top=1" -q "text.value[0].{id:requestId,status:status}"
 ```
 
-Do not run `te test run` before the refresh finishes; stale or empty data causes false failures. `te refresh --type full --execute --force -s "Test Workspace" -d "Sales"` is the XMLA alternative and returns only when the refresh is done, so it needs no polling loop. `te test run` needs a `.te-tests/` suite; scaffold one first with `te test init --example`. In CI, set `AZURE_CLIENT_ID`/`AZURE_CLIENT_SECRET`/`AZURE_TENANT_ID` and pass `--auth env`. Under `--output-format json`, `te test run` emits the same findings envelope as `te validate` and `te bpa run` (`summary` plus `findings[]`, with `TEST_FAIL` / `TEST_ERROR` codes) alongside `suites` and `testSummary`.
+Confirm that the status belongs to this refresh. Wait for `Completed` before testing. Stop on failure or timeout.
+
+```bash
+te test run --suite ./.te-tests/ --ci vsts --trx test-results.trx --non-interactive -s "Test" -d "Sales"
+```
+
+Do not run `te test run` before the refresh finishes; stale or empty data causes false failures. `te refresh --type full --execute --force -s "Test" -d "Sales"` is the XMLA alternative and returns only when the refresh is done, so it needs no polling loop. `te test run` needs a `.te-tests/` suite; scaffold one first with `te test init --example`. In CI, set `AZURE_CLIENT_ID`/`AZURE_CLIENT_SECRET`/`AZURE_TENANT_ID` and pass `--auth env`. Under `--output-format json`, `te test run` emits the same findings envelope as `te validate` and `te bpa run` (`summary` plus `findings[]`, with `TEST_FAIL` / `TEST_ERROR` codes) alongside `suites` and `testSummary`.
 
 ## 6. Governance: enumerate with `fab`, audit with `te`
 
@@ -176,7 +179,7 @@ Discovery only comes from `fab`; `te` has no workspace or item listing surface. 
 ```bash
 # Enumerate semantic models across all visible workspaces
 fab find '' -P type=SemanticModel -l --output_format json > /tmp/models.json
-jq -r '.[] | "\(.workspace)/\(.name)"' /tmp/models.json
+jq -r '.result.data[] | "\(.workspace)/\(.name)"' /tmp/models.json
 
 # Per model: export, then analyze locally
 mkdir -p /tmp/audit

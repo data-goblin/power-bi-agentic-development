@@ -72,7 +72,7 @@ te test run --suite ./suites/revenue --output-format json   # machine-readable, 
 te test use ./suites/revenue                # session-scoped active suite (interactive work); bare `te test use` clears it
 ```
 
-`te test run` flags: `--suite <dir>`, `--tag <tag>`, `--fail-on error|warning` (default `error`), `--ci vsts|github`, `--trx <path>`. It exits `1` when any test fails at or above the threshold, which is what makes it a pipeline gate. Suites are validated before any connection is made: a suite that fails validation (a missing `query_file`, a test with no `expect`) also exits `1` without running anything, so a broken YAML file cannot pass as "no tests ran".
+Use `te test run --suite <dir> --tag <tag>` to select tests. For CI, add `--ci github` or `--ci vsts` and `--trx <path>`. Invalid suites (missing `query_file` or `expect`) fail before connecting. The BPA failure threshold does not apply to test runs.
 
 ### JSON output
 

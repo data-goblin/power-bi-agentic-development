@@ -1,6 +1,6 @@
 ---
 name: bpa-rules
-description: Write, debug and run Best Practice Analyzer rules for Tabular Editor and the te CLI. Use when asked to create or fix a BPA rule, when a rule expression errors (No property or field exists) or catches nothing, for Dynamic LINQ expressions and FixExpression, rule files and model-embedded rules, te bpa run results, or BPA in CI.
+description: Author or debug Tabular Editor Best Practice Analyzer rules. Use for Dynamic LINQ, Scope, FixExpression, rule precedence, ruleErrors and CI thresholds.
 ---
 
 # BPA rules
@@ -15,16 +15,14 @@ A rule is JSON: an `Expression` (Dynamic LINQ, not C#) that is true for each vio
 - Severity: 1 information, 2 warning, 3 or higher error. It is ignored in the TE3 UI and drives the exit code only in the CLI (`te bpa run --fail-on error`, the default, exits 1)
 - `FixExpression` runs through `te bpa run --fix --save`; keep it to a safe property assignment and check the diff before saving
 - LF line endings, `_comment` keys and `"FixExpression": null` all load and evaluate in `te` (tested on 0.8.1.1), so ignore older advice that rule files need CRLF
-- Do not run a questionnaire. Read the model (`te list`, `te get <path> --properties`), read the existing rules (`te bpa rules list --model <model>`), propose rules, write them, run them. Ask only for a choice the model cannot answer, such as which severity fails the build
+- Inspect the target with `te get <path> --properties` and compare existing rules with `te bpa rules list --model <model>`.
 
 ## Commands
 
 ```bash
-te bpa rules list --model <model>                 rules from all sources with status
 te bpa rules add MY_RULE --name "..." --scope Measure --expression "IsHidden" --category Naming --severity 2
-te bpa run --model <model> --fail-on error --ci github     CI gate
-te bpa run --model <model> --fix --save           apply FixExpressions
-te bpa rules ignore | disable | set | remove      manage rules (see --help)
+te bpa run --model <model> --fail-on error --ci github
+te bpa run --model <model> --fix
 ```
 
 ## Where rules come from

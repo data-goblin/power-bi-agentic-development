@@ -119,7 +119,7 @@ te refresh --partition "Sales.2024" --type full -s ws -d model --execute --force
 
 ```bash
 te deps --unused --hidden --model ./model                               # discover candidates (also: te get --unused --hidden)
-te remove Sales/UnusedMeasure --dry-run --model ./model                 # confirm impact
+te remove Sales/UnusedMeasure --model ./model                 # confirm impact
 te remove Sales/UnusedMeasure --if-exists --model ./model --save        # idempotent removal
 ```
 

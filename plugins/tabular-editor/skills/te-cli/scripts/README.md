@@ -19,21 +19,21 @@ PowerShell examples:
 ```powershell
 $env:TE_AI_ACTION = "get"
 $env:TE_AI_TARGET = "both"
-te script -S scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --output-format json
+te script --file scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --output-format json
 
 $env:TE_AI_ACTION = "set"
 $env:TE_AI_TARGET = "instructions"
 $env:TE_AI_INPUT_FILE = "./instructions.md"
-te script -S scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
+te script --file scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
 
 $env:TE_AI_ACTION = "set"
 $env:TE_AI_TARGET = "schema"
 $env:TE_AI_INPUT_FILE = "./schema.json"
-te script -S scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
+te script --file scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
 
 $env:TE_AI_ACTION = "delete"
 $env:TE_AI_TARGET = "schema"
-te script -S scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
+te script --file scripts/manage-ai-metadata.csx -m ./Model.SemanticModel --save
 ```
 
 In bash/zsh, set the same variables inline, for example

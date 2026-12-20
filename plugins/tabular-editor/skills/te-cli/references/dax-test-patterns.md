@@ -2,29 +2,7 @@
 
 Companion to `testing.md`, which covers the `.test.yaml` format and the `te test` commands. This file covers what to test. Every pattern here passed `te test run` against a deployed Power BI model (te 0.8.1, November 2026). Replace the table, column and measure names with the ones in your model.
 
-## Contents
-
-- Measure contracts
-- Contract patterns
-- Integrity and schema patterns
-- Considerations
-- Suite layout and CI
-- Sources
-
-## Measure contracts
-
-A measure contract is a set of properties that must stay true for every filter context, independent of the data. The term is not an established standard; it is the most useful way to decide what to test. Contracts survive data refreshes, so they run on every deploy. Exact values do not survive a refresh, so use them only for reconciliation against a figure finance has signed off.
-
-For each important measure, write down:
-
-- Additivity: is the total the sum of its parts on each dimension? (No for distinct counts, ratios and semi-additive balances)
-- Time shift: does the prior-year measure for year N equal the base measure for year N-1?
-- Blank behavior: is the result BLANK, not 0, where there is no data? A 0 makes empty rows show in visuals
-- Safe division: does a ratio return BLANK, not an error, when the denominator is blank or 0?
-- Sign and bounds: can the value be negative? Must a percentage stay between 0 and 1?
-- Never errors: does the measure evaluate for every member of every dimension a report slices by?
-
-Each answer becomes one test. Tag them `contract`.
+Use the `contract` tag for assertions that survive data refresh. Reserve exact values for reconciliation against an agreed baseline.
 
 Read each measure with `te get "Table/Measure" -p Expression` before you write its contract. In a test run that skipped this step, 8 of 42 generated tests failed although the measures were correct:
 

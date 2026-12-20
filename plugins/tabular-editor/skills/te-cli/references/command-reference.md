@@ -1,23 +1,6 @@
 # `te` command reference
 
-Full command surface for the `te` CLI. Companion to the te-cli skill (SKILL.md). Configuration keys, CI/CD, output formats, and environment variables live in config-cicd-env.md. `te <command> --help` is authoritative for flags; this file is the curated map.
-
-## Installation
-
-Download from https://tabulareditor.com (signed in with a TE account), or pull the archive from the public CDN (no auth; useful for scripted installs and CI): `https://cdn.tabulareditor.com/files/latest/cli/<archive>`. The CDN serves GET only; HEAD requests return 404, so probe with a ranged GET if you must check availability. Single self-contained binary; no .NET / runtime install needed.
-
-| Platform | Archive | Install location (suggested) |
-|---|---|---|
-| Windows x64 / ARM64 | `te-win-x64.zip` / `te-win-arm64.zip` | `%LOCALAPPDATA%\Programs\te` |
-| macOS Intel / Apple Silicon | `te-osx-x64.tar.gz` / `te-osx-arm64.tar.gz` | `~/.local/bin` |
-| Linux x64 / ARM64 | `te-linux-x64.tar.gz` / `te-linux-arm64.tar.gz` | `~/.local/bin` |
-
-```bash
-curl -fsSL "https://cdn.tabulareditor.com/files/latest/cli/te-linux-x64.tar.gz" | tar xz -C ~/.local/bin te
-chmod +x ~/.local/bin/te
-```
-
-Add the install dir to `PATH`. On macOS the binary is signed and notarized; allow first-run network access so Gatekeeper can fetch the ticket. Update by overwriting the binary; config and credentials persist. `latest` is the only published channel during preview; there is no version-pinned URL, so cache or commit the binary if a pipeline needs reproducible builds. No license is required during preview.
+See [installation](get-te-cli.md) and [CI and environment settings](config-cicd-env.md). Confirm flags with `te <command> --help`.
 
 **Shell completion** (`bash`, `zsh`, `powershell` (alias `pwsh`), `fish`):
 ```bash
@@ -37,8 +20,8 @@ Backed by Azure Identity's full credential chain. `--auth` is a global option (e
 |---|---|---|
 | Automatic | `--auth auto` (default) | Tries env credentials, then cached login, then browser |
 | Interactive browser | `--auth interactive` | Local dev |
-| Service principal (secret) | `--auth spn -u <appId> -p <secret> -t <tenant>` | Avoid secrets on the cmd line; `-p -` reads stdin |
-| Service principal (cert) | `--auth spn -u <appId> -t <tenant> --certificate <path>` | Cert-based CI |
+| Service principal (secret) | `te auth login -u <appId> -p - -t <tenant>` | Avoid secrets on the cmd line; `-p -` reads stdin |
+| Service principal (cert) | `te auth login -u <appId> -t <tenant> --certificate <path>` | Cert-based CI |
 | Environment vars | `--auth env` (reads `AZURE_CLIENT_ID/SECRET/TENANT_ID`) | **Preferred for CI** |
 | Managed identity | `--auth managed-identity` | Azure-hosted runners |
 
@@ -171,14 +154,14 @@ Model resolution order: `--recent` → `--local` → `-s/-d` → `--model` → a
 | Command | Purpose | Key flags |
 |---|---|---|
 | `te save-as` (alias `save`) | Re-serialize / convert / write back | `-o, --output-path <path>` (omit = write back to source), `--serialization tmdl\|bim\|database.json\|pbip` (`bim` accepts `tmsl`; with `-o` inferred from the path), `--force`, `--skip-bpa`, `--fix-bpa`, `--bpa-rules <file>` (repeatable), `--skip-validation`, `--supporting-files` |
-| `te init [path]` | Create empty model (path optional; falls back to `--model`) | `--compatibility-mode PowerBI\|AnalysisServices` (default `PowerBI`), `--compatibility-level <int>` (alias `--compat`; default 1705 PowerBI / 1500 AS), `--name`, `--serialization` (default `tmdl`), `--force` |
+| `te init [path]` | Create empty model (path optional; falls back to `--model`) | `--compatibility-mode PowerBI\|AnalysisServices` (default `PowerBI`), `--compatibility-level <int>` (alias `--compat`; default 1706 PowerBI / 1500 AS), `--name`, `--serialization` (default `tmdl`), `--force` |
 
 ```bash
 te save-as --model ./model.bim -o ./tmdl-out                     # convert BIM → TMDL
 te save-as --model ./model.bim                                   # re-serialize in place (normalize)
 te save-as -o ./project --serialization pbip --supporting-files
 te save-as -o ./out -s ws -d model --skip-validation             # fast download of a remote model
-te init ./my-model                                               # PowerBI mode, TMDL, compat 1705
+te init ./my-model                                               # PowerBI mode, TMDL, compat 1706
 te init ./my-model --compatibility-mode AnalysisServices         # AS mode, compat 1500
 te init ./my-model --serialization bim                           # single-file .bim
 te --model ./new.bim init                                        # path via global --model
@@ -194,7 +177,7 @@ All mutating commands (`set`, `add`, `remove`, `move`, `script`, `macro run`, `b
 |---|---|---|
 | `te set <path> [Name=Value ...]` | Set properties / format / sync schema | `-p, --property Name=Value` (repeatable; bare `Name=Value` after the path also works; everything after the first `=` is the value; `Name=-` reads stdin verbatim, one assignment only; `Name=` sets an empty string; `Name=null` clears any property that can hold nothing, strings included), `--unset <Name>` (repeatable; the spelled-out form of `Name=null`; numbers, booleans and enums are refused), `--format <Property>` (repeatable; DAX or M detected; `--long`, `--no-space-after-function` only with `--format` on DAX; `--semicolons` is **refused** with `--format`, stored DAX is always comma-separated), `--update-schema [--drop-removed-columns] [--data-source <name>]` with the schema-source flags, `-t <kind>`, `--save`, `--save-to`, `--serialization`, `--force`, `--stat\|--name-only\|--diff` |
 | `te add <path>` | Add object | `-t <type>` (`Table`, `CalculatedTable`, `CalcGroup`, `Measure`, `CalculatedColumn`, `DataColumn`, `Hierarchy`, `Level`, `Calendar`, `CalcItem`, `KPI`, `Partition`, `MPartition`, `EntityPartition`, `PolicyRangePartition`, `Expression`, `Function`, `Perspective`, `Culture`, `ProviderDataSource`, `StructuredDataSource`, `Role`, `TablePermission`, `Member`), `-p Name=Value` (repeatable; expression as `-p Expression=...` or `--file <path>` or `-p Expression=-`), `--if-not-exists`, `--save`. Tables: `--mode import\|directquery\|dual\|directlake`, `--source-table schema.table`, `--query "SELECT ..."`, `--data-source <name>`, `--source sql\|lakehouse\|warehouse`, `--endpoint`, `--connection-string`, `--source-database`, `--columns "Id:Int64,Name:String"`, `--partition-expression "<M>"`, `--source-type m\|query\|calculated` |
-| `te remove <path>` (alias `rm`) | Remove object | `--force` (skip dependents check), `--if-exists`, `--dry-run`, `-t <kind>`, `--save` |
+| `te remove <path>` (alias `rm`) | Remove object | `--force` (skip dependents check), `--if-exists`, `-t <kind>`, `--save` |
 | `te move <src> <dst>` (aliases `mv`, `rename`) | Move/rename | `-t <kind>`, `--save` |
 
 ```bash
@@ -223,7 +206,7 @@ te add Roles/Reader -t Role --save
 te add "Roles/Reader/Members/CONTOSO\jdoe" -t Member --save
 te add "Roles/Reader/TablePermissions/Sales" -t TablePermission -p FilterExpression="[Region] = \"EU\"" --save
 te remove Sales/OldMeasure --if-exists --save
-te remove Sales/Revenue --dry-run                                               # lists dependents, changes nothing
+te remove Sales/Revenue                                               # lists dependents, changes nothing
 te move Sales/Revenue Finance/Revenue --save                                    # cross-table move
 te move Sales/Date Sales/CalendarDate -t Hierarchy --save                       # disambiguate from the column
 te move "Sales/Partitions/Old" "Sales/Partitions/New" --save
@@ -397,7 +380,7 @@ Suite authoring (`.test.yaml`, assertions, tolerance, matrix expansion) is in te
 
 | Command | Purpose | Key flags |
 |---|---|---|
-| `te test run` | Run DAX assertion tests | `--suite <path>` (default `.te-tests/`), `--tag <tag>`, `--fail-on error\|warning`, `--ci`, `--trx <file>`. Suites are validated before connecting; JSON is the findings envelope with `suites`, `invalidSuites`, `testSummary` |
+| `te test run` | Run DAX assertion tests | `--suite <path>` (default `.te-tests/`), `--tag <tag>`, `--ci`, `--trx <file>`. Suites are validated before connecting; JSON is the findings envelope with `suites`, `invalidSuites`, `testSummary` |
 | `te test init` | Scaffold suite | `--path <dir>`, `--example`, `--from-model` |
 | `te test spec` | Print the test file format reference | n/a |
 | `te test use [suite]` | Activate suite for the session; no arg clears | n/a |
@@ -421,7 +404,7 @@ Covered above; full synopsis:
 
 ```
 te connect [<server> [<database>]] [--local] [-w/--workspace <path-or-server-db>] [--workspace-format tmdl|bim|database.json] [--workspace-auth <method>] [--force] [-p/--profile <name>] [--clear]
-te auth login [-u <appId>] [-p <secret>|-] [-t <tenant>] [-I/--identity] [--certificate <path>] [--certificate-password <pw>]
+te auth login [-u <appId>] [-p -] [-t <tenant>] [-I/--identity] [--certificate <path>] [--certificate-password <pw>]
 te auth status | te auth logout
 te profile {set|show|list|remove} <name> [...]
 te session [show | list | clear | prune [--all] [--dry-run]]

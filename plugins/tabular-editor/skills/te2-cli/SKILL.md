@@ -1,6 +1,6 @@
 ---
 name: te2-cli
-description: Tabular Editor 2 command line (TabularEditor.exe) for existing Windows pipelines. Use only when the user runs or maintains TabularEditor.exe with TE2 flags such as -D, -S, -A, -B, -TMDL, -O, -C, -V, -G, -T, or wants to port such a pipeline to the cross-platform te CLI. For any new work, the te-cli skill applies.
+description: Maintain or port a legacy Windows TabularEditor.exe pipeline. Use for TE2 flags, context-dependent switch meanings, TE_COMPAT and te util migrate.
 ---
 
 # Tabular Editor 2 command line
@@ -29,4 +29,4 @@ te util migrate --output-format json
 
 `te` accepts TE2 syntax when `TE_COMPAT=te2` is set, the binary is renamed `te2`, or the first argument is not a `te` command and a TE2 flag is present (per the upstream te-cli migration notes; not run here). Convert one flag group at a time (`-A` to `te bpa run`, `-D` to `te deploy --execute --force`, `-V` and `-G` to `--ci`), run `te validate` on the model after each step, then add `--non-interactive` everywhere.
 
-See the te-cli skill for the command set and `references/te2-migration.md` there for the upstream table.
+Check [compatibility differences](../te-cli/references/te2-migration.md) before switching a production pipeline.
