@@ -516,16 +516,13 @@ function webUrl(ex: Explorer, n: TreeNode): string {
 
 type Since = { ms: number; mark: string; os: 'linux' | 'darwin' | 'win32' }
 
-let markId = 0
-
 async function sinceNow($: EngineInterface, watch: boolean): Promise<Since> {
   const ms = await $.clock.now()
   if (!watch) return { ms, mark: '', os: 'linux' }
   const os = await osName($)
   if (os !== 'darwin') return { ms, mark: '', os }
-  const mark = `${((await $.env.get('TMPDIR')) || '/tmp').replace(/\/+$/, '')}/${PANE}-${await $.session.id()}-${++markId}.mark`
   try {
-    await $.process.run(['touch', mark], { timeoutMs: 3_000 })
+    const mark = (await $.process.run(['mktemp', '-t', PANE], { timeoutMs: 3_000 })).stdout.trim()
     return { ms, mark, os }
   } catch {
     return { ms, mark: '', os }

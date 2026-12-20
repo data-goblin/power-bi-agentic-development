@@ -308,7 +308,6 @@ type Since = { ms: number; mark: string; os: 'linux' | 'darwin' | 'win32' }
 type Job = { since: Since; usedCli: boolean; deploy: boolean; deployDir: string; busy: boolean }
 
 let platform: Promise<'linux' | 'darwin' | 'win32'> | null = null
-let markId = 0
 let home = ''
 
 function osName($: EngineInterface): Promise<'linux' | 'darwin' | 'win32'> {
@@ -337,9 +336,8 @@ async function sinceNow($: EngineInterface, watch: boolean): Promise<Since> {
   if (!watch) return { ms, mark: '', os: 'linux' }
   const os = await osName($)
   if (os !== 'darwin') return { ms, mark: '', os }
-  const mark = `${((await $.env.get('TMPDIR')) || '/tmp').replace(/\/+$/, '')}/${PANE}-${await $.session.id()}-${++markId}.mark`
   try {
-    await $.process.run(['touch', mark], { timeoutMs: 3_000 })
+    const mark = (await $.process.run(['mktemp', '-t', PANE], { timeoutMs: 3_000 })).stdout.trim()
     return { ms, mark, os }
   } catch {
     return { ms, mark: '', os }
@@ -615,12 +613,12 @@ async function gitAt($: EngineInterface, dir: string): Promise<{ top: string; pr
 }
 
 async function scanGit($: EngineInterface, dir: string, prefix: string): Promise<GitScan | null> {
-  const git = (args: string[]) => $.process.run(['git', '--no-optional-locks', '-C', dir, ...args], { timeoutMs: 20_000, env: { GIT_OPTIONAL_LOCKS: '0' } })
+  const git = (args: string[]) => $.process.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', dir, ...args], { timeoutMs: 20_000, env: { GIT_OPTIONAL_LOCKS: '0' } })
   const run = await git(['status', '--porcelain=v1', '-z', '--ignored=traditional', '--untracked-files=normal', '--', '.'])
   if (run.exitCode !== 0) return null
   const parsed = parseGit(run.stdout, dir, prefix)
   const diff: Record<string, [number, number]> = {}
-  const head = await git(['diff', 'HEAD', '--numstat', '-z', '--', '.'])
+  const head = await git(['diff', 'HEAD', '--no-ext-diff', '--no-textconv', '--numstat', '-z', '--', '.'])
   if (head.exitCode === 0) parseNumstat(head.stdout, dir, prefix, diff)
   const files = { ...parsed.files }
   if (parsed.untrackedDirs.length) {
