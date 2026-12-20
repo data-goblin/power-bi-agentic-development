@@ -24,22 +24,23 @@ targets = [
     *sorted(root.glob("plugins/*/.claude-plugin/plugin.json")),
     *sorted(root.glob("plugins/*/.github/plugin/plugin.json")),
 ]
-changed: list[pathlib.Path] = []
+readme = root / "README.md"
+writes: dict[pathlib.Path, str] = {}
 for path in targets:
     text = path.read_text(encoding="utf-8")
     new_text = text.replace(f'"version": "{OLD}"', f'"version": "{NEW}"')
     if new_text == text:
         sys.exit(f"{path.relative_to(root)} does not carry {OLD}; versions must move in lockstep")
-    path.write_text(new_text, encoding="utf-8")
-    changed.append(path)
-
-readme = root / "README.md"
+    writes[path] = new_text
 text = readme.read_text(encoding="utf-8")
 badge = re.sub(r"badge/version-[^-]+-blue", f"badge/version-{NEW}-blue", text, count=1)
 if badge == text:
     sys.exit("README.md has no version badge")
-readme.write_text(badge, encoding="utf-8")
-changed.append(readme)
+writes[readme] = badge
+
+for path, new_text in writes.items():
+    path.write_text(new_text, encoding="utf-8")
+changed = list(writes)
 
 for path in changed:
     print("bumped:", path.relative_to(root))
