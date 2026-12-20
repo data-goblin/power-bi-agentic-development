@@ -266,13 +266,12 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 </details>
 
 <details>
-<summary><img src="media/icons/custom-visuals.svg" alt="" height="20"> <strong>custom-visuals</strong> &ensp; Build Deneb, SVG and pbiviz custom visuals for Power BI; maintain or migrate Python and R visuals, which retire in May 2027</summary>
+<summary><img src="media/icons/custom-visuals.svg" alt="" height="20"> <strong>custom-visuals</strong> &ensp; Build Deneb, SVG and pbiviz visuals for Power BI. Use script-visuals to maintain or migrate R and Python visuals before May 2027</summary>
 
 | Type | Name | Description |
 |------|------|-------------|
 | Skill | [`deneb-visuals`](plugins/custom-visuals/skills/deneb-visuals/) | Deneb 2.0 Vega/Vega-Lite visuals in PBIR reports: spec rules, field names, theme colors, cross-filtering, templates |
-| Skill | [`r-visuals`](plugins/custom-visuals/skills/r-visuals/) | R script visuals (ggplot2): the May 2027 retirement, service traps, migration options |
-| Skill | [`python-visuals`](plugins/custom-visuals/skills/python-visuals/) | Python script visuals (matplotlib/seaborn): the May 2027 retirement, limits, migration options |
+| Skill | [`script-visuals`](plugins/custom-visuals/skills/script-visuals/) | Maintain or migrate R and Python visuals before May 2027. Diagnose blank renders in the service. |
 | Skill | [`svg-visuals`](plugins/custom-visuals/skills/svg-visuals/) | DAX measures that return SVG for table and matrix cells, image visuals, new cards and button slicers |
 | Skill | [`powerbi-custom-visuals`](plugins/custom-visuals/skills/powerbi-custom-visuals/) | Power BI developer custom visual (`.pbiviz`) development with the `pbiviz` toolchain and its MCP server: scaffold, lint, package, certify, publish to AppSource, replace R and Python visuals |
 | Hook | Visual lint | After Write/Edit of `*.vl.json`, `*.vega.json` (Deneb specs) and `*.dax` (SVG measures), runs `lint_visuals.py`; blocks on removed Deneb fields and broken SVG data URIs, returns the rest as context; needs Python 3.8 or later and says so on stderr when it is missing |

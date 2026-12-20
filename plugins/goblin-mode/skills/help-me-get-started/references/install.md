@@ -72,8 +72,9 @@ reports:
 custom-visuals:
   needs: [Node.js 20.19+, pbiviz (powerbi-visuals-tools), pbir CLI]
   by-skill:
-    python-visuals: [Python 3.11 runtime + matplotlib/seaborn locally]
-    r-visuals: [R runtime (4.3.3 matches the Service)]
+    script-visuals:
+      pythonVisual: [Python 3.11 runtime + matplotlib/seaborn locally]
+      scriptVisual: [R runtime (4.3.3 matches the Service)]
     svg-visuals: [a model-editing path (te > MCP > connect-pbid > TMDL) + daxlib packages]
   mcp: [pbiviz MCP (npx powerbi-visuals-tools mcp)]
   install: reports-and-visuals.md

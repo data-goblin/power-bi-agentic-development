@@ -47,7 +47,7 @@ Then enable developer-visual mode in Power BI Desktop or the Service. Certificat
 
 ## Python visuals runtime
 
-For the `python-visuals` skill. On Power BI Desktop, any locally installed package works; there is nothing special to install beyond Python and the libraries you plot with:
+For Python in `script-visuals`. On Power BI Desktop, any locally installed package works; there is nothing special to install beyond Python and the libraries you plot with:
 
 ```bash
 uv pip install matplotlib seaborn pandas numpy
@@ -57,7 +57,7 @@ The Power BI Service pins exact versions under Python 3.11 (matplotlib 3.8.4, se
 
 ## R visuals runtime
 
-For the `r-visuals` skill. R must be installed separately; match R 4.3.3 to mirror the Service, which ships ggplot2 3.5.1 and roughly a thousand CRAN packages.
+For R in `script-visuals`. R must be installed separately; match R 4.3.3 to mirror the Service, which ships ggplot2 3.5.1 and roughly a thousand CRAN packages.
 
 ```bash
 # Windows

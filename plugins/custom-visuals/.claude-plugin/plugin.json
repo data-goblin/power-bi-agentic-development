@@ -1,7 +1,7 @@
 {
   "name": "custom-visuals",
   "version": "0.27.0",
-  "description": "Build Deneb, SVG and pbiviz custom visuals for Power BI; maintain or migrate Python and R visuals, which retire in May 2027.",
+  "description": "Build Deneb, SVG and pbiviz visuals for Power BI. Use script-visuals to maintain or migrate R and Python visuals before May 2027.",
   "author": {
     "name": "Kurt Buhler",
     "url": "https://data-goblins.com"

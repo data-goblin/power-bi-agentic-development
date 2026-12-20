@@ -12,7 +12,7 @@ last_verified: 2026-11-23
 review_cadence_days: 60
 verified_by:
   - pbir visuals bind --help
-skills: [custom-visuals/python-visuals, custom-visuals/r-visuals]
+skills: [custom-visuals/script-visuals]
 ---
 
 # Script visual dataset, row cap and limits
@@ -24,7 +24,7 @@ Both languages share one mechanic (Learn, Python tutorial, Tips): the `dataset` 
 Bind a column that is unique per record (a transaction key, or an index column added in Power Query). A measure does not do this. Check the result inside the script with `len(dataset)` (Python) or `nrow(dataset)` (R).
 
 ```bash
-pbir add visual pythonVisual "Report.Report/Page.Page" --name Strip -d "Values:Sales.Region" -d "Values:Sales.Amount" -d "Values:Sales.TransactionKey"
+pbir add visual pythonVisual "Report.Report/Page.Page" --name Strip -d "Values:Sales.Region.Column" -d "Values:Sales.Amount.Column" -d "Values:Sales.TransactionKey.Column"
 ```
 
 Consequence: the 150,000 row cap applies after grouping. Adding a unique key makes the cap bite sooner, so filter the visual or page first.

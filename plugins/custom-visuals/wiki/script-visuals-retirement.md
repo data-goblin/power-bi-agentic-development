@@ -8,7 +8,7 @@ sources:
 last_updated: 2026-11-23
 last_verified: 2026-11-23
 review_cadence_days: 60
-skills: [custom-visuals/python-visuals, custom-visuals/r-visuals, custom-visuals/powerbi-custom-visuals]
+skills: [custom-visuals/script-visuals, custom-visuals/powerbi-custom-visuals]
 ---
 
 # Retirement of R and Python visuals
