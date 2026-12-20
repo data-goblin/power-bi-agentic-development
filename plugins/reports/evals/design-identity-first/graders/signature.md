@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'signature'
+pattern: '\brecurring\s+element\b'
 flags: i
 ---
