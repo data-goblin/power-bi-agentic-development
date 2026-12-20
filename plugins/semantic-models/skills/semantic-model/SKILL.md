@@ -1,27 +1,25 @@
 ---
 name: semantic-model
-description: Build, change, review or audit a Power BI / Analysis Services semantic model from the terminal with the `te` CLI, and diagnose model behaviour. Use for measures, relationships, roles and RLS, calculation groups (including errors after adding one, such as format strings, text measures and the variant type), incremental refresh, storage mode and Direct Lake settings and framing, AI/Copilot metadata, and for model reviews (BPA, unused columns, VertiPaq size, fail-open RLS). Owns the object-reference convention for DAX. Not for report visuals (pbir-cli), query tuning (dax), or TMDL syntax (tmdl).
+description: Create, change or audit Power BI and Analysis Services model objects. Use for measures, relationships, RLS, calculation groups, Direct Lake framing, incremental refresh policy, Copilot metadata and VertiPaq reviews.
 ---
 
 # Semantic models with te
 
 ## Rules
 
-- Object references in every expression and metadata text: `'Table'[Column]` (table always present, always single-quoted) and `[Measure]` (never table-prefixed). This is the only copy of the rule: `dax`, `organize-semantic-model` and `connect-pbid` link here. Check it with `te bpa run -r rules/model-rules.json`
-- Read before you write: `te get <path> --properties` lists every settable property of the real object. `te` can set far more than older notes claim: relationship `CrossFilteringBehavior` and `SecurityFilteringBehavior`, column `AlternateOf`, KPI, calendars, calculation group precedence and selection expressions, model `DirectLakeBehavior` and `SelectionExpressionBehavior`, incremental refresh policies. Use `te script` only when `--properties` shows no way
-- Every mutation is a dry run until `--save`. Each Bash call is a fresh shell, so pass `--model <path>` (or `-s`/`-d`) every time. Properties are `-p Name=Value`; `-p Name=null` or `--unset Name` clears one
-- Remote writes need the user's approval: `te refresh`, `te deploy` and `te test run` against a service model only act with `--execute` or a live connection. Dry run first and show the TMSL
+- In expressions and metadata, write `'Table'[Column]` and `[Measure]`. Always single-quote the table for columns and omit it for measures. Check with `te bpa run -r rules/model-rules.json`.
+- Inspect the object with `te get <path> --properties`. Use `te script` for operations the writable properties cannot express.
+- Pass `--model <path>` or `-s <workspace> -d <model>` on every call unless the shell shares a connection. Preview edits before adding `--save`.
+- Get approval for remote writes. Preview `te refresh` and `te deploy` before using `--execute`. `te test run` queries a live model immediately.
 - After every change batch: `te validate --errors-only`, then the BPA gate below. Add relationships before measures that use `RELATED()` or cross-table `CALCULATE()`, or save fails with `DAX0002`
 - Renaming or moving an object can break reports and other models: run `lineage-analysis` first, then propagate with `pbir-cli`
 
-## Routing
+## Model operations
 
-1. `te` (this file). 2. `te script` for C# against TOM (`c-sharp-scripting` skill). 3. `connect-pbid` for traces and live Desktop work (Windows). 4. TMDL files with the `tmdl` skill, last, then `te validate`. Service-only operations (role members, report binding, Copilot item files) go through `fabric-cli`
-
-## Commands that older notes got wrong
+Use `te-cli` for command syntax, `connect-pbid` for Desktop traces and `fabric-cli` for service-only settings. These are independent examples with an active connection. The metadata script ships with `te-cli`.
 
 ```bash
-te get --ls relationships --output-format json     # names, cardinality, objectPath (Relationships/<guid>)
+te list Relationships --output-format json     # names, cardinality, objectPath (Relationships/<guid>)
 te add "Orders[Customer Key]->Customers[Customer Key]" --save   # relationship: no -t
 te set "Relationships/<guid>" -p CrossFilteringBehavior=BothDirections --save
 te add "Variants" -t CalcGroup --save ; te add "Variants/Plain" -t CalcItem -p Expression='SELECTEDMEASURE ()' --save
@@ -32,11 +30,9 @@ te set Orders -p RefreshPolicy=null --save           # remove the policy
 te set . -p DirectLakeBehavior=DirectLakeOnly --save
 te refresh --type automatic --execute               # Direct Lake framing; without --execute only the TMSL prints
 te refresh --apply-refresh-policy Orders --execute   # --partition cannot be combined with --table
-te script manage-ai-metadata.csx --save              # files are positional or --file; there is no -S
-te test run --ci github                              # the failure threshold flag belongs to `te bpa run`
+te script --file manage-ai-metadata.csx --save
+te test run --ci github
 ```
-
-`te ls relationships` lists relationships. There is no load command, no incremental-refresh command and no query flag on `te set`.
 
 ## Review
 
@@ -48,10 +44,10 @@ te vertipaq --columns --detail --top 25
 te test snapshot --output-file before.json   # then --diff before.json after a change
 ```
 
-- `rules/model-rules.json` adds house rules to the 32 built-in BPA rules: unquoted table in a column reference, table-prefixed measure reference, fail-open RLS (a filter branch ending in `TRUE()`), visible measures without description or display folder. Built-ins already cover missing format strings, auto date tables, hidden foreign keys and IsAvailableInMdx
+- `rules/model-rules.json` adds house rules to the built-in BPA rules: unquoted table in a column reference, table-prefixed measure reference, fail-open RLS (a filter branch ending in `TRUE()`), visible measures without description or display folder. Built-ins already cover missing format strings, auto date tables, hidden foreign keys and IsAvailableInMdx
 - Read order for findings: fail-open RLS and limited relationships that drop rows, then memory (high-cardinality columns, unsplit DateTime, auto date/time), then DAX correctness, then documentation. Report file locations, not essays
 
-## Gotchas models get wrong
+## Model behaviour
 
 - Adding any calculation group makes every measure variant: dynamic format strings that reuse a measure and arithmetic items on text measures fail. See [wiki/calculation-groups.md](../../wiki/calculation-groups.md)
 - RLS written as `IF(cond, filter, TRUE())` fails open. Return `FALSE()` or a mapping-table lookup for the fallback. Bidirectional security filtering on the one side needs `SecurityFilteringBehavior`. Perspectives and display folders are not security

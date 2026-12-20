@@ -10,11 +10,11 @@ Review one Deneb spec. The authoring skill is `deneb-visuals` in the `custom-vis
 
 **Checklist (list failures only):**
 
-1. `$schema` points to a real Vega or Vega-Lite schema URL
+1. Omit the root `$schema` in Deneb 2.0
 2. Data binding shape: Vega uses `"data": [{"name": "dataset"}]` (array), Vega-Lite uses `"data": {"name": "dataset"}` (object)
 3. Field names match the `nativeQueryRef` display names of the bindings; special characters (`.`, `[`, `]`, `\`, `"`) become `_` and spaces are kept
 4. Field references with spaces use double quotes (`datum["Field Name"]`), never single quotes
-5. Vega specs size from the `pbiContainerWidth` and `pbiContainerHeight` signals
+5. Vega specs size from `denebContainer.width` and `denebContainer.height` in Deneb 2.0
 6. Config sets `autosize: fit` and a transparent `view.stroke`
 7. Colours come from `pbiColor()` or `pbiColorNominal` rather than hard-coded hex where a theme colour fits
 8. Tooltips are enabled (`"tooltip": {"signal": "datum"}` or `"tooltip": true`)

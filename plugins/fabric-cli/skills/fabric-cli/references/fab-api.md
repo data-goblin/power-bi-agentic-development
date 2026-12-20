@@ -25,7 +25,7 @@ throttling: https://learn.microsoft.com/en-us/rest/api/fabric/articles/throttlin
 --show_headers: include response headers (needed for Location and x-ms-operation-id)
 ```
 
-There is no `-o`: redirect with shell `>`. `fab ls` has only `-l`, `-a`, `-q`.
+Redirect `fab api` output with shell `>`.
 
 ```yaml
 fabric: https://api.fabric.microsoft.com/v1, items, workspaces, jobs, deployment pipelines, tenant admin

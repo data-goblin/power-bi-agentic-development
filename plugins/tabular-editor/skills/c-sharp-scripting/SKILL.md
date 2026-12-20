@@ -1,6 +1,6 @@
 ---
 name: c-sharp-scripting
-description: C# scripts and macros for semantic models in Tabular Editor. Use when asked to write, fix or run a .csx or .cs script, bulk-edit model objects with C#, or use the script environment (Model, Selected, Output, Info, helper methods), and to decide what runs under `te script` versus the TE3 or TE2 desktop app.
+description: Write, debug or port Tabular Editor C# scripts and macros (.csx, .cs). Use for TOM bulk edits, Selected, helper methods and TECLI vs TE3 compilation.
 ---
 
 # C# scripting for Tabular Editor
@@ -17,13 +17,7 @@ Run a script with `te script` (te-cli skill). The script API is the Tabular Obje
 - `Error("text")` makes `te script` exit non-zero; TE2 reported success. Each script runs in one update batch, so formula fix-up on a rename applies when the script ends
 - Prefer a `te` command (`te set`, `te mv`, `te add`) over a script for one-object changes; use a script for loops and conditions
 
-## Environments
-
-```yaml
-te script: Linux, macOS, Windows; headless; TECLI defined; no Selected, no WinForms, no macro UI
-Tabular Editor 3 Desktop: TE3 defined; Selected, dialogs and the macro UI work; macros are registered in MacroActions.json (schema/macros-schema.json)
-Tabular Editor 2: neither TE3 nor TECLI
-```
+In TE3 Desktop, macros live in `MacroActions.json` (`schema/macros-schema.json`). The headless CLI has no `Selected` collection.
 
 ## Examples
 

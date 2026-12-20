@@ -1,16 +1,15 @@
 ---
 name: audit-tenant-settings
-description: "Audit Fabric and Power BI tenant settings against a curated baseline: drift from the recommended posture, changes since the last snapshot, delegated overrides at capacity, domain and workspace scope, and the Entra security groups that scope a setting. Use for tenant-setting questions (PublishToWeb, service principal access, a setting's default or risk). Needs a Fabric admin account; read-only."
+description: Read-only Fabric admin audit of Power BI tenant settings. Compare the baseline or a prior snapshot, trace delegated overrides and check Entra group scope.
 ---
 
 # Audit tenant settings
 
-Read-only. The script does the merge, drift classification and change detection; this skill is how to run it and how to read it. Use the `fabric-cli` skill (this plugin requires the fabric-cli plugin) for `fab`.
-
 ## Rules
 
+- Use the `fabric-cli` plugin for read-only access.
 - Never guess a setting's behaviour, default, risk or SG membership. Use the baseline, the live API or Learn (https://learn.microsoft.com/en-us/fabric/admin/tenant-settings-index); if they disagree, trust Learn and say the baseline is stale
-- 189 settings came back from the API on 2026-11-23 and the baseline covers all of them. 36 entries have `recommended: null` and `needs_review: true`: report those as "no curated posture" and read the Learn entry, never invent a recommendation. A live setting missing from the baseline, or the reverse, means Microsoft renamed or added one; say so
+- Report `recommended: null` with `needs_review: true` as "no curated posture". Compare live and baseline names in both directions. Flag missing entries for review.
 - `recommended` is a general default, not advice for this tenant. Present drift as a question about the user's scenario; make no compliance claims (HIPAA, SOC 2, GDPR)
 - Never change a setting. Print the exact command and wait; admin writes are limited to 25 per minute:
   `fab api -X post "admin/tenantsettings/<SettingName>/update" -i body.json`

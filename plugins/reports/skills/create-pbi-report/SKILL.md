@@ -1,16 +1,14 @@
 ---
 name: create-pbi-report
-description: Use when the user asks to build a new Power BI report, dashboard or report page from a published semantic model with pbir ("create a report", "make a dashboard", "executive dashboard with KPIs", "add pages and visuals to a new report"). Owns the new-report workflow end to end. Not for editing or reviewing an existing report (use pbir-cli or review-report) and not for semantic-model changes.
+description: Create a new Power BI report from a published semantic model with pbir. Use for the initial project, pages and visuals. Use pbir-cli for an existing report.
 ---
 
 # Creating a Power BI report
 
-This skill owns the new-report flow; `pbir-cli` holds command rules, `pbi-report-design` holds design judgement. Load both. Install pbir with `uv tool install pbir-cli`.
-
 ## Rules
 
 1. A report needs a **published semantic model** in Fabric or Power BI. A model that exists only in Desktop must be published first.
-2. A new report already carries the **sqlbi theme** and a **Page 1 with a title textbox** (x 20, y 20, 1240x90, page 1280x720). Rename the page with `pbir pages rename ... --to ... -f`; do not add a second page or textbox for the title; do not run `pbir theme apply-template` unless the user asks for another theme. Start content at **y 120**. A page added with `pbir add page` gets its own 480x120 title textbox, so start at y 140 there, or pass `--no-title`.
+2. The default page size is 1280x720. Keep the sqlbi theme unless the user requests another. Rename Page 1 and reuse its title textbox (x 20, y 20, 1240x90). Start content at y 120. To omit that title, use `pbir new report --no-title`. Pages added with `pbir add page` have a 480x120 title textbox, so start at y 140 there.
 3. **Never guess fields.** `pbir model "R.Report" -d` for the schema and `pbir model "R.Report" -q "EVALUATE VALUES('T'[C])"` for values; role names per visual type from `pbir schema roles <type>`.
 4. **Theme first** for static formatting; extension measures returning theme tokens for conditional formatting ([conditional formatting](../../wiki/pbir-conditional-formatting.md)).
 5. **Visuals must not overlap and must stay on the canvas**: `pbir add visual` refuses both unless `-f`; confirm with `pbir validate --qa`.
@@ -19,8 +17,8 @@ This skill owns the new-report flow; `pbir-cli` holds command rules, `pbi-report
 
 ## Workflow
 
-1. **Inputs.** Workspace and model from the user. If the request is vague ("make me a dashboard"), propose a concrete default from the model (KPIs, one trend, one breakdown, one detail table, filters) and ask the user to approve or change it; revising a plan is cheaper than rebuilding visuals.
-2. **Brief.** Write down audience, the two to five decisions the report supports, one stated intent per page, the targets or baselines each KPI needs, and the delivery target. A KPI without a target needs the user's choice (prior year, budget, rolling average); add the missing measure to the model rather than faking it in the report. Route design choices (identity, layout, colour) to `pbi-report-design`.
+1. Confirm the workspace and model. Use `pbir-cli` for paths and command syntax.
+2. Agree on the audience, decision per page and KPI baselines. Use `pbi-report-design` to choose a layout. Ask about missing targets before adding measures.
 3. **Create.**
 
    ```bash
@@ -31,7 +29,7 @@ This skill owns the new-report flow; `pbir-cli` holds command rules, `pbi-report
    pbir pages active-page "Sales.Report" "Overview"
    ```
 
-4. **Place visuals** from `pbir get "Sales.Report/Overview.Page.width"` and the page height, not from memory. On a 1280x720 page with a 20 px margin and a 16 px gap this layout passes `pbir validate --qa` (no overlap, no undersized visual):
+4. **Place visuals** from `pbir get "Sales.Report/Overview.Page.width"` and the page height, not from memory. For a 1280x720 page with a title ending at y 110, a 20 px margin and a 16 px gap, use this layout as a starting point.
 
    ```yaml
    row 1 (headline numbers): y 120, h 140; four cardVisual, w 298, x 20 / 334 / 648 / 962
@@ -49,7 +47,7 @@ This skill owns the new-report flow; `pbir-cli` holds command rules, `pbi-report
 
    Set the sort explicitly after binding. Page title names the subject, visual titles name the differentiator; hide redundant subtitles (`pbir visuals subtitle ... --no-show`). A tooltip page is `pbir pages set-tooltip "Sales.Report/Tip.Page"`.
 5. **Interactivity.** Apply query reduction when the page has slicers or heavy visuals, wire cross-filter exceptions, prefer a `pageNavigator` visual, build a reset button from a Data-scoped bookmark, collapse near-duplicate visuals with field parameters: [interactivity](../../wiki/report-interactivity.md).
-6. **Filters and slicers.** `pbir add filter Date Year -r "Sales.Report" --values 2025`; page and visual scope with `-p` and `-v`.
+6. **Filters and slicers.** `pbir add filter Date Year -r "Sales.Report" --values 2025` sets a report filter. Use `-p` for page scope or `-v` for visual scope.
 7. **Dynamic titles and conditional colour** are extension measures: `SELECTEDVALUE` with a fallback, text and colour measures kept separate, literal title cleared first.
 8. **Validate and look.** `pbir validate "Sales.Report" --all`, `pbir bpa run "Sales.Report" --fail-on error`, then render ([render verification](../../wiki/pbir-render-verification.md)): `pbir open "Sales.Report"` for Desktop on Windows, else publish to a sandbox with `pbir publish "Sales.Report" "Sandbox.Workspace/Sales.Report" -o`.
 

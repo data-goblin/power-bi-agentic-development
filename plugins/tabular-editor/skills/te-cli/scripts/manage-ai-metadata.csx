@@ -4,13 +4,6 @@
 // directly and is not an official supported Tabular Editor feature or public
 // scripting API.
 //
-// Non-interactive usage:
-//   PowerShell:
-//     $env:TE_AI_ACTION="get"; $env:TE_AI_TARGET="both"
-//     te script -s "workspace" -d "model" -S scripts/manage-ai-metadata.csx --output-format json --non-interactive
-//   Bash/zsh:
-//     TE_AI_ACTION=get TE_AI_TARGET=both te script -s "workspace" -d "model" -S scripts/manage-ai-metadata.csx --output-format json --non-interactive
-//
 // Environment variables:
 //   TE_AI_ACTION       list | get | set | delete. Default: get.
 //   TE_AI_TARGET       instructions | schema | both. Default: both for get/list, required for set/delete.

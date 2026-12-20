@@ -1,11 +1,14 @@
 ---
 name: refresh-semantic-model
-description: Refresh a published semantic model with the Enhanced Refresh REST API through `fab api` (refresh selected tables or partitions, two-phase dataOnly plus calculate, commit modes, status by request id, cancel, and refresh troubleshooting). Use for service models. For Direct Lake framing or models reachable over XMLA use `te refresh`; for Desktop use connect-pbid.
+description: Run, monitor, cancel or troubleshoot Power BI Enhanced Refresh through REST. Use for partitions, commit modes, two-phase refresh and request IDs on published models.
 ---
 
 # Refresh a published semantic model
 
-## Decide the route
+## Rules
+
+- Confirm the workspace and model. Estimate capacity impact and get approval before refreshing or cancelling.
+- Enhanced refresh needs Premium, PPU, Embedded or Fabric capacity. On shared capacity use standard full-model refresh.
 
 ```yaml
 te refresh (XMLA write access, any type incl. add): te refresh --type full --table Sales --max-parallelism 4 --execute
@@ -13,7 +16,7 @@ REST via fab api (no XMLA, or you need requestId status, cancel, commitMode): th
 Direct Lake: te refresh --type automatic --execute is the framing (see the semantic-model skill)
 ```
 
-`te refresh` prints the TMSL and does nothing without `--execute`; there is no `--dry-run` flag. Enhanced refresh needs Premium, PPU, Embedded or Fabric capacity; Pro supports only full-model standard refresh.
+Preview XMLA refresh TMSL by omitting `--execute`.
 
 ## Request
 
@@ -24,8 +27,6 @@ fab api -A powerbi "groups/$WS/datasets/$MODEL/refreshes" -X post --show_headers
 ```
 
 The `Location` header ends in the `requestId`. Types: `full`, `automatic`, `dataOnly`, `calculate`, `clearValues`, `defragment`; `add` is TMSL-only. Defaults: `commitMode` transactional, `maxParallelism` 10, `retryCount` 0, `timeout` 05:00:00 (24 h total cap), `applyRefreshPolicy` true.
-
-Rules Learn confirms:
 
 - `dataOnly` clears calculated columns and tables without recalculating: follow it with `{"type":"calculate"}`. Two-phase pattern: `dataOnly` with `partialBatch`, then `calculate` transactional
 - `partialBatch` requires `"applyRefreshPolicy": false`
@@ -44,9 +45,9 @@ An enhanced refresh in progress shows `Unknown` in the history list and `InProgr
 
 ## Verify data actually changed
 
-Snapshot before and after: `te test snapshot --output-file before.json -s <ws> -d <model>`, refresh, then `te test snapshot --diff before.json`. A successful refresh with an unchanged snapshot means the source is stale: run the upstream job (`fab job`) and refresh again.
+When XMLA is available, capture `te test snapshot --output-file before.json -s "$WS_NAME" -d "$MODEL_NAME"` before refreshing. Compare with `te test snapshot --diff before.json -s "$WS_NAME" -d "$MODEL_NAME"` afterward. Unchanged measures alone cannot establish that the source is stale. Compare a source watermark with the refreshed partition before suggesting another run.
 
-## Failures that are not obvious
+## Troubleshooting
 
 - Credential errors after `fab cp`: only shared cloud connections transfer; rebind the rest in the model settings
 - "Column does not exist" or type mismatch: the source schema moved; fix the partition M or `te set <table> --update-schema --save`

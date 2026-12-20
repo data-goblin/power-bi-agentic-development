@@ -1,58 +1,34 @@
 ---
 name: pbi-report-design
-description: Use for Power BI report design judgement before laying out, formatting or reviewing a report, including committing a design identity (tone and signature), routing each page to one intent, layout and spacing, colour and theme discipline, KPI and table design, filter pane, tooltips, phone layout, accessibility and which visual to pick. Load alongside create-pbi-report, pbir-cli, review-report or modifying-theme-json. Not for pbir command syntax and not for building custom visuals.
+description: Choose a Power BI page layout, visual type or KPI comparison. Use for design decisions about spacing, colour, accessibility and phone layouts.
 ---
 
 # Power BI report design
 
-Judgement only; every report change goes through `pbir` (see `pbir-cli`). When a request contradicts these rules, say so, explain the better option and let the user decide. Aim for simplicity and answering a specific question, not looking impressive.
-
 ## Rules
 
-1. **Commit an identity before layout**: one tone (restrained, corporate, editorial or technical) and one signature element repeated identically on every page ([design identity](references/design-identity.md)). If the brief names neither, infer from audience and purpose, state the pick and confirm it. Serialise it into the theme with `modifying-theme-json`, never into per-visual overrides.
-2. **One intent per page**: summary, monitoring, exploration, comparison or narrative ([page shapes](references/page-shapes.md)). A page that answers two questions is two pages.
-3. **Detail gradient**: the least detailed, most important content top-left (KPIs), the most detailed bottom-right (tables). Every page has a title (`pbir add title`); the page title names the subject, visual titles the differentiator.
-4. **Equal gaps and equal margins.** Compute positions from page width and height, margin and gap; read the page size first (`pbir get "R.Report/P.Page.width"`; new pages are 1280x720). `pbir validate --qa` and `pbir bpa run` report overlap, off-canvas and undersized visuals, so do not eyeball them.
-5. **Theme, not overrides.** Colours come from the theme (`PBIR_HARDCODED_COLORS` finds literals), fonts stay on portable Segoe UI faces, and static formatting that applies to a visual type goes in the theme. Muted colours steer attention; colour that carries meaning (red bad, green good) only for that meaning, with a colour-blind-safe pair and a second cue (icon, label).
-6. **A KPI answers two questions**: is it good (a target and the gap, absolute and percentage) and is it improving (a trend). No target available means ask the user, not a bare number. Format the gap, not the value. Prefer `kpi` when a target exists ([KPI and cards](../../wiki/report-kpi-cards.md)).
-7. Keep headline cards few enough to read as a set and slicers few enough that the filter pane can take the rest.
-8. **Accessibility**: alt text on data visuals (`PBIR_NO_ALT_TEXT`), contrast 4.5:1 for text and 3:1 for large text and UI components (WCAG 2.1 AA, which `pbir validate --qa` checks for static colours), never colour alone, minimal drop shadows. Checklist: [Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports); file checks: [accessibility audit](../../wiki/report-accessibility-audit.md).
-9. **Phone layout is a hand-picked subset** and nothing renders on a phone until `pbir visuals mobile` places it ([phone layout](../../wiki/report-mobile-layout.md)).
-10. **R and Python visuals retire in May 2027.** Never recommend or build one; route to a native visual, Deneb or an SVG measure ([custom visual choice](../../wiki/report-custom-visual-choice.md)).
-11. **You cannot see the canvas.** Say so, and check rendering with a screenshot ([render verification](../../wiki/pbir-render-verification.md)) before calling a design done.
+- Use `pbir-cli` for changes. Preserve the user's visual system. Agree on a tone and a recurring element before layout. Record both in the brief and set shared defaults through `modifying-theme-json`.
+- Give each page one decision and a title (`pbir add title`). Read `pbir get "R.Report/P.Page.width"` and the height before calculating equal margins and gaps. Place the main result top left and detail below.
+- For a KPI, confirm the target, show absolute and percentage gaps, and include a trend. Apply conditional formatting to the gap. See [KPIs and cards](../../wiki/report-kpi-cards.md).
+- Use theme sentiment colours with an icon or label. Provide alt text. Check text contrast at 4.5:1 and large text and controls at 3:1 ([Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports), [accessibility audit](../../wiki/report-accessibility-audit.md)).
+- Pick the [phone subset](../../wiki/report-mobile-layout.md) explicitly with `pbir visuals mobile`. Replace retiring script visuals using the [custom visual guide](../../wiki/report-custom-visual-choice.md).
 
-## Defaults to refuse
+## Page decisions
 
-These look plausible and defeat the reader; push back, name the better option, offer the repair:
+- Summary pages show KPIs with one supporting trend. Move detail to drillthrough.
+- Monitoring pages put exceptions first. Sort the triage table by severity.
+- Exploration pages reserve a consistent filter area next to the main chart.
+- Comparison pages use shared axes and an explicit variance across panels.
+- Narrative pages use one annotated visual and supporting context.
 
-```yaml
-gauge as KPI:          use kpi or a card with target, gap and trend
-unsorted or one-hue bars: sort by value descending (pbir visuals sort)
-card wall:             cut to the numbers that drive a decision
-raw field names as titles: state the question the visual answers
-inline hex:            theme colours or sentiment tokens
-off-grid drift:        snap to the margin and gap
-second y-axis for unrelated measures: split into two visuals
-3D charts, pies beyond a few slices: flat bar chart, long tail grouped as "Other"
-```
+## Theme decisions
 
-## Where the details are
+- For executives, use a restrained palette with a single accent. For recurring corporate reports, keep brand and variance conventions.
+- For editorial pages, emphasise one finding with a reference line. For technical pages, use dense tables or small multiples and highlight the selected series.
+- Repeat the same header, navigation, KPI layout or target line across pages. Set accent order in `dataColors`, shared styles in `visualStyles["*"]["*"]` and status colours in `good`, `bad` and `neutral`.
 
-```yaml
-KPIs and cards:        wiki report-kpi-cards
-tables and matrices:   wiki report-tables-and-matrices
-tooltips, annotations: wiki report-tooltips-and-annotations
-filter pane:           wiki report-filter-pane
-conditional formatting: wiki pbir-conditional-formatting
-interactions, slicers: wiki report-interactivity
-```
+## Review
 
-## Closing gate
+Run `pbir validate --qa` and `pbir bpa run`. Verify callouts with `pbir model -q`. Compare the [render](../../wiki/pbir-render-verification.md) with the brief and check spacing, page intent and accessibility. Report each issue with location, severity and fix. Mark visual judgement provisional until you see the render.
 
-Before calling a design done, check five things and report each as issue, location, severity (critical, warning, suggestion), fix: the identity appears on every page; every page has one nameable intent; gaps and margins are equal and on the grid; every callout is backed by the model (sample with `pbir model -q`); accessibility is met. A critical finding blocks "done"; a gate passed from JSON alone is provisional until the screenshots agree.
-
-## Related skills
-
-- `pbir-cli`, `create-pbi-report`, `review-report`, `modifying-theme-json`
-- `custom-visuals` plugin: `deneb-visuals`, `svg-visuals`
-- `pbip` plugin: `pbir-format`, `tmdl`; `tabular-editor` plugin for model changes
+See [tables and matrices](../../wiki/report-tables-and-matrices.md), [tooltips and annotations](../../wiki/report-tooltips-and-annotations.md), [filter pane](../../wiki/report-filter-pane.md), [conditional formatting](../../wiki/pbir-conditional-formatting.md) and [interactions](../../wiki/report-interactivity.md).

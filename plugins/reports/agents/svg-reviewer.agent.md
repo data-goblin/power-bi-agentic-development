@@ -18,6 +18,6 @@ Review one SVG measure. The authoring skill is `svg-visuals` in the `custom-visu
 6. For table and matrix measures, a `HASONEVALUE` or `ISINSCOPE` guard returns `BLANK()` outside a single-category context
 7. The measure's data category is `ImageUrl`
 8. The y axis is inverted correctly (y = 0 is the top in SVG)
-9. The rendered string stays under the size limit (over 32K characters fails) and coordinates are rounded to one or two decimals
+9. Check the longest result with `LEN` and render it. About 32K characters is guidance for text values. The measure limit is unconfirmed.
 
 **Output:** failures with line numbers, at most three design suggestions (series built with `CONCATENATEX`, target visual type clear, colour purposeful), and a verdict: READY or NEEDS CHANGES.

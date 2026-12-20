@@ -9,7 +9,7 @@ sources:
 last_updated: 2026-11-23
 last_verified: 2026-11-23
 review_cadence_days: 60
-skills: [custom-visuals/r-visuals]
+skills: [custom-visuals/script-visuals]
 ---
 
 # R visual works in Desktop, blank in the service

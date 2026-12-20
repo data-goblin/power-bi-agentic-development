@@ -1,6 +1,6 @@
 ---
 name: pbir-format
-description: Read-only reference for the PBIR report format (visual.json, page.json, report.json, themes, filters, bookmarks, report extensions). Use to understand or diagnose PBIR files, schema versions, expression literals, ComparisonKind and filter enums, or why a page or visual does not show in Desktop. All changes go through pbir, never by editing the JSON.
+description: Interpret PBIR schemas and diagnose visual.json, page.json, report.json or reportExtensions.json. Use for literal encoding, filter enums, theme precedence and missing visuals. Read only.
 ---
 
 # PBIR format
@@ -10,7 +10,7 @@ Learn: [PBIR report folder](https://learn.microsoft.com/en-us/power-bi/developer
 ## Rules
 
 - Change a report only through `pbir` (pbir-cli skill). Do not hand-edit, text-replace or script writes to PBIR JSON. If `pbir` has no command for a change, say so instead of writing raw JSON
-- Discover instead of remembering: `pbir schema describe <visual type> [object]` lists objects, properties and allowed values; `pbir schema roles <type>` the data roles; `pbir cat` prints a file. Enum codes and property lists in a skill go stale; the schema does not
+- Inspect objects, properties and enums with `pbir schema describe <visual type> [object]`. Use `pbir schema roles <type>` for data roles and `pbir cat` for files
 - Real, Desktop-written visual.json files for every common visual type are in `examples/visuals/` (index: `examples/visuals/__index.md`), and a whole report in `examples/K201-MonthSlicer.Report`. Copy a property's shape from there
 - PBIR is the default and generally available format. `report.json` at the report root (and `mobileState.json`) is PBIR-Legacy: Desktop converts it when it saves; do not convert by script
 - Valid JSON is not rendering JSON. A visual can pass `pbir validate` and still show nothing (field missing in the model, container too small, query timeout). Check rendering in Desktop or the service, or ask
@@ -40,14 +40,7 @@ Report.Report/
   StaticResources/SharedResources/BaseThemes/
 ```
 
-## Validate
-
-```bash
-pbir validate <Name>.Report --fields --strict
-pbir validate <Name>.Report --semantic
-```
-
-The pbip hooks run `pbir validate` after each edit when `pbir` is installed and block on errors in the edited file. Design review (layout, colour, accessibility) is the `pbi-report-design` skill.
+Run `pbir validate <Name>.Report --fields --strict --semantic` for model bindings and visual object names. Verify the render separately.
 
 ## Wiki
 

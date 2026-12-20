@@ -1,11 +1,14 @@
 ---
 name: help-me-get-started
-description: "Onboard someone new to coding agents and Power BI or Fabric tooling: find out their goal, teach the five pillars (model, context, prompt, tools, environment) in service of it, and install only the tools their plugins need. Use for setup, prerequisites, installation on Windows, macOS or Linux, terminal fears, safety questions. For auditing an existing setup use improve-my-agent-setup."
+description: Set up a first Power BI or Fabric agent workflow on Windows, macOS or Linux. Use for plugin prerequisites, installation, authentication and guided onboarding.
 ---
 
 # Help me get started
 
-The user is probably a Power BI or data person, strong in their own tools and new to agents and possibly the terminal. They are already in Claude Code, so the agent itself is not installed here. Teach with this marketplace's own skills and README as the source, not generic web material.
+## Rules
+
+- Start with the task the user wants to do. Ask before installing anything. Use this marketplace’s README and plugin requirements.
+- Introduce one idea at a time. Explain unfamiliar terms in plain English. Use `AskUserQuestion` for choices.
 
 ## Mode
 
@@ -15,14 +18,6 @@ The user is probably a Power BI or data person, strong in their own tools and ne
 setup: install what their goal needs, concisely. Understand the goal first, say what you will install and why, then install. Touch a pillar only where a choice needs the reasoning
 explain: teach and interview. Evaluate what they have, find the gaps with direct questions, teach the five pillars (references/pillars.md) in service of their goal
 ```
-
-## Conversation rules
-
-- One idea per turn, one or two sentences, then a question. Slow means fewer ideas, not more words
-- Ask whether they know a term before explaining it; give the plain-English version first, then the real term
-- No filler, reassurance or time-boxing; every sentence carries information or asks something
-- Follow their goal, not a script; use `AskUserQuestion` for choices
-- Do not push tools or settings they have no goal for. Start tiny: few tools, few skills, little memory
 
 ## Steps
 
@@ -37,4 +32,3 @@ explain: teach and interview. Evaluate what they have, find the gaps with direct
 
 - Built-in checks worth naming: `/doctor`, `/skill-doctor` (context cost and use per skill), `/usage`, `/insights`, and `claude plugin validate` for a plugin they install
 - After they have used it a while, `improve-my-agent-setup` reviews the whole setup
-- The terminal is typed instructions and git is the undo button; say so when the terminal comes up, no OS pushing

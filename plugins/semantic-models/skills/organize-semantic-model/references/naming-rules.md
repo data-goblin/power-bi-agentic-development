@@ -24,4 +24,4 @@ Technical prefixes: `table (DIM|FACT|dim|fact|STG|stg|RAW|raw)_`. Programming ca
 
 - `te mv <old> <new> --save` renames and rewrites dependent DAX; check a dependent measure after
 - TMDL on disk without `te`: rename the declaration, then every `[Old]` and `'Table'[Old]` in tables, relationships, functions, roles, perspectives and cultures
-- Reports: `pbir fields replace "Report.Report" --from "Sales.Old" --to "Sales.New"`
+- Reports: `pbir fields replace "Report.Report" --from "Sales.Old" --to "Sales.New" --dry-run`
