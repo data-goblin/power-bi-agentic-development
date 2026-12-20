@@ -4,7 +4,7 @@ For `tabular-editor`, `pbi-desktop`, `pbip` (TMDL), and `semantic-models`. Some 
 
 ## te (Tabular Editor CLI, cross-platform, preview)
 
-Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. The 0.8.1.1 preview expires on 2026-12-31. Check the installed build with `te --version`.
+Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. The preview expires on 2026-12-31. Check the installed build with `te --version`.
 
 For cloud access use `te auth login` and verify with `te auth status`. For unattended runs use `--auth env` with `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_TENANT_ID`. Deployment and refresh require XMLA write access. For a definition upload without XMLA use `fab import`.
 

@@ -60,4 +60,6 @@ yolo:
         person actually wants the demolition-and-rebuild treatment before starting
 ```
 
-When the current effort or model limits the review, explain the tradeoff and let the user choose a different mode. Keep criticism specific and respectful in every mode. Confirm any recurring run before starting it.
+Before `ultra` or `yolo`, check the active model and effort in the session context, status line or recent transcript. If the model is lightweight or the effort falls below the mode's target, explain how that limits the audit. Offer a stronger model with high effort for `ultra` or max effort for `yolo`, or suggest `deep`. Let the user choose.
+
+Keep criticism specific and respectful in every mode. Confirm any recurring run before starting it.
