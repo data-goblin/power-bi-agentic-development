@@ -1,13 +1,13 @@
 ---
 name: connect-pbid
-description: Windows only. Use with a running Power BI Desktop instance for what `te --local` cannot do, such as applying TMDL edited on disk to the open model (pbir desktop refresh -m), reloading or screenshotting the report canvas through the Desktop Bridge, finding the local msmdsrv port and mapping it to the open file, capturing traces (EVALUATEANDLOG payloads, visual queries, server timings), raw TOM or ADOMD.NET from PowerShell, and daxlib packages. Not for service or Direct Lake models, and not the first choice for ordinary model edits.
+description: Connect to a running Power BI Desktop instance on Windows. Map msmdsrv ports to files, capture visual queries or EVALUATEANDLOG, access TOM and ADOMD.NET, apply external changes or troubleshoot the Desktop Bridge.
 ---
 
 # Power BI Desktop (local engine)
 
 ## Rules
 
-- Try `te --local` first on Windows (`te ls --local`, `te add`, `te set`, `te validate --local`, `te query --local --trace --cold --runs 10`). It attaches to the same engine, so the older claim that te cannot reach Desktop is wrong. Use this skill for what te does not do: visual-query capture, `EVALUATEANDLOG` payloads, raw TOM objects, the Desktop Bridge, daxlib
+- Use `te --local` first for ordinary Windows model operations. Use the Desktop tools below for traces and live engine access
 - Object references in DAX follow the rule owned by the `semantic-model` skill
 - Do not change model metadata without the user's direction. `$model.SaveChanges()` applies live and Desktop has no undo for it; unsaved TOM changes are discarded. Disconnect when finished
 - Desktop must have a model loaded. The local engine accepts `localhost` only

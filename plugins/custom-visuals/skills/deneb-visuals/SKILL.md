@@ -1,6 +1,6 @@
 ---
 name: deneb-visuals
-description: Authors and edits Deneb (Vega and Vega-Lite) visuals in PBIR reports, including Deneb 2.0 changes, field names, theme colors, cross-filtering and importing community templates. Use for "Deneb", "Vega-Lite in Power BI", "Vega spec in a report", jsonSpec, pbiColor, denebContainer, __selected__, or a visual whose visualType starts with deneb. Not for SVG measures, script visuals or pbiviz custom visuals.
+description: Edit a Deneb 2.0 Vega or Vega-Lite spec in PBIR. Use for jsonSpec, dataset bindings, pbiColor, __selected__, denebContainer or community templates.
 ---
 
 # Deneb visuals (PBIR)
@@ -20,20 +20,20 @@ description: Authors and edits Deneb (Vega and Vega-Lite) visuals in PBIR report
 - AppSource Deneb cannot fetch remote data; the spec may only read `dataset`
 - Deneb 2.0 changes in full: [Deneb 2.0 changes](../../wiki/deneb-2-migration.md); storage and properties: [visual.json objects](../../wiki/deneb-pbir-objects.md); templates: [template format v2](../../wiki/deneb-templates-v2.md)
 
-## Workflow (pbir 0.9.33)
+## Workflow
 
-pbir 0.9.33 has no command to create a Deneb visual, register it in `publicCustomVisuals`, or set `vega.*` properties. Copy a Deneb visual that is already in a report (`pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"` also copies the registration), or copy [examples/visual/kpi-card.json](examples/visual/kpi-card.json) into the page's `visuals/<name>/visual.json` and add the `visualType` to `publicCustomVisuals` in `report.json`. Everything else goes through pbir:
+Start with a registered Deneb visual. Copy it with `pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"` or add it in Desktop. Check the destination registration in `publicCustomVisuals`. Use the example JSON as a reference only.
 
 ```bash
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category" --type Column
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue" --type Measure
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category.Column"
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue.Measure"
 pbir visuals deneb "R.Report/P.Page/Rev.Visual" --spec-file chart.vl.json --provider vegaLite --config-file examples/standard-config.json
 pbir validate "R.Report" --all
 ```
 
 - Name spec files `*.vl.json` (Vega-Lite) or `*.vega.json` (Vega): the plugin's PostToolUse hook lints those for the rules above and prints what it cannot check
-- `pbir visuals deneb` in 0.9.33 does not double single quotes when it writes the literal: use `datum["Order Lines"]` and no single-quoted strings in specs
-- `enableSelection`, `enableHighlight`, `selectionMode` and `renderMode` have no pbir command in 0.9.33: edit the `visual.objects.vega[0].properties` literals by hand (`"enableSelection": {"expr": {"Literal": {"Value": "true"}}}`; integers end in `D`), then run `pbir validate`
+- Use double quotes in expressions such as `datum["Order Lines"]`. Single quotes can break the PBIR literal around the spec.
+- Set `enableSelection`, `enableHighlight`, `selectionMode` and `renderMode` in Desktop when the CLI lacks these properties.
 - Examples that a tool accepted: [kpi-card visual](examples/visual/kpi-card.json), [Vega bar spec](examples/spec/vega/bar-chart.json), [Vega-Lite KPI spec](examples/spec/vega-lite/kpi-card.json), [standard config](examples/standard-config.json)
 - The `deneb-reviewer` agent ships with the reports plugin, not this one; without it, rely on the hook and `pbir validate`
 

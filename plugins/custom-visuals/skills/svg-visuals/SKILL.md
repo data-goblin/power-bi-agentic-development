@@ -1,6 +1,6 @@
 ---
 name: svg-visuals
-description: Writes DAX measures that return SVG for table or matrix cells, image visuals, new cards and button slicers in PBIR reports (SVG measure, ImageUrl data category, DAX sparkline, data bar, bullet, progress bar, status pill in a cell). Use when the graphic is small, static and lives inside another visual. Not for interactive charts (Deneb) or reusable visuals (pbiviz).
+description: Build or repair a DAX measure that returns a static SVG data URI. Use for ImageUrl rendering in Power BI tables, matrices, cards, images and button slicers.
 ---
 
 # SVG measures (PBIR)
@@ -17,14 +17,14 @@ description: Writes DAX measures that return SVG for table or matrix cells, imag
 - Host wiring (table, matrix, image, new card, button slicer) and limits: [wiring by host](../../wiki/svg-measure-wiring-by-visual.md), [limits and gotchas](../../wiki/svg-measure-gotchas.md)
 - Accessibility: bind the numbers the SVG encodes as plain adjacent columns and set alt text on the host with `pbir visuals general <visual> --altText "..."`; colour alone must not carry status (pair it with a shape or label)
 
-## Workflow (pbir 0.9.33)
+## Workflow
 
 1. Query the model for real values (`te query` or DAX Studio) and draw a static SVG first; render it (`xmllint --noout file.svg`, then any rasteriser) before turning it into DAX
 2. Add the measure (`$EXPRESSION` is the DAX after the `=` of a file in `examples/`), then bind it and set the image size:
 
 ```bash
 pbir dax measures add "R.Report" -t Sales -n "Bullet SVG" -e "$EXPRESSION" -d Text --data-category ImageUrl
-pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG" --type Measure
+pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG.Measure"
 pbir visuals table-density "R.Report/P.Page/Matrix.Visual" --image-height 24 --image-width 110
 pbir validate "R.Report" --all
 ```

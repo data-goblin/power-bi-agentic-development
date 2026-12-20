@@ -1,6 +1,6 @@
 ---
 name: powerbi-custom-visuals
-description: Builds, lints, packages and certifies Power BI custom visuals (.pbiviz) with the pbiviz toolchain and its bundled MCP server. Use for "custom visual", "pbiviz", "powerbi-visuals-tools", "capabilities.json", "IVisual", "certify a visual", "publish to AppSource", and for rebuilding a retiring R or Python script visual as a custom visual. Not for Deneb, SVG measures or script visuals inside a report; those have their own skills.
+description: Develop, lint, package or certify a reusable Power BI .pbiviz visual with powerbi-visuals-tools. Use for IVisual, capabilities.json, the pbiviz MCP server or AppSource submission.
 ---
 
 # Power BI custom visuals (pbiviz)

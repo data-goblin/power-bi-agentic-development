@@ -1,15 +1,15 @@
 ---
 name: tmdl
-description: Rules and gotchas for hand-editing .tmdl files in a PBIP semantic model, and for converting BIM to TMDL. Use when asked to edit TMDL, add a measure, column, relationship or description in a .tmdl file, fix a TMDL parse error, write a DAX user-defined function in functions.tmdl, or convert model.bim to TMDL. Prefer te for edits; validate with te validate.
+description: Diagnose .tmdl parse and reference errors, check functions.tmdl syntax, or convert BIM to TMDL. Use te-cli for object changes.
 ---
 
-# TMDL hand-editing
+# TMDL syntax and conversion
 
-Learn is the grammar reference: [TMDL overview](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview). This skill holds what Learn leaves out and what the parser enforces.
+Learn is the grammar reference: [TMDL overview](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview).
 
 ## Rules
 
-- Validate every edit with `te validate --model <definition folder> --errors-only --non-interactive`. It runs Microsoft's TOM TmdlSerializer on the whole folder plus a DAX analyzer, in under a second, and exits 1 on any error. The pbip plugin runs it as a hook after each `.tmdl` edit when `te` is installed
+- Validate every edit with `te validate --model <definition folder> --errors-only --non-interactive`. It runs Microsoft's TOM TmdlSerializer on the whole folder plus a DAX analyzer, and exits 1 on any error. The pbip plugin runs it as a hook after each `.tmdl` edit when `te` is installed
 - `///` lines sit directly above the object, with no blank line between the description and the declaration. Several `///` lines join into one description. Only objects that have a Description property accept it; `///` above a `relationship` is a parse error
 - One tab per level. Object at depth 1 (inside a table), its properties at depth 2, multi-line expression body at depth 3. Spaces also parse, but do not mix them in one file
 - Quote a name in single quotes only when it contains a dot, equals sign, colon, single quote or whitespace; double a single quote inside it. Names that start with a digit or contain `$`, `(`, `-` need no quotes. Names in references (`sortByColumn`, `fromColumn`, `perspectiveMeasure`) follow the same rule
@@ -23,7 +23,7 @@ Learn is the grammar reference: [TMDL overview](https://learn.microsoft.com/en-u
 
 ```yaml
 change a property, rename, move, add a measure: te (te set, te mv, te add) over hand-editing, see the te-cli skill
-many text edits to one file: hand-edit, then te validate
+bulk changes: te script, then te validate
 rename that touches report visuals: te mv then pbir fields replace (pbip skill, rename cascade)
 BIM to TMDL: te save-as, see wiki/bim-to-tmdl.md
 new model from scratch: te init

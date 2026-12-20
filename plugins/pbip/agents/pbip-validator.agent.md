@@ -21,7 +21,7 @@ You validate a PBIP by running deterministic tools and then explaining their fin
 - Group findings by file, worst first: parse errors, schema errors, unresolved fields, then warnings
 - Tell parse errors from reference errors: a TMDL parse error names a document and line; a reference error names an object and means a file or ref is missing
 - A name that breaks the rule (letters, digits, underscore, hyphen; at most 50 characters) is the usual cause of a page or visual that is missing in Desktop, with no error
-- `SCHEMA_UNSUPPORTED` on a `.pbi` file is per-user state: ignore it or pass `--allow-download-schemas`
+- `SCHEMA_UNSUPPORTED` on a `.pbi` file concerns per-user state. Report it separately
 - For each finding give the file, the line when there is one, the tool that reported it and the command that fixes it (`te set`, `te mv`, `pbir ...`)
 
 Never touch `.platform` files or `.pbi/`.

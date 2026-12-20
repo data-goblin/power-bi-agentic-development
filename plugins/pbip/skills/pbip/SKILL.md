@@ -1,6 +1,6 @@
 ---
 name: pbip
-description: Power BI Project (PBIP) structure and gotchas. Use for .pbip, .pbism, .platform and definition.pbir files, thick vs thin reports, byPath vs byConnection, page folder names that vanish in Desktop, Desktop not picking up external edits (Apply external changes), unappliedChanges.json, PBIX to PBIP conversion, forking or renaming a project, and project-level validation.
+description: Diagnose Power BI Project files and Desktop reload failures. Use for .pbip, .pbism, .platform, definition.pbir, byPath vs byConnection, PBIX conversion, project forks and validation.
 ---
 
 # PBIP projects
@@ -29,7 +29,7 @@ python3 scripts/validate_pbip.py <project folder> --no-pbir-cli
 ```
 
 - `te validate` takes the `.SemanticModel` folder (needs `definition.pbism`) or its `definition` folder
-- `pbir validate` checks schemas, required fields and (with `--fields`) that every field exists in a local `byPath` model. If it returns `SCHEMA_UNSUPPORTED` for a `.pbi` file, pass `--allow-download-schemas` or ignore `.pbi/`, which is per-user state
+- `pbir validate` checks schemas, required fields and (with `--fields`) that every field exists in a local `byPath` model. Treat schema errors confined to `.pbi/` as per-user state
 - `scripts/validate_pbip.py` covers what those two skip: `.pbip`, `.platform`, `byPath` resolution, theme resource files on disk, orphan page folders, page-name rule, `.gitignore`. Exit 0 clean, 1 warnings, 2 errors. `--fix` scaffolds a `.gitignore`
 - The pbip hooks run the same tools after each edit; the pbip-validator agent triages the findings of a whole project
 
