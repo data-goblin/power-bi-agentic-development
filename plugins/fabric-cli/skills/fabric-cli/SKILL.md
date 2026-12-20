@@ -1,6 +1,6 @@
 ---
 name: fabric-cli
-description: "Operate the Fabric and Power BI service from the terminal with `fab` and `fab api` (workspaces, items, jobs, export/import, capacities, OneLake, admin REST), and estimate the capacity units an operation will cost before running it. Use for cloud items, not for local PBIP/TMDL/PBIR files."
+description: Use fab or fab api for Fabric workspaces, cloud items, permissions, jobs, OneLake and deployment pipelines. Estimate CU cost before a capacity-consuming operation.
 hooks:
   PreToolUse:
     - matcher: "Bash"
@@ -11,12 +11,10 @@ hooks:
 
 # Fabric CLI (`fab`)
 
-`fab` works on the cloud service only, with a Power BI Pro, PPU or Fabric account; a Fabric capacity is not required. It is installed with `uv tool install ms-fabric-cli`. Use `fab <command> --help` for syntax and `fab desc .<ItemType>` (or a path) for the commands an item type supports; an unknown element such as `fab desc .x` prints the list of valid item types; this skill holds only what the help does not say.
-
 ## Rules
 
 - Run `fab auth status` first; if unauthenticated, ask the user to run `fab auth login`
-- Read `fab <command> --help` the first time you use a command. Never write a flag you have not seen there
+- Check `fab <command> --help` for flags. Use `fab desc .<ItemType>` to list supported commands and `fab desc .x` to discover valid types.
 - Ask when a workspace or item name is unclear, then confirm with `fab exists` or `fab ls`
 - Never move, delete, rename, assign or change properties without the user's explicit direction. A command blocked by permissions is a stop sign, not something to route around
 - CU gate: before anything that consumes capacity (creating items, running notebooks, pipelines or refreshes, large queries, Copilot, scheduled work, preview items such as Plan, Ontology, Graph), estimate the CU-hours and the effect on the capacity. Get explicit approval when the charge is flat or per session, exceeds a quarter of the capacity's daily CU-hours, recurs, cannot be estimated, or the capacity already throttles. Naming a feature is not consent to its cost. Method: [capacity-cost.md](./references/capacity-cost.md)
@@ -25,12 +23,11 @@ hooks:
 - No item-level ACL: `fab acl` works on workspaces, connections and gateways only (`acl ls` on a SemanticModel returns `[UnsupportedCommand]`). `acl set -I` takes an Entra objectId, not a UPN (`acl rm` accepts a UPN); workspace roles are Admin, Member, Contributor, Viewer; there is no `Read` role. Item sharing goes through the REST API ([permissions.md](./references/permissions.md))
 - `fab api -q` queries the envelope `{status_code, text}` (start with `text.`); `fab get -q` queries the item. `fab api` has no `-o`
 - `fab export` does not create parent directories; `mkdir -p` the target first or it fails with `[InvalidPath]`
-- Do not write `.claude/rules` files or other memory unasked
-- While this skill is active, `hooks/fab-guard.sh` asks before fab commands that change the tenant or consume capacity and denies invocations known to fail (`fab api -o`, `fab desc all`, `fab acl` on an item). It needs `jq` and says so on stderr when it is missing
+- While the skill is active, `hooks/fab-guard.sh` checks tenant changes and capacity use. It requires `jq`.
 
 ## Versions
 
-This skill documents fab 1.9.0. Check `fab --version` and upgrade with `uv tool upgrade ms-fabric-cli` unless the user pinned a version. Release notes: https://microsoft.github.io/fabric-cli/release-notes
+Check `fab --version` against the [release notes](https://microsoft.github.io/fabric-cli/release-notes). For a new installation use `uv tool install ms-fabric-cli` with user approval. Fabric CLI supports Pro, PPU and Fabric accounts. Individual operations can require capacity.
 
 Version floor (feature: minimum fab version):
 
@@ -41,7 +38,7 @@ Plan, OrgApp, OrgAppAudience, WarehouseSnapshot items: 1.9.0
 --json shorthand, job start --wait/--timeout/--polling_interval: 1.9.0
 ```
 
-An item type missing from the `fab desc` element list means the installed fab is too old for it; tell the user which version to upgrade to.
+If an item type is missing, check the installed version and spelling before proposing an upgrade.
 
 ## Paths, auth, output
 
@@ -57,17 +54,17 @@ find an item across workspaces: fab find 'sales' -P type=Report -l        # gove
 inspect an item: fab get "ws.Workspace/Model.SemanticModel" -q definition -f
 list data: fab ls "ws.Workspace/LH.Lakehouse/Tables"; fab table schema "<path>"
 query data: scripts below (they resolve ids, hosts and auth); route priority in querying-data.md
-refresh a model: fab api -A powerbi "groups/<ws-id>/datasets/<model-id>/refreshes" -X post -i '{"type":"Full"}'   # 409 while one runs; costs CU
-run a notebook or pipeline: fab job run | fab job start --wait; check the real outcome (see gotchas)
+refresh a model: fab api -A powerbi "groups/<ws-id>/datasets/<model-id>/refreshes" -X post -i '{"type":"Full"}'
+run a notebook or pipeline: fab job run | fab job start --wait; check the real outcome (see Service behaviour)
 export/import: fab export | fab import | fab cp; whole workspace with folders: fab bulk-export "ws.Workspace" -o ./out --recursive
 promote dev to prod: deployment-pipelines.md (pipelines API, or the config-file deploy subcommand)
 service principal for automation: service-principals.md
 ```
 
-## Gotchas
+## Service behaviour
 
 - A job `Completed` only means the process finished. A notebook can catch its own exception and exit a failure payload; read the exit value or run `scripts/run_notebook_checked.py` ([notebooks.md](./references/notebooks.md))
-- Creating or updating a definition is a long-running operation (202 plus `Retry-After`). On fab 1.7.0 `import` took 25-60s for a notebook the server finished in about 1s because of the poll cadence (observed on 1.7.0); `scripts/deploy_notebook.py` polls every 0.3s. fab 1.9.0 release notes say LRO polling was improved and not by how much, so re-measure on 1.9.0 before relying on this
+- Definition writes can return 202. Follow `Retry-After` and check the final status. For notebooks see [import and deployment](references/import-download-deploy.md).
 - `fab ls` browses workspaces, items and lakehouse or warehouse data; on other items read the definition with `fab get`
 - `fab api` is for operations no command covers. Admin endpoints need the admin role; admin writes: 25 per minute, honour `Retry-After` on 429, print the exact command and wait for approval
 - Never put a secret in an argument, file or echoed variable; see [service-principals.md](./references/service-principals.md) and [fab-vs-az.md](./references/fab-vs-az.md)

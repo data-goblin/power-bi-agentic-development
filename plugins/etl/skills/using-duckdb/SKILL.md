@@ -1,11 +1,11 @@
 ---
 name: using-duckdb
-description: "Query Fabric lakehouse or warehouse Delta tables in OneLake with DuckDB, locally with az login or inside a Fabric Python notebook with a storage token. Use for 'attach DuckDB to a lakehouse', 'query OneLake Delta locally', 'use DuckDB in Fabric', and for the DuckDB 2.0 Delta write support."
+description: Query OneLake Delta tables with DuckDB locally or in a Fabric Python notebook. Use for abfss paths, storage tokens, column mapping and Delta write limits.
 ---
 
 # DuckDB over OneLake
 
-DuckDB is 2.0 (2.0.1 on PyPI, 2026-11); docs live under https://duckdb.org/docs/2.0/. Not run against OneLake in this audit: OneLake-specific statements below come from the DuckDB docs or earlier use. Install on Linux with your package manager or from duckdb.org, on macOS `brew install duckdb`, on Windows `winget install DuckDB.cli`; ask before installing.
+These examples target [DuckDB 2.0](https://duckdb.org/docs/2.0/). The OneLake paths have not been tested in this audit.
 
 ## Rules
 

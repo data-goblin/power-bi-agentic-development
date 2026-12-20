@@ -1,11 +1,15 @@
 ---
 name: fabric-capacity
-description: "Read Fabric capacity utilization and per-item CU from the Capacity Metrics app model, repair that app, and start or pause a capacity. Use when a capacity is busy, throttled or at 90 or 100 percent, when asked what consumes CUs, for current utilization or carry forward, or to query or fix the Metrics app model."
+description: Inspect current Fabric capacity utilization, throttling, carry forward and per-item CU. Repair the Capacity Metrics app or start and pause a capacity.
 ---
 
 # Fabric Capacity
 
-Read capacity utilization and per-item CU from the Microsoft Fabric Capacity Metrics semantic model with `fab`, and start or pause a capacity. Needs the `fabric-cli` plugin; its `references/capacity-cost.md` covers budget math, smoothing and throttling. Learn: https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app
+## Rules
+
+- Use DirectQuery for current utilization. Import tables reflect the last refresh of the [Capacity Metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app).
+- Confirm the capacity and get approval before starting or pausing it. Pausing bills outstanding carry forward immediately. Check the `fabric-cli` plugin's `references/capacity-cost.md` first.
+- Check the previous complete timepoint. A background operation can distort the newest sample.
 
 ## Where the numbers live
 
@@ -21,11 +25,9 @@ import (fresh only after a model refresh; a model on shared capacity allows 8 sc
 not available:               Azure Monitor metrics for Microsoft.Fabric/capacities (Microsoft.Fabric is not in the [Azure Monitor supported-metrics index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/metrics-index))
 ```
 
-Anything that must be current (a status bar, "what is using the capacity now") needs the DirectQuery tables.
-
 ## Query with fab
 
-The model sits in a Pro workspace, so there is no XMLA endpoint and `te` cannot connect. Use `executeQueries` through fab. DirectQuery tables need the capacity passed as an M parameter inside a `DEFINE` block; without it the connector fails, and the error reads like a credential problem.
+On shared capacity the model has no XMLA endpoint. Use `executeQueries` through fab. DirectQuery tables need the capacity passed as an M parameter inside a `DEFINE` block; without it the connector fails, and the error reads like a credential problem.
 
 ```bash
 cat > "$TMPDIR/cu.dax" <<'EOF'
@@ -42,7 +44,6 @@ fab api -A powerbi "groups/<metrics-ws-id>/datasets/<metrics-model-id>/executeQu
 ```
 
 - `CU Detail` values are CU-seconds per 30 s timepoint, already smoothed; utilization % = (Interactive + Background) / (Base capacity units * 30). `CU limit` is a ratio (1.0), not a denominator
-- The newest timepoint can hold a whole background operation charged at its start (thousands of percent); read the one before it
 - Capacity IDs: `fab api -A powerbi capacities`
 - Per item for a day: `SUMMARIZECOLUMNS(Items[Workspace name], Items[Item kind], Items[Item name], TREATAS({DATE(y,m,d)}, 'Metrics By Item And Day'[Date]), "CUs", SUM('Metrics By Item And Day'[CU (s)]))`
 - Schema: `INFO.VIEW.TABLES()`, `INFO.VIEW.COLUMNS()`, `INFO.VIEW.MEASURES()` work over `executeQueries`; `INFO.TABLES()` and measure expressions do not
@@ -64,7 +65,7 @@ Seen on one tenant; install steps: https://learn.microsoft.com/en-us/fabric/ente
 
 - The data source OAuth token expires after 90 days without use (`AADSTS700082`); refresh stops silently. Re-enter the credential, then refresh
 - Saving the credential with "Skip test connection" ticked refreshes fine but fails every DirectQuery with `The credentials provided for the CapacityMetricsCES source are invalid` (`QueryUserError`). Save again with the box unticked; open the settings page with `?alwaysPromptForContentProviderCreds=true` to force a fresh OAuth prompt and choose the capacity admin account
-- If it still fails after several credential re-entries, delete the app workspace and install the app fresh (`UTC_offset` in standard time, OAuth2); a fresh install has new workspace and model IDs
+- If credentials still fail, propose a fresh installation and get explicit permission before deleting any workspace (`UTC_offset` in standard time, OAuth2); a fresh install has new workspace and model IDs
 - Updating an old app version (47 from 2024 could not serve DirectQuery) keeps the IDs but appends a date to the workspace name; rename it back, since fab and te paths break on `/`
 - The credential account must be a capacity admin of every capacity queried. Keep the workspace on shared capacity; moving it to PPU for XMLA did not help
 

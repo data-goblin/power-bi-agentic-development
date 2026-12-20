@@ -70,8 +70,7 @@ fab import "ws.Workspace/MyNotebook.Notebook" -i ./MyNotebook.Notebook -f
 fab job run "ws.Workspace/MyNotebook.Notebook" --timeout 600
 ```
 
-- `fab import` took 25 to 60 s on fab 1.7.0 (observed) because it polled the create LRO at the server's `Retry-After: 20`, though the work itself finishes in about 1 s; fab 1.9.0 release notes say LRO polling was improved without a number, so re-measure there
-- `uv run ${CLAUDE_SKILL_DIR}/scripts/deploy_notebook.py` tight-polls (about 0.3 s, `--poll-interval`) and deploys in 1 to 2 s; it detects create versus update (see [import-download-deploy.md](./import-download-deploy.md))
+For definition updates and polling intervals see [import and deployment](import-download-deploy.md).
 
 ```yaml
 "Not supported language": language_info.name missing

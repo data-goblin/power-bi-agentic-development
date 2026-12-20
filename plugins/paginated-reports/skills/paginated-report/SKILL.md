@@ -1,6 +1,6 @@
 ---
 name: paginated-report
-description: Authors, validates, publishes and renders Power BI paginated reports (.rdl). Use for "paginated report", ".rdl", "Report Builder", "Power BI Report Builder", "PBIRS", invoices or statements that must print, a paginated report on a semantic model (PBIDATASET), or publishing and exporting an .rdl to PDF. Not for interactive PBIR reports.
+description: Author, validate, publish or export a Power BI paginated report (.rdl). Use for Report Builder, PBIDATASET parameters, PDF pagination or PBIRS.
 ---
 
 # Paginated reports (RDL)
@@ -25,12 +25,8 @@ description: Authors, validates, publishes and renders Power BI paginated report
 5. Publish: `scripts/publish_rdl.sh report.rdl <workspaceId>` (Imports API upload, picks Abort or Overwrite itself). Confirm the workspace with the user first
 6. Render and confirm: `scripts/export_rdl.sh <reportId> <workspaceId> pdf out.pdf`. The report is done only when the PDF is non-empty and shows the expected rows; a green validator is not enough. Details: [publish and export](../../wiki/paginated-publish-and-export.md)
 
-## What the validator checks
-
-Well-formedness, 2016 namespace, `ReportID` GUID, top-level order, unique names, tablix column, row and cell counts, dataset, data source and image references, unit suffixes, the PDF width trap, and that every `Fields!X`, `Parameters!X` and `ReportItems!X` in an expression resolves to a field of the dataset in scope, a report parameter or a named item. It warns on QueryParameters the query never uses. It does not check DAX, SQL or rendering.
-
 ## References
 
 - Real samples to copy constructs from (charts, matrix, sparklines): [example reports](../../wiki/paginated-example-reports.md)
 - REST surface beyond publish and export (data source binding, gateways, RLS, admin): the fabric-cli plugin's wiki page `wiki/paginated-reports.md`
-- Author DAX for `PBIDATASET` datasets with the `dax` skill of the semantic-models plugin before pasting it into `<CommandText>`
+- For slow dataset queries, use the `dax` skill in `semantic-models` to inspect server timings.
