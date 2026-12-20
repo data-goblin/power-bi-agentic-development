@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-26.45-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-0.27.0-blue" alt="Version">
   <img src="https://img.shields.io/badge/Power_BI-F2C811?logo=powerbi&logoColor=000" alt="Power BI">
   <img src="https://img.shields.io/badge/Microsoft_Fabric-008272" alt="Microsoft Fabric">
   <img src="https://img.shields.io/badge/Tabular_Editor-2E7D32" alt="Tabular Editor">
@@ -24,6 +24,9 @@
 > consolidated, renamed, removed, or made less automatic between weekly releases in this range.
 > Pin **26.25 or earlier** if you need the pre-transition skill structure and behavior; do not
 > assume compatibility from one transition release to the next.
+>
+> **Version numbers are back to `0.n.x`.** v0.27.0 is the release after v26.45; installed plugins
+> update to it even though the number is lower.
 
 ---
 
@@ -171,7 +174,10 @@ The repo contains skills, agents, and hooks.
 
 Hook checks can be individually toggled via config files. Set any check to `false` to disable it:
 - `plugins/pbip/hooks/config.yaml` -- PBIR, TMDL, and report binding validation
-- `plugins/pbi-desktop/hooks/config.yaml` -- DAX references, measure metadata, referential integrity, metadata cache
+- `plugins/tabular-editor/hooks/config.yaml` -- C# script compile check
+- `plugins/pbi-desktop/hooks/config.yaml` -- Windows only: `te validate --local` after model saves and a measure-metadata note; the hooks say at session start when they are off
+- `plugins/paginated-reports/hooks/config.yaml` -- RDL validation
+- `plugins/custom-visuals/hooks/config.yaml` -- Deneb and SVG measure lint
 
 ### Power BI and Fabric skills, agents, and hooks: available plugins
 
@@ -193,11 +199,12 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`bpa-rules`](plugins/tabular-editor/skills/bpa-rules/) | Create and improve Best Practice Analyzer rules for models |
-| Skill | [`c-sharp-scripting`](plugins/tabular-editor/skills/c-sharp-scripting/) | C# scripting and macros for TE |
+| Skill | [`bpa-rules`](plugins/tabular-editor/skills/bpa-rules/) | Write, debug and run Best Practice Analyzer rules, proven with `te bpa run` |
+| Skill | [`c-sharp-scripting`](plugins/tabular-editor/skills/c-sharp-scripting/) | C# scripts for Tabular Editor: `te script` versus the TE3 and TE2 desktop apps, what does not run headless, about 180 examples |
 | Skill | [`te-cli`](plugins/tabular-editor/skills/te-cli/) | Cross-platform Tabular Editor CLI (`te`, preview) for semantic models from the terminal |
-| Skill | [`te2-cli`](plugins/tabular-editor/skills/te2-cli/) | Tabular Editor 2 CLI usage and automation (not TE3) |
-| Skill | [`te-docs`](plugins/tabular-editor/skills/te-docs/) | Tabular Editor documentation search, TE3 config files. Uses [`pbi-search`](https://github.com/data-goblin/pbi-search) CLI |
+| Skill | [`te2-cli`](plugins/tabular-editor/skills/te2-cli/) | TE2 (`TabularEditor.exe`) gotchas and porting to `te` with `te util migrate` |
+| Skill | [`te-docs`](plugins/tabular-editor/skills/te-docs/) | Tabular Editor documentation lookup and the TE3 `.tmuo` user options file. Uses [`pbi-search`](https://github.com/data-goblin/pbi-search) CLI when installed |
+| Hook | C# script check | After a `.csx` edit, `te script --validate` compiles the script; advisory, never blocks |
 | Command | [`/suggest-rule`](plugins/tabular-editor/commands/suggest-rule.md) | Generate BPA rules from descriptions |
 | Agent | [`bpa-expression-helper`](plugins/tabular-editor/agents/bpa-expression-helper.agent.md) | Debug and improve BPA rule expressions |
 
@@ -208,13 +215,11 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`connect-pbid`](plugins/pbi-desktop/skills/connect-pbid/) | Explore, query, and modify a model in Power BI Desktop, and reload/screenshot the report canvas via the Desktop Bridge |
-| Agent | [`query-listener`](plugins/pbi-desktop/agents/query-listener.agent.md) | Capture DAX queries from Power BI Desktop visuals in real time |
-| Hook | DAX reference validation | Validates table, column, and measure references against the connected model; suggests corrections |
-| Hook | Measure metadata enforcement | Blocks adding measures without DisplayFolder, Description, and FormatString |
-| Hook | Referential integrity check | Reports unmatched many-side keys after relationship or column changes |
-| Hook | Metadata cache refresh | Auto-snapshots model metadata on TOM connect or model modification |
-| Hook | Compatibility level check | Reports features available by upgrading; optional auto-upgrade |
+| Skill | [`connect-pbid`](plugins/pbi-desktop/skills/connect-pbid/) | Windows only: traces, port discovery, TOM, and the Desktop Bridge for a running Power BI Desktop; `te --local` covers ordinary model edits |
+| Agent | [`query-listener`](plugins/pbi-desktop/agents/query-listener.agent.md) | Capture DAX queries from Power BI Desktop visuals with a trace subscription |
+| Hook | Model validation | Windows only: after a command that saves model changes, `te validate --local` checks the open Desktop model; a validation error is returned to the agent |
+| Hook | Measure metadata note | After the same commands, lists visible measures without a description, display folder or format string; never blocks |
+| Hook | Session start note | Says when the hooks are off because the machine is not Windows or `te` is missing |
 
 </details>
 
@@ -223,13 +228,13 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`pbip`](plugins/pbip/skills/pbip/) | Power BI Project (PBIP) format, structure, and file types |
-| Skill | [`tmdl`](plugins/pbip/skills/tmdl/) | Author and edit TMDL files directly |
-| Skill | [`pbir-format`](plugins/pbip/skills/pbir-format/) | Author and edit PBIR metadata files directly (visual.json, report.json, themes, filters, report extensions, visual calculations) |
-| Agent | [`pbip-validator`](plugins/pbip/agents/pbip-validator.agent.md) | Validate PBIP project structure, TMDL syntax, and PBIR schemas |
-| Hook | PBIR validation | Validates PBIR structure, required fields, naming conventions, and schema URLs |
-| Hook | Report binding validation | Validates semantic model binding (byPath directory exists; byConnection model exists via `fab exists`) |
-| Hook | TMDL validation | Validates TMDL structural syntax |
+| Skill | [`pbip`](plugins/pbip/skills/pbip/) | PBIP project structure, thick and thin reports, gotchas that make pages vanish in Desktop, project validation |
+| Skill | [`tmdl`](plugins/pbip/skills/tmdl/) | Diagnose TMDL parse and reference errors, check function syntax and convert BIM to TMDL. Use `te-cli` for object changes |
+| Skill | [`pbir-format`](plugins/pbip/skills/pbir-format/) | Read-only reference for the PBIR format (visual.json, page.json, filters, schema versions, enum codes); changes go through `pbir` |
+| Agent | [`pbip-validator`](plugins/pbip/agents/pbip-validator.agent.md) | Runs `validate_pbip.py`, `pbir validate` and `te validate` on a project and triages the findings |
+| Hook | PBIR validation | After a Write or Edit in a `.Report` folder: JSON syntax, the page and visual name rule, then `pbir validate` (errors in the edited file block); a jq fallback when `pbir` is missing, which it says once per session |
+| Hook | Report binding validation | `definition.pbir` has byPath or byConnection and a byPath target exists; the `fab exists` check for byConnection is off by default |
+| Hook | TMDL validation | Runs `te validate` on the model after a `.tmdl` edit; parse errors block, reference and DAX errors are advisory; says so once per session when `te` is missing |
 
 </details>
 
@@ -238,16 +243,17 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`create-pbi-report`](plugins/reports/skills/create-pbi-report/) | Step-by-step workflow for building a complete report from scratch via the `pbir` CLI: model discovery, pages, theme, visuals, field binding, filtering, formatting, validation, publishing |
-| Skill | [`pbi-report-design`](plugins/reports/skills/pbi-report-design/) | The Power BI report design canon: design identity, visual hierarchy, layout, color discipline, chart selection, KPI/table design, accessibility. Shared reference used by the other report skills |
-| Skill | [`modifying-theme-json`](plugins/reports/skills/modifying-theme-json/) | Design, enforce, audit, and validate report themes through the `pbir` CLI |
-| Skill | [`review-report`](plugins/reports/skills/review-report/) | Actionable feedback on report quality, usage, and effectiveness; usage analysis, health checks |
-| Skill | [`pbir-cli`](plugins/reports/skills/pbir-cli/) | Programmatic report manipulation via the [`pbir` CLI](https://github.com/maxanatsko/pbir.tools), including live Power BI Desktop refresh and page screenshots |
-| Mod | [`/report-pane`](plugins/reports/hooks/) | Report pane: pages, visuals, bookmarks, filters and report measures of the `.Report` folder as a tree that follows `pbir`, with live highlights of what Claude reads or changes. Optional arg: a path to a `.Report` folder. Icons: [FabricSymbols NF](https://github.com/data-goblin/fabric-nf) |
+| Skill | [`create-pbi-report`](plugins/reports/skills/create-pbi-report/) | Owns the new-report workflow via the `pbir` CLI: brief, model discovery, page and visual placement checked with `pbir validate --qa`, interactivity, validation, sandbox publishing |
+| Skill | [`pbi-report-design`](plugins/reports/skills/pbi-report-design/) | Choose a tone, a recurring element and one decision per page before planning visuals, KPI comparisons, colour, accessibility and phone layouts |
+| Skill | [`modifying-theme-json`](plugins/reports/skills/modifying-theme-json/) | Create, standardise, audit and validate report themes through the `pbir` CLI, checked against theme schema 2.159 |
+| Skill | [`review-report`](plugins/reports/skills/review-report/) | Report review: runs `pbir validate`, `pbir bpa`, `pbir usage` and `pbir access` first, then interprets usage, performance, accessibility and governance |
+| Skill | [`pbir-cli`](plugins/reports/skills/pbir-cli/) | Rules and gotchas for the [`pbir` CLI](https://github.com/maxanatsko/pbir.tools); Windows-only Power BI Desktop refresh and screenshots |
+| Hook | [`pbir-nudge`](plugins/reports/hooks/README.md) | Advice (never a block) to use `pbir` instead of hand-editing PBIR JSON, once per session |
+| Mod | [`/report-pane`](plugins/reports/hooks/README.md) | Report pane: pages, visuals, bookmarks, filters and report measures of the `.Report` folder as a tree that follows `pbir`, with live highlights of what Claude reads or changes. Optional arg: a path to a `.Report` folder. Icons: [FabricSymbols NF](https://github.com/data-goblin/fabric-nf) |
 | Agent | [`deneb-reviewer`](plugins/reports/agents/deneb-reviewer.agent.md) | Review Deneb visual specs for Vega/Vega-Lite syntax and conventions |
 | Agent | [`svg-reviewer`](plugins/reports/agents/svg-reviewer.agent.md) | Review SVG DAX measures for syntax and design quality |
-| Agent | [`r-reviewer`](plugins/reports/agents/r-reviewer.agent.md) | Review R visual scripts (ggplot2) for Power BI conventions |
-| Agent | [`python-reviewer`](plugins/reports/agents/python-reviewer.agent.md) | Review Python visual scripts (matplotlib/seaborn) for Power BI conventions |
+| Agent | [`r-reviewer`](plugins/reports/agents/r-reviewer.agent.md) | Review R visual scripts for Power BI conventions; flags that R visuals retire in May 2027 |
+| Agent | [`python-reviewer`](plugins/reports/agents/python-reviewer.agent.md) | Review Python visual scripts for Power BI conventions; flags that Python visuals retire in May 2027 |
 
 </details>
 
@@ -257,22 +263,22 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 | Type | Name | Description |
 |------|------|-------------|
 | Skill | [`paginated-report`](plugins/paginated-reports/skills/paginated-report/) | Author, validate, publish, and test Power BI paginated reports in RDL format (Report Builder, PBIRS/SSRS-compatible); connect to a semantic model, render to PDF/Excel |
-| Hook | RDL validation | Validates `.rdl` structure after Write/Edit and on Bash commands touching `.rdl` files; blocks on structural errors only |
+| Hook | RDL validation | After Write/Edit of an `.rdl` (not Bash), runs `validate_rdl.py`: structure, references, the PDF width trap, `Fields!` and `Parameters!` references; blocks on errors only; needs Python 3.8 or later and says so on stderr when it is missing |
 
 </details>
 
 <details>
-<summary><img src="media/icons/custom-visuals.svg" alt="" height="20"> <strong>custom-visuals</strong> &ensp; Build Deneb, Python, R, SVG, and pbiviz custom visuals for Power BI</summary>
+<summary><img src="media/icons/custom-visuals.svg" alt="" height="20"> <strong>custom-visuals</strong> &ensp; Build Deneb, SVG and pbiviz visuals for Power BI. Use script-visuals to maintain or migrate R and Python visuals before May 2027</summary>
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`deneb-visuals`](plugins/custom-visuals/skills/deneb-visuals/) | Deneb visual creation, Vega/Vega-Lite spec authoring, Deneb best practices for PBIR reports |
-| Skill | [`r-visuals`](plugins/custom-visuals/skills/r-visuals/) | Custom R visuals (ggplot2) for Power BI reports |
-| Skill | [`python-visuals`](plugins/custom-visuals/skills/python-visuals/) | Custom Python visuals (matplotlib/seaborn) for Power BI reports |
-| Skill | [`svg-visuals`](plugins/custom-visuals/skills/svg-visuals/) | SVG generation via DAX measures and extension measures for inline chart visualizations (sparklines, bullet charts, KPI indicators, and more) |
-| Skill | [`powerbi-custom-visuals`](plugins/custom-visuals/skills/powerbi-custom-visuals/) | Power BI developer custom visual (`.pbiviz`) development with the `pbiviz` toolchain and its MCP server: scaffold, build, debug, package, certify, publish to AppSource |
+| Skill | [`deneb-visuals`](plugins/custom-visuals/skills/deneb-visuals/) | Deneb 2.0 Vega/Vega-Lite visuals in PBIR reports: spec rules, field names, theme colors, cross-filtering, templates |
+| Skill | [`script-visuals`](plugins/custom-visuals/skills/script-visuals/) | Maintain or migrate R and Python visuals before May 2027. Diagnose blank renders in the service. |
+| Skill | [`svg-visuals`](plugins/custom-visuals/skills/svg-visuals/) | DAX measures that return SVG for table and matrix cells, image visuals, new cards and button slicers |
+| Skill | [`powerbi-custom-visuals`](plugins/custom-visuals/skills/powerbi-custom-visuals/) | Power BI developer custom visual (`.pbiviz`) development with the `pbiviz` toolchain and its MCP server: scaffold, lint, package, certify, publish to AppSource, replace R and Python visuals |
+| Hook | Visual lint | After Write/Edit of `*.vl.json`, `*.vega.json` (Deneb specs) and `*.dax` (SVG measures), runs `lint_visuals.py`; blocks on removed Deneb fields and broken SVG data URIs, returns the rest as context; needs Python 3.8 or later and says so on stderr when it is missing |
 
-Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-reviewer`, `python-reviewer`) ship in the `reports` plugin above.
+The reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-reviewer`, `python-reviewer`) ship in the `reports` plugin, not in `custom-visuals`; install `reports` to use them. R and Python visuals retire in May 2027 ([Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview))
 
 </details>
 
@@ -281,13 +287,13 @@ Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-rev
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`semantic-model`](plugins/semantic-models/skills/semantic-model/) | Design, build, refresh, and review semantic models through a `te`-first tool cascade |
-| Skill | [`organize-semantic-model`](plugins/semantic-models/skills/organize-semantic-model/) | Organize a model end to end: names, folders, hierarchies, descriptions, formats, UDFs, perspectives, translations, roles |
-| Skill | [`refresh-semantic-model`](plugins/semantic-models/skills/refresh-semantic-model/) | Trigger or troubleshoot refreshes |
-| Skill | [`lineage-analysis`](plugins/semantic-models/skills/lineage-analysis/) | Trace downstream reports from a semantic model across workspaces |
-| Skill | [`power-query`](plugins/semantic-models/skills/power-query/) | Write M expressions, debug query folding, execute M locally or via Fabric API |
-| Skill | [`dax`](plugins/semantic-models/skills/dax/) | Write, debug, and optimize DAX in semantic models. Contributed by [Justin Martin](https://daxnoob.blog) |
-| Agent | [`semantic-model-auditor`](plugins/semantic-models/agents/semantic-model-auditor.agent.md) | Audit semantic models for quality, memory, DAX, and design issues |
+| Skill | [`semantic-model`](plugins/semantic-models/skills/semantic-model/) | Build, change and review models with verified `te` commands, a BPA rule file and gotcha pages; owns the DAX object-reference convention |
+| Skill | [`organize-semantic-model`](plugins/semantic-models/skills/organize-semantic-model/) | Organize a model end to end with the house conventions: names, folders, descriptions, formats, UDFs |
+| Skill | [`refresh-semantic-model`](plugins/semantic-models/skills/refresh-semantic-model/) | Enhanced Refresh REST API through `fab api`: partitions, status, cancel, troubleshooting |
+| Skill | [`lineage-analysis`](plugins/semantic-models/skills/lineage-analysis/) | Find the reports and items that consume a semantic model across workspaces, with `fab api` |
+| Skill | [`power-query`](plugins/semantic-models/skills/power-query/) | Run and test M partition expressions through the Fabric Dataflow executeQuery API |
+| Skill | [`dax`](plugins/semantic-models/skills/dax/) | Tune slow DAX with server timings and trace cues. Contributed by [Justin Martin](https://daxnoob.blog) |
+| Agent | [`semantic-model-auditor`](plugins/semantic-models/agents/semantic-model-auditor.agent.md) | Audit a model with `te validate`, `te bpa run`, `te deps` and `te vertipaq` |
 
 </details>
 
@@ -296,8 +302,8 @@ Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-rev
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`fabric-cli`](plugins/fabric-cli/skills/fabric-cli/) | Fabric CLI (fab) for any remote operation in Power BI or Fabric (works fully on Pro, PPU; Fabric not required) |
-| Command | [`/migrating-fabric-trial-capacities`](plugins/fabric-cli/commands/migrating-fabric-trial-capacities.md) | Migrate workspaces from trial to production capacity |
+| Skill | [`fabric-cli`](plugins/fabric-cli/skills/fabric-cli/) | Fabric CLI (fab) and `fab api` for cloud operations in Power BI or Fabric, with a CU-cost gate before anything that consumes capacity; the CLI works on Pro and PPU, admin and capacity operations need the admin role or a capacity |
+| Command | [`/migrating-fabric-trial-capacities`](plugins/fabric-cli/commands/migrating-fabric-trial-capacities.md) | Move workspaces from a trial capacity to another capacity; prints a plan first, assigns only after approval, never auto-invoked |
 | Mod | [`/fabric-pane`](plugins/fabric-cli/hooks/) | Fabric pane: workspaces and items as a tree that follows `fab`, with live highlights, copy of fab paths, open in Fabric, and open semantic models in `te`. Optional arg: a workspace to reveal. Icons: [FabricSymbols NF](https://github.com/data-goblin/fabric-nf) |
 
 </details>
@@ -307,7 +313,8 @@ Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-rev
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`audit-tenant-settings`](plugins/fabric-admin/skills/audit-tenant-settings/) | Audit Fabric and Power BI tenant settings, delegated overrides, and Entra security group membership |
+| Skill | [`audit-tenant-settings`](plugins/fabric-admin/skills/audit-tenant-settings/) | Audit Fabric and Power BI tenant settings (189 in the baseline), delegated overrides, and Entra security group membership; read-only, needs a Fabric admin |
+| Skill | [`fabric-capacity`](plugins/fabric-admin/skills/fabric-capacity/) | Read capacity utilization and per-item CU from the Capacity Metrics app model, repair the app, start and pause a capacity |
 
 </details>
 
@@ -334,8 +341,10 @@ Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-rev
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`querying-fabric`](plugins/dashboards/skills/querying-fabric/) | DAX (and T-SQL) queries through a Fabric connector or MCP server for Claude Dashboards: reuse the model's measures instead of writing new ones, give every KPI a target and a trend, crossfilter every visual through query parameters, plus DAX query syntax, time intelligence and an execute-inspect-fix test loop. Derived from the `dax-authoring` skill that Microsoft ships with Fabric Apps |
-| Skill | [`creating-good-dashboards`](plugins/dashboards/skills/creating-good-dashboards/) | Dashboard comment etiquette (never resolve comments yourself; reply in a few short bullets) and visual style after Stephen Few and Edward Tufte: one screen, KPIs with target and trend, data-ink, one accent colour, direct labels, crossfiltering |
+| Skill | [`querying-fabric`](plugins/dashboards/skills/querying-fabric/) | DAX (and T-SQL) queries through a Fabric connector or MCP server for Claude Dashboards: reuse the model's measures, give every KPI a target and a trend, crossfilter through query parameters, lint and test every query. Derived from the MIT `dax-authoring` skill in microsoft/rayfin |
+| Hook | [`lint-dax`](plugins/dashboards/hooks/lint-dax.sh) | Lints `.dax` files after Write or Edit with `lint_dax.py`; findings are advice to the model, never a block; says so on stderr when Python is missing |
+| Skill | [`creating-good-dashboards`](plugins/dashboards/skills/creating-good-dashboards/) | Dashboard comment etiquette (never resolve comments yourself; reply in a few short bullets) and restyling that reuses the user's own visual system first |
+| Hook | [`ask-before-resolve`](plugins/dashboards/hooks/ask-before-resolve.sh) | Asks the user to confirm before Claude resolves a dashboard comment thread |
 
 </details>
 
@@ -344,8 +353,8 @@ Reviewer agents for these visual types (`deneb-reviewer`, `svg-reviewer`, `r-rev
 
 | Type | Name | Description |
 |------|------|-------------|
-| Skill | [`executing-spark`](plugins/etl/skills/executing-spark/) | Execute arbitrary Python or PySpark code on Fabric Spark compute without creating a notebook artifact; ephemeral Livy sessions with full Delta table access |
-| Skill | [`using-duckdb`](plugins/etl/skills/using-duckdb/) | Query Fabric lakehouse and warehouse data with DuckDB, locally or inside a Fabric notebook; data freshness and quality checks |
+| Skill | [`executing-spark`](plugins/etl/skills/executing-spark/) | Run PySpark or Python on Fabric Spark compute through the Livy API without a notebook item (sessions and batches) |
+| Skill | [`using-duckdb`](plugins/etl/skills/using-duckdb/) | Query Fabric lakehouse and warehouse Delta tables with DuckDB 2.0 over OneLake, locally or inside a Fabric notebook; Delta writes are limited to create and append |
 
 </details>
 

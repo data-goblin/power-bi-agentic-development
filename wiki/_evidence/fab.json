@@ -1,0 +1,387 @@
+{
+ "commands": {
+  "": [
+   "--help",
+   "--version"
+  ],
+  "acl": [
+   "--help"
+  ],
+  "acl get": [
+   "--json",
+   "--output",
+   "--output_format",
+   "--query",
+   "--skill"
+  ],
+  "acl ls": [
+   "--json",
+   "--long",
+   "--output_format",
+   "--query",
+   "--skill"
+  ],
+  "acl rm": [
+   "--force",
+   "--identity",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "acl set": [
+   "--force",
+   "--identity",
+   "--json",
+   "--output_format",
+   "--role",
+   "--skill"
+  ],
+  "api": [
+   "--audience",
+   "--headers",
+   "--input",
+   "--json",
+   "--method",
+   "--output_format",
+   "--params",
+   "--query",
+   "--show_headers",
+   "--skill"
+  ],
+  "assign": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--workspace"
+  ],
+  "auth": [
+   "--help"
+  ],
+  "auth login": [
+   "--azure-cli",
+   "--certificate",
+   "--federated-token",
+   "--identity",
+   "--json",
+   "--output_format",
+   "--password",
+   "--skill",
+   "--tenant",
+   "--username"
+  ],
+  "auth logout": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "auth status": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "bulk-export": [
+   "--force",
+   "--json",
+   "--output",
+   "--output_format",
+   "--recursive",
+   "--skill"
+  ],
+  "cd": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "config": [
+   "--help"
+  ],
+  "config clear-cache": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "config get": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "config ls": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "config set": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "cp": [
+   "--block_on_path_collision",
+   "--force",
+   "--json",
+   "--output_format",
+   "--recursive",
+   "--skill"
+  ],
+  "deploy": [
+   "--bulk_publish",
+   "--config",
+   "--force",
+   "--json",
+   "--output_format",
+   "--params",
+   "--skill",
+   "--target_env"
+  ],
+  "desc": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "exists": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "export": [
+   "--all",
+   "--force",
+   "--format",
+   "--json",
+   "--output",
+   "--output_format",
+   "--skill"
+  ],
+  "find": [
+   "--json",
+   "--long",
+   "--output_format",
+   "--params",
+   "--query",
+   "--skill"
+  ],
+  "get": [
+   "--force",
+   "--json",
+   "--output",
+   "--output_format",
+   "--query",
+   "--skill",
+   "--verbose"
+  ],
+  "import": [
+   "--force",
+   "--format",
+   "--input",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "job": [
+   "--help",
+   "--wait"
+  ],
+  "job run": [
+   "--config",
+   "--input",
+   "--json",
+   "--output_format",
+   "--params",
+   "--polling_interval",
+   "--skill",
+   "--timeout"
+  ],
+  "job run-cancel": [
+   "--id",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--wait"
+  ],
+  "job run-list": [
+   "--json",
+   "--output_format",
+   "--schedule",
+   "--skill"
+  ],
+  "job run-rm": [
+   "--force",
+   "--id",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "job run-sch": [
+   "--days",
+   "--enable",
+   "--end",
+   "--input",
+   "--interval",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--start",
+   "--type"
+  ],
+  "job run-status": [
+   "--id",
+   "--json",
+   "--output_format",
+   "--schedule",
+   "--skill"
+  ],
+  "job run-update": [
+   "--days",
+   "--disable",
+   "--enable",
+   "--end",
+   "--id",
+   "--input",
+   "--interval",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--start",
+   "--type"
+  ],
+  "job start": [
+   "--config",
+   "--input",
+   "--json",
+   "--output_format",
+   "--params",
+   "--polling_interval",
+   "--skill",
+   "--timeout",
+   "--wait"
+  ],
+  "label": [
+   "--help"
+  ],
+  "label list-local": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "label rm": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "label set": [
+   "--force",
+   "--json",
+   "--name",
+   "--output_format",
+   "--skill"
+  ],
+  "ln": [
+   "--force",
+   "--input",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--target",
+   "--type"
+  ],
+  "ls": [
+   "--all",
+   "--json",
+   "--long",
+   "--output_format",
+   "--query",
+   "--skill"
+  ],
+  "mkdir": [
+   "--json",
+   "--output_format",
+   "--params",
+   "--skill"
+  ],
+  "mv": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--recursive",
+   "--skill"
+  ],
+  "open": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "pwd": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "rm": [
+   "--force",
+   "--hard",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "set": [
+   "--force",
+   "--input",
+   "--json",
+   "--output_format",
+   "--query",
+   "--skill"
+  ],
+  "start": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "stop": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "table": [
+   "--help"
+  ],
+  "table load": [
+   "--extension",
+   "--file",
+   "--format",
+   "--json",
+   "--mode",
+   "--output_format",
+   "--skill"
+  ],
+  "table optimize": [
+   "--json",
+   "--output_format",
+   "--skill",
+   "--vorder",
+   "--zorder"
+  ],
+  "table schema": [
+   "--json",
+   "--output_format",
+   "--skill"
+  ],
+  "table vacuum": [
+   "--json",
+   "--output_format",
+   "--retain_n_hours",
+   "--skill"
+  ],
+  "unassign": [
+   "--force",
+   "--json",
+   "--output_format",
+   "--skill",
+   "--workspace"
+  ]
+ },
+ "tool": "fab",
+ "version": "1.9.0"
+}

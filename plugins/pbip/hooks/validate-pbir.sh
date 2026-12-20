@@ -1,436 +1,143 @@
 #!/bin/bash
-#
-# PostToolUse hook: validate PBIR structure in .Report/ files
-#
-# Handles Write, Edit, and Bash tool use. Extracts file paths and validates:
-#   1. JSON syntax (jq empty)
-#   2. Folder name spaces (pages/visuals won't render)
-#   3. Required fields per file type (from Microsoft JSON schemas)
-#   4. $schema URL format
-#   5. Visual/page name format (word chars and hyphens only)
-#   6. visualContainerObjects names against Microsoft's core visual catalog
-#      (self-contained enum check; allowlist in core-visual-catalog.json)
-#
-# Checks can be toggled via config.yaml in the same directory as this script.
-#
-# Exit codes:
-#   0 - OK or not applicable
-#   2 - Blocking: validation error detected
-#
 
-# Strict mode intentionally relaxed; favors continuing execution over spurious
-# exits on Windows Git Bash. Every failing path below exits 0 or 2 explicitly.
 set -o pipefail
+INPUT=$(cat 2>/dev/null)
+[[ "$INPUT" == *.Report[/\\]* ]] || exit 0
+# shellcheck source=lib.sh
+. "$(dirname "${BASH_SOURCE[0]:-$0}")/lib.sh" 2>/dev/null || exit 0
+cfg_enabled all_hooks_enabled || exit 0
 
-INPUT=$(cat 2>/dev/null || printf '%s' '{}')
-
-# Skip if jq not available
-command -v jq &>/dev/null || exit 0
-
-# ── Config ──────────────────────────────────────────────────────────────────
-HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd)" || exit 0
-HOOK_CONFIG="$HOOK_DIR/config.yaml"
-
-# Master kill-switch (Windows escape hatch)
-if [[ -f "$HOOK_CONFIG" ]] && grep -qE "^all_hooks_enabled:[[:space:]]*false" "$HOOK_CONFIG" 2>/dev/null; then
+if ! command -v jq >/dev/null 2>&1; then
+    note_once nojq "pbip hooks: jq is not installed, so PBIR and TMDL edits are not checked. Install jq, or run pbir validate and te validate by hand."
     exit 0
 fi
 
-check_enabled() {
-    local check_name="$1"
-    [[ -f "$HOOK_CONFIG" ]] || return 0
-    grep -qE "^${check_name}:\\s*false" "$HOOK_CONFIG" 2>/dev/null && return 1
-    return 0
+FILE_PATH=$(edited_path) || exit 0
+case "$FILE_PATH" in *.Report/*.json | *.Report/*.pbir) ;; *) exit 0 ;; esac
+
+REPORT_ROOT="${FILE_PATH%%.Report/*}.Report"
+REL="${FILE_PATH#*.Report/}"
+DIR="${FILE_PATH%/*}"
+BASENAME="${FILE_PATH##*/}"
+NAME_RULE='^[[:alnum:]_-]{1,50}$'
+
+fail() {
+    printf 'PBIR validation failed: %s\n\n%s\n\nSee the pbir-format skill; prefer pbir commands over hand-editing PBIR JSON.\n' "$FILE_PATH" "$1" >&2
+    exit 2
 }
 
-SKILL_TIP="Tip: use the pbir-format skill if you are modifying PBIR files directly. Use the pbir-cli skill if you are using the pbir CLI."
+name_of() { jq_text '.name // empty' "$1"; }
 
-
-# ── Validate a single file ──────────────────────────────────────────────────
-# Returns 0 on pass, 2 on blocking error (message already written to stderr).
-
-validate_file() {
-    local FILE_PATH="$1"
-
-    # Normalize path separators
-    FILE_PATH="${FILE_PATH//\\//}"
-
-    # Must be a JSON or PBIR file
-    case "$FILE_PATH" in
-        *.json|*.pbir) ;;
-        *) return 0 ;;
-    esac
-
-    # Must be inside a .Report/ directory
-    [[ ! "$FILE_PATH" =~ \.Report/ ]] && return 0
-
-    # File must exist
-    [[ -f "$FILE_PATH" ]] || return 0
-
-    # ── JSON syntax ─────────────────────────────────────────────────────
-    if check_enabled json_syntax && ! ERROR=$(jq empty "$FILE_PATH" 2>&1); then
-        echo "JSON validation failed: $FILE_PATH" >&2
-        echo "" >&2
-        echo "$ERROR" >&2
-        echo "" >&2
-        echo "Fix the JSON syntax error before continuing." >&2
-        echo "" >&2
-        echo "$SKILL_TIP" >&2
-        return 2
-    fi
-
-    # Remaining checks only apply to .Report/ files
-    [[ ! "$FILE_PATH" =~ \.Report/ ]] && return 0
-
-    local BASENAME
-    BASENAME=$(basename "$FILE_PATH")
-
-    # ── Folder name spaces ──────────────────────────────────────────────
-    local REPORT_RELATIVE="${FILE_PATH#*\.Report/}"
-    local DIR_PATH
-    DIR_PATH=$(dirname "$REPORT_RELATIVE")
-    if check_enabled folder_spaces && [[ "$DIR_PATH" =~ \  ]]; then
-        echo "PBIR validation failed: $FILE_PATH" >&2
-        echo "" >&2
-        echo "Folder path contains spaces: $DIR_PATH" >&2
-        echo "Pages and visuals with spaces in folder names deploy but won't render in Power BI." >&2
-        echo "Rename folders to use underscores or hyphens instead of spaces." >&2
-        echo "" >&2
-        echo "$SKILL_TIP" >&2
-        return 2
-    fi
-
-    # ── Per-file-type validation ────────────────────────────────────────
-    local RESULT VALS SCHEMA MISSING
-
-    case "$BASENAME" in
-        visual.json)
-            RESULT=$(jq -r '
-                (."$schema" // ""),
-                (has("name") | tostring),
-                (has("position") | tostring),
-                (has("visual") | tostring),
-                (has("visualGroup") | tostring),
-                (.name // "")
-            ' "$FILE_PATH" 2>/dev/null) || return 0
-
-            VALS=()
-            while IFS= read -r line; do VALS+=("$line"); done <<< "$RESULT"
-            SCHEMA="${VALS[0]:-}"
-            local HAS_NAME="${VALS[1]:-}" HAS_POSITION="${VALS[2]:-}"
-            local HAS_VISUAL="${VALS[3]:-}" HAS_VISUAL_GROUP="${VALS[4]:-}"
-            local NAME="${VALS[5]:-}"
-
-            if check_enabled required_fields; then
-                MISSING=()
-                [[ -z "$SCHEMA" ]] && MISSING+=("\$schema")
-                [[ "$HAS_NAME" != "true" ]] && MISSING+=("name")
-                [[ "$HAS_POSITION" != "true" ]] && MISSING+=("position")
-                if [[ "$HAS_VISUAL" != "true" ]] && [[ "$HAS_VISUAL_GROUP" != "true" ]]; then
-                    MISSING+=("visual or visualGroup (oneOf)")
-                fi
-                if [[ ${#MISSING[@]} -gt 0 ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Missing required fields: ${MISSING[*]}" >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            if check_enabled schema_url && [[ -n "$SCHEMA" ]]; then
-                if [[ ! "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definition/ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Unexpected \$schema URL: $SCHEMA" >&2
-                    echo "Expected: https://developer.microsoft.com/json-schemas/fabric/item/report/definition/..." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            if check_enabled name_format && [[ -n "$NAME" ]]; then
-                if [[ ! "$NAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Invalid name: '$NAME'" >&2
-                    echo "Names must consist of word characters (letters, digits, underscores) or hyphens." >&2
-                    echo "Non-compliant names cause Power BI to silently ignore the object." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            # visualContainerObjects names against the core visual catalog allowlist.
-            # The 15 container objects are universal (same for built-in and custom
-            # visuals), so this is safe to enforce. Visual type ids are NOT checked:
-            # custom visuals use arbitrary type strings. Allowlist + catalog version
-            # in core-visual-catalog.json; degrades silently if that file is absent.
-            if check_enabled visual_catalog_enum && [[ -f "$HOOK_DIR/core-visual-catalog.json" ]]; then
-                local VCO_ALLOW BAD_VCO CATVER ALLOWED
-                VCO_ALLOW=$(jq -c '.vcoNames' "$HOOK_DIR/core-visual-catalog.json" 2>/dev/null)
-                if [[ -n "$VCO_ALLOW" && "$VCO_ALLOW" != "null" ]]; then
-                    BAD_VCO=$(jq -r --argjson allow "$VCO_ALLOW" '
-                        ((.visual.visualContainerObjects // {}) | keys) - $allow | .[]?
-                    ' "$FILE_PATH" 2>/dev/null)
-                    if [[ -n "$BAD_VCO" ]]; then
-                        CATVER=$(jq -r '.catalogVersion // "?"' "$HOOK_DIR/core-visual-catalog.json" 2>/dev/null)
-                        ALLOWED=$(jq -r '.vcoNames | join(", ")' "$HOOK_DIR/core-visual-catalog.json" 2>/dev/null)
-                        echo "PBIR validation failed: $FILE_PATH" >&2
-                        echo "" >&2
-                        echo "Unrecognized visualContainerObjects name(s):" >&2
-                        printf '  - %s\n' $BAD_VCO >&2
-                        echo "" >&2
-                        echo "Valid container objects (core visual catalog $CATVER):" >&2
-                        echo "  $ALLOWED" >&2
-                        echo "" >&2
-                        echo "Container objects are the same for every visual. Power BI silently" >&2
-                        echo "ignores an unknown name. Disable with visual_catalog_enum: false." >&2
-                        echo "" >&2
-                        echo "$SKILL_TIP" >&2
-                        return 2
-                    fi
-                fi
-            fi
-            ;;
-
-        page.json)
-            RESULT=$(jq -r '
-                (."$schema" // ""),
-                (has("name") | tostring),
-                (has("displayName") | tostring),
-                (has("displayOption") | tostring),
-                (.name // ""),
-                (.displayOption // "")
-            ' "$FILE_PATH" 2>/dev/null) || return 0
-
-            VALS=()
-            while IFS= read -r line; do VALS+=("$line"); done <<< "$RESULT"
-            SCHEMA="${VALS[0]:-}"
-            local HAS_NAME="${VALS[1]:-}" HAS_DISPLAY_NAME="${VALS[2]:-}"
-            local HAS_DISPLAY_OPTION="${VALS[3]:-}" NAME="${VALS[4]:-}"
-            local DISPLAY_OPTION="${VALS[5]:-}"
-
-            if check_enabled required_fields; then
-                MISSING=()
-                [[ -z "$SCHEMA" ]] && MISSING+=("\$schema")
-                [[ "$HAS_NAME" != "true" ]] && MISSING+=("name")
-                [[ "$HAS_DISPLAY_NAME" != "true" ]] && MISSING+=("displayName")
-                [[ "$HAS_DISPLAY_OPTION" != "true" ]] && MISSING+=("displayOption")
-                if [[ ${#MISSING[@]} -gt 0 ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Missing required fields: ${MISSING[*]}" >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            # Valid displayOption values per the Microsoft PageDisplayOption schema.
-            if check_enabled enum_values && [[ -n "$DISPLAY_OPTION" ]]; then
-                case "$DISPLAY_OPTION" in
-                    FitToPage|FitToWidth|ActualSize|DeprecatedDynamic|ActualSizeTopLeft) ;;
-                    *)
-                        echo "PBIR validation failed: $FILE_PATH" >&2
-                        echo "" >&2
-                        echo "Invalid displayOption value: '$DISPLAY_OPTION'" >&2
-                        echo "Valid: FitToPage, FitToWidth, ActualSize (DeprecatedDynamic and ActualSizeTopLeft are deprecated)." >&2
-                        echo "A 16:9 page ratio comes from height/width (e.g. 1080/1920), not displayOption." >&2
-                        echo "" >&2
-                        echo "$SKILL_TIP" >&2
-                        return 2
-                        ;;
-                esac
-            fi
-
-            if check_enabled schema_url && [[ -n "$SCHEMA" ]]; then
-                if [[ ! "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definition/ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Unexpected \$schema URL: $SCHEMA" >&2
-                    echo "Expected: https://developer.microsoft.com/json-schemas/fabric/item/report/definition/..." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            if check_enabled name_format && [[ -n "$NAME" ]]; then
-                if [[ ! "$NAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Invalid name: '$NAME'" >&2
-                    echo "Names must consist of word characters (letters, digits, underscores) or hyphens." >&2
-                    echo "Non-compliant names cause Power BI to silently ignore the object." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-            ;;
-
-        report.json)
-            RESULT=$(jq -r '
-                (."$schema" // ""),
-                (has("themeCollection") | tostring)
-            ' "$FILE_PATH" 2>/dev/null) || return 0
-
-            VALS=()
-            while IFS= read -r line; do VALS+=("$line"); done <<< "$RESULT"
-            SCHEMA="${VALS[0]:-}"
-            local HAS_THEME="${VALS[1]:-}"
-
-            if check_enabled required_fields; then
-                MISSING=()
-                [[ -z "$SCHEMA" ]] && MISSING+=("\$schema")
-                [[ "$HAS_THEME" != "true" ]] && MISSING+=("themeCollection")
-                if [[ ${#MISSING[@]} -gt 0 ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Missing required fields: ${MISSING[*]}" >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            if check_enabled schema_url && [[ -n "$SCHEMA" ]]; then
-                if [[ ! "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definition/ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Unexpected \$schema URL: $SCHEMA" >&2
-                    echo "Expected: https://developer.microsoft.com/json-schemas/fabric/item/report/definition/..." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-            ;;
-
-        definition.pbir)
-            # Schema: definitionProperties/2.0.0
-            # Required: $schema, version, datasetReference
-            # Note: definition.pbir uses a different $schema URL base path (definitionProperties/)
-            RESULT=$(jq -r '
-                (."$schema" // ""),
-                (has("version") | tostring),
-                (has("datasetReference") | tostring)
-            ' "$FILE_PATH" 2>/dev/null) || return 0
-
-            VALS=()
-            while IFS= read -r line; do VALS+=("$line"); done <<< "$RESULT"
-            SCHEMA="${VALS[0]:-}"
-            local HAS_VERSION="${VALS[1]:-}" HAS_DATASET_REF="${VALS[2]:-}"
-
-            if check_enabled required_fields; then
-                MISSING=()
-                [[ -z "$SCHEMA" ]] && MISSING+=("\$schema")
-                [[ "$HAS_VERSION" != "true" ]] && MISSING+=("version")
-                [[ "$HAS_DATASET_REF" != "true" ]] && MISSING+=("datasetReference")
-                if [[ ${#MISSING[@]} -gt 0 ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Missing required fields: ${MISSING[*]}" >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-
-            if check_enabled schema_url && [[ -n "$SCHEMA" ]]; then
-                if [[ ! "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definitionProperties/2\.[0-9]+\.[0-9]+/schema\.json$ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Unexpected \$schema URL: $SCHEMA" >&2
-                    echo "Expected pattern: https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.x.x/schema.json" >&2
-                    echo "Note: definition.pbir uses a different schema path (definitionProperties/) than other PBIR files." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-            ;;
-
-        reportExtensions.json|*.bookmark.json)
-            if check_enabled schema_url; then
-                SCHEMA=$(jq -r '."$schema" // empty' "$FILE_PATH" 2>/dev/null)
-                if [[ -n "$SCHEMA" ]] && [[ ! "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definition/ ]]; then
-                    echo "PBIR validation failed: $FILE_PATH" >&2
-                    echo "" >&2
-                    echo "Unexpected \$schema URL: $SCHEMA" >&2
-                    echo "Expected: https://developer.microsoft.com/json-schemas/fabric/item/report/definition/..." >&2
-                    echo "" >&2
-                    echo "$SKILL_TIP" >&2
-                    return 2
-                fi
-            fi
-            ;;
-    esac
-
-    return 0
-}
-
-
-# ── Extract file paths from tool input ──────────────────────────────────────
-
-TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // empty' 2>/dev/null)
-
-# Claude Code names the tools Write/Edit; Copilot CLI passes its own lowercase
-# names (create/edit) and hosts may use a different path key, so accept both.
-case "$TOOL_NAME" in Write|Edit|write|edit|create) IS_FILE_TOOL=1 ;; *) IS_FILE_TOOL=0 ;; esac
-if [[ "$IS_FILE_TOOL" == 1 ]]; then
-    FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // .tool_input.path // empty' 2>/dev/null)
-    [[ -z "$FILE_PATH" ]] && exit 0
-    validate_file "$FILE_PATH"
-    exit $?
-
-elif [[ "$TOOL_NAME" == "Bash" || "$TOOL_NAME" == "bash" || "$TOOL_NAME" == "powershell" ]]; then
-    COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty' 2>/dev/null)
-    [[ -z "$COMMAND" ]] && exit 0
-
-    # Extract candidate file paths ending in .json or .pbir
-    CANDIDATES=()
-    while IFS= read -r path; do
-        [[ -n "$path" ]] && CANDIDATES+=("$path")
-    done < <(echo "$COMMAND" | grep -oE '[^ "'\''><|;]+\.(json|pbir)[^ "'\''><|;]*' 2>/dev/null)
-
-    while IFS= read -r path; do
-        [[ -n "$path" ]] && CANDIDATES+=("$path")
-    done < <(echo "$COMMAND" | grep -oE '"[^"]+\.(json|pbir)"' 2>/dev/null | tr -d '"')
-
-    while IFS= read -r path; do
-        [[ -n "$path" ]] && CANDIDATES+=("$path")
-    done < <(echo "$COMMAND" | grep -oE "'[^']+\.(json|pbir)'" 2>/dev/null | tr -d "'")
-
-    [[ ${#CANDIDATES[@]} -eq 0 ]] && exit 0
-
-    # Deduplicate
-    DEDUPED=()
-    while IFS= read -r path; do
-        [[ -n "$path" ]] && DEDUPED+=("$path")
-    done < <(printf '%s\n' "${CANDIDATES[@]}" | sort -u)
-
-    # Validate each file; collect errors
-    ERRORS=()
-    for CANDIDATE in "${DEDUPED[@]}"; do
-        if ! validate_file "$CANDIDATE" 2>/tmp/pbir_hook_err_$$; then
-            ERRORS+=("$(cat /tmp/pbir_hook_err_$$ 2>/dev/null)")
-        fi
-        rm -f /tmp/pbir_hook_err_$$
-    done
-
-    if [[ ${#ERRORS[@]} -gt 0 ]]; then
-        for err in "${ERRORS[@]}"; do
-            echo "$err" >&2
+check_names() {
+    local segs seg name
+    if [[ "$REL" == definition/pages/*/* ]]; then
+        IFS='/' read -r -a segs <<< "${REL%/*}"
+        for seg in "${segs[2]:-}" "${segs[4]:-}"; do
+            [[ -z "$seg" || "$seg" =~ $NAME_RULE ]] ||
+                fail "Folder name '$seg' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the page or visual in a folder with any other name."
         done
-        exit 2
     fi
+    case "$BASENAME" in visual.json | page.json) ;; *) return ;; esac
+    name=$(name_of "$FILE_PATH")
+    [[ -z "$name" || "$name" =~ $NAME_RULE ]] ||
+        fail "The name '$name' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the object."
+}
 
+check_binding() {
+    local kind target item found
+    { read -r kind; read -r target; read -r item; } < <(jq_text '
+        def part($re): first(capture($re; "i").name | sub("\\s+$"; ""));
+        (.datasetReference | objects) as $ref
+        | [$ref.byPath, $ref.byConnection] as $both
+        | if ($both | map(values) | length) != 1 then empty
+          elif ($ref.byPath | type) == "object" then "path", ($ref.byPath.path // "")
+          elif ($ref.byConnection | type) == "object" then
+            ($ref.byConnection.connectionString // "" | gsub("\\s+"; " ")) as $conn
+            | "connection", $conn,
+              ($conn | part("v1\\.0/[^/;\"]+/(?<name>[^;\"]+)") as $workspace
+                | part("(^|;)\\s*initial catalog\\s*=\\s*\"?(?<name>[^;\"]+)") as $model
+                | "/\($workspace).Workspace/\($model).SemanticModel")
+          else empty end' "$FILE_PATH")
+    case "$kind" in
+        path)
+            [[ -n "$target" ]] || fail "datasetReference.byPath.path is empty."
+            cfg_enabled bypath_exists && [[ ! -d "$DIR/$target" ]] &&
+                fail "byPath points at $target, which does not exist relative to definition.pbir."
+            ;;
+        connection)
+            [[ -n "$target" ]] || fail "datasetReference.byConnection.connectionString is empty."
+            [[ -n "$item" ]] && grep -qE '^fab_exists:[[:space:]]*true' "$HOOK_CONFIG" 2>/dev/null || return 0
+            if ! command -v fab >/dev/null 2>&1; then
+                note_once nofab "pbip hooks: fab_exists is on but fab is not installed; the byConnection model was not checked."
+                return 0
+            fi
+            found=$(run_limited 10 fab exists "$item" 2>/dev/null)
+            [[ "$found" == *false* ]] && warn "fab exists says $item is missing, or your fab login cannot see it. Check: fab auth status"
+            ;;
+        *) fail "datasetReference needs exactly one of byPath or byConnection, as an object." ;;
+    esac
+    return 0
+}
+
+check_with_pbir() {
+    local out rc tail errors loose
+    out=$(run_limited 25 pbir validate "$REPORT_ROOT" --json --verbose 2>/dev/null)
+    rc=$?
+    [[ $rc -eq 0 ]] && return
+    if [[ $rc -ne 1 ]]; then
+        note_once pbirfail "pbip hooks: pbir validate did not finish (exit $rc), so this edit was not schema-checked."
+        return
+    fi
+    case "$REL" in
+        */visuals/*/*.json) tail="$(name_of "$DIR/../../page.json")/$(name_of "$DIR/visual.json")/$BASENAME" ;;
+        */page.json) tail="$(name_of "$FILE_PATH")/$BASENAME" ;;
+        *) tail="$BASENAME" ;;
+    esac
+    if ! errors=$(printf '%s' "$out" | jq_text --arg tail "$tail" --arg rel "${REL#definition/}" '
+        if has("errors") then .errors[] else error("no errors key") end
+        | (.location // "") as $at
+        | select($at == $tail or $at == $rel or ($at | endswith("/" + $tail)))
+        | "\(.code) \($at): \(.message)"'); then
+        note_once pbirshape "pbip hooks: this pbir version prints a validate report the hook cannot read, so this edit was not schema-checked. Upgrade pbir-cli."
+        return
+    fi
+    [[ -z "$errors" ]] || fail "pbir validate reports errors in this file:
+$(printf '%s' "$errors" | head -20)"
+    loose=$(printf '%s' "$out" | jq_text '.errors[] | select((.location // "") == "") | "\(.code): \(.message)"')
+    [[ -z "$loose" ]] || warn "pbir validate reports errors in $REPORT_ROOT without naming a file; this edit may not be the cause:
+$(printf '%s' "$loose" | head -20)"
+}
+
+check_required_fields() {
+    local required missing schema
+    local base='https://developer.microsoft.com/json-schemas/fabric/item/report' expected='definition/...' pattern='/definition/'
+    case "$BASENAME" in
+        visual.json) required='["$schema","name","position"]' ;;
+        page.json) required='["$schema","name","displayName","displayOption"]' ;;
+        report.json) required='["$schema","themeCollection"]' ;;
+        definition.pbir) required='["$schema","version","datasetReference"]'
+            expected='definitionProperties/<version>/schema.json' pattern='/definitionProperties/[0-9]+\.[0-9]+\.[0-9]+/schema\.json$' ;;
+        *) return ;;
+    esac
+    missing=$(jq_text --argjson required "$required" '$required - keys | join(", ")' "$FILE_PATH")
+    [[ -z "$missing" ]] || fail "Missing required properties: $missing"
+    schema=$(jq_text '."$schema"' "$FILE_PATH")
+    [[ "$schema" == "$base"/* && "${schema#"$base"}" =~ ^$pattern ]] ||
+        fail "Unexpected \$schema: $schema (expected $base/$expected)"
+}
+
+if ! ERR=$(jq empty "$FILE_PATH" 2>&1); then
+    cfg_enabled json_syntax && fail "Invalid JSON: $ERR"
     exit 0
 fi
+cfg_enabled name_format && check_names
+[[ "$REL" == definition.pbir ]] && check_binding
 
+if ! command -v pbir >/dev/null 2>&1; then
+    note_once nopbir "pbip hooks: pbir is not installed, so PBIR edits get only the JSON, naming, binding and required-field checks. Install it with: uv tool install pbir-cli"
+elif cfg_enabled pbir_validate; then
+    check_with_pbir
+    exit 0
+fi
+cfg_enabled required_fields && check_required_fields
 exit 0

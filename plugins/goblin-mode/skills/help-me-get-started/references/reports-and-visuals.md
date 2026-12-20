@@ -4,17 +4,7 @@ For `reports`, `custom-visuals`, `paginated-reports`, and the PBIR side of `pbip
 
 ## pbir (Power BI report CLI)
 
-The engine for the `reports` plugin and the PBIR-editing custom-visuals skills: create, explore, format, validate, and publish reports, serialize/build themes, and drive the Power BI Desktop bridge. Same package on Windows and macOS.
-
-```bash
-uv tool install pbir-cli
-# or, without uv:
-pip install pbir-cli
-```
-
-Verify: `pbir --version`. Optional one-time setup: `pbir setup --claude-code` installs the companion skills; `pbir schema fetch` downloads report schemas.
-
-Auth: thin-report and workspace operations rely on `fab` auth (see `references/fabric.md`); `pbir usage` uses your `az login` token.
+Use `uv tool install pbir-cli` and check `pbir --version`. Fetch report schemas with `pbir schema fetch`. Check the Fabric identity with `pbir auth status` and sign in with `pbir auth login` if needed.
 
 ### Desktop bridge and local DAX (Windows)
 
@@ -47,7 +37,7 @@ Then enable developer-visual mode in Power BI Desktop or the Service. Certificat
 
 ## Python visuals runtime
 
-For the `python-visuals` skill. On Power BI Desktop, any locally installed package works; there is nothing special to install beyond Python and the libraries you plot with:
+For Python in `script-visuals`. On Power BI Desktop, any locally installed package works; there is nothing special to install beyond Python and the libraries you plot with:
 
 ```bash
 uv pip install matplotlib seaborn pandas numpy
@@ -57,7 +47,7 @@ The Power BI Service pins exact versions under Python 3.11 (matplotlib 3.8.4, se
 
 ## R visuals runtime
 
-For the `r-visuals` skill. R must be installed separately; match R 4.3.3 to mirror the Service, which ships ggplot2 3.5.1 and roughly a thousand CRAN packages.
+For R in `script-visuals`. R must be installed separately; match R 4.3.3 to mirror the Service, which ships ggplot2 3.5.1 and roughly a thousand CRAN packages.
 
 ```bash
 # Windows
@@ -69,31 +59,13 @@ brew install --cask r
 
 R visuals run on Pro/PPU or better, and cannot be certified for AppSource.
 
-## SVG visuals: model-editing tools + DAX libraries
+## SVG measures
 
-The `svg-visuals` skill writes SVG measures into the semantic model, so it needs one model-editing path. Follow the usual cascade in order of preference: the `te` CLI, then a Power BI Modeling MCP, then the `connect-pbid` TOM stack, then the `tmdl` skill as a last resort (all covered in `references/models.md`). It also needs the DAX UDF libraries it draws from, installed from [daxlib.org](https://daxlib.org) (for example `DaxLib.SVG`, `PowerofBI.IBCS`).
-
-## AI report backgrounds (optional, pbip)
-
-The `pbir-format` skill can generate report background images with Google's Gemini image model. Only needed if you want that.
-
-```bash
-uv pip install google-genai pillow keyring
-```
-
-Provide a Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey), read from the OS keyring (service `gemini-api`) or an env var:
-
-```bash
-export GEMINI_API_KEY='...'
-```
+Use `pbir dax measures add` for a report-level measure. Only install model UDF packages such as [DaxLib.SVG](https://daxlib.org/package/DaxLib.SVG/) when the chosen measure needs them. See [model tools](models.md).
 
 ## Paginated reports (RDL)
 
-The `paginated-reports` plugin edits RDL XML directly and drives a publish/render loop with `curl`, `jq`, and `python3` (all from `references/foundation.md`), authenticating with an `az` token:
-
-```bash
-az account get-access-token --resource https://analysis.windows.net/powerbi/api --query accessToken -o tsv
-```
+The publishing and rendering scripts need `curl`, `jq`, `python3` and an authenticated Azure CLI. Use `az account show` to confirm the account without printing an access token.
 
 Publishing and rendering need a workspace on Premium, Embedded, or Fabric capacity; shared capacity accepts the upload but will not render, and PPU export-to-file is rate-limited to about one request per five minutes.
 

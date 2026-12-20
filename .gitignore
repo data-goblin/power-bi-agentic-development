@@ -6,7 +6,6 @@ __pycache__/
 *.log
 .claude/
 CLAUDE.md
-AGENTS.md
 *.tmuo
 /tools/*
 tmp/
@@ -17,3 +16,5 @@ package-lock.json
 package.json
 plugins/pbi-desktop/hooks/bin/
 plugins/pbi-desktop/skills/connect-pbid/bin/
+plugins/*/evals/results/
+plugins/*/wiki/examples/*/results/

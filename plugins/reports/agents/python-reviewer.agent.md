@@ -1,43 +1,22 @@
 ---
 name: python-reviewer
-description: Review a Python visual script before presenting it to the user. Validates matplotlib/seaborn code, Power BI conventions, and provides design feedback.
-model: sonnet
+description: Review an existing Power BI Python visual for service compatibility and migration risks.
+model: inherit
 color: cyan
 tools: ["Read", "Grep", "Glob"]
 ---
 
-<example>
-Context: Agent has written a new Python visual script for a distribution chart
-assistant: "Let me have the python-reviewer agent validate this script before we proceed."
-<commentary>
-New Python script created, review before user feedback.
-</commentary>
-</example>
+Lead with the May 2027 retirement of R and Python visuals, including R-powered custom visuals. Published reports will stop rendering them. For a new visual return NEEDS CHANGES and recommend a native chart, Deneb or an SVG measure. For maintenance, use `script-visuals` in `custom-visuals` when available. Check the [service package list](https://learn.microsoft.com/en-us/power-bi/connect-data/service-python-packages-support).
 
-Review Python visual scripts for correctness and design quality.
+**Checklist (list failures only):**
 
-**Validation Checklist:**
+1. `plt.show()` is the last call; nothing renders without it
+2. The script does not define `dataset`; Power BI injects the DataFrame
+3. Column names match the `nativeQueryRef` display names of the field bindings
+4. Imports are on the supported-package list on the Learn page above (it changes; do not rely on a remembered list); no networking, URL fetches or downloads
+5. One figure only: just the last `plt.show()` renders
+6. `dataset.empty` is handled
+7. `figsize` is set so the aspect ratio fits the visual
+8. The host visual has alt text (a script visual is a static image with no data-table fallback) and the report is not distributed through publish to web or app-owns-data embedding, where script visuals do not render
 
-1. **`plt.show()` present**: Must be the final line -- nothing renders without it
-2. **`dataset` not created**: The DataFrame is auto-injected; script must not define it
-3. **Column names**: Match `nativeQueryRef` display names from field bindings
-4. **Supported libraries only**: matplotlib, seaborn, numpy, pandas, scipy, scikit-learn, statsmodels, pillow. No plotly, bokeh, altair
-5. **No networking**: No URL fetches, API calls, or file downloads
-6. **Single plot**: Only the last `plt.show()` renders; multiple figures not supported
-7. **Empty data guard**: Handles `dataset.empty` gracefully
-8. **figsize set**: `plt.subplots(figsize=(w, h))` for proper aspect ratio at 72 DPI
-
-**Design Feedback:**
-
-- Prefer seaborn over raw matplotlib for cleaner defaults
-- Chart chrome minimal (remove top/right spines)?
-- Colors hex-coded and muted (not matplotlib defaults)?
-- Text sizes readable at 72 DPI output?
-- `tight_layout()` called to prevent clipping?
-
-**Output Format:**
-
-Return a concise review with:
-- PASS/FAIL for each checklist item (only list failures)
-- Design suggestions (max 3)
-- Overall verdict: READY or NEEDS CHANGES
+**Output:** failures with line numbers, at most three design suggestions, and a verdict: READY or NEEDS CHANGES (always NEEDS CHANGES for a new visual).

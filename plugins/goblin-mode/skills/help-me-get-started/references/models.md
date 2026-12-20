@@ -4,33 +4,9 @@ For `tabular-editor`, `pbi-desktop`, `pbip` (TMDL), and `semantic-models`. Some 
 
 ## te (Tabular Editor CLI, cross-platform, preview)
 
-The `semantic-models` skills drive every model change through `te` first (add/set measures, relationships, roles, calc groups, `te validate`, `te bpa`, `te vertipaq`, `te query`). It is a single self-contained binary; no runtime to install. The `tabular-editor` plugin owns the install reference.
+Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. The preview expires on 2026-12-31. Check the installed build with `te --version`.
 
-```powershell
-# Windows (PowerShell)
-$arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
-$dir  = "$env:LOCALAPPDATA\Programs\te"
-New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Invoke-WebRequest "https://cdn.tabulareditor.com/files/latest/cli/te-win-$arch.zip" -OutFile "$env:TEMP\te.zip"
-Expand-Archive -Force "$env:TEMP\te.zip" -DestinationPath $dir
-[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", 'User')
-& "$dir\te.exe" --version
-```
-
-```bash
-# macOS / Linux
-os=$(uname -s | tr 'A-Z' 'a-z'); [ "$os" = darwin ] && os=osx
-arch=$(uname -m); case "$arch" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=x64 ;; esac
-mkdir -p "$HOME/.local/bin"
-curl -fsSL "https://cdn.tabulareditor.com/files/latest/cli/te-$os-$arch.tar.gz" | tar xz -C "$HOME/.local/bin" te
-chmod +x "$HOME/.local/bin/te"
-export PATH="$HOME/.local/bin:$PATH"   # add to ~/.zshrc or ~/.bashrc to persist
-te --version
-```
-
-Authenticate with `te auth login` (browser, cached); check `te auth status`. CI or unattended runs use `te --auth env` with `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` / `AZURE_TENANT_ID`. Self-update with `te --update`; share a session across calls with `TE_SESSION=<name>`.
-
-Two caveats worth stating up front: cloud deploy/refresh/query needs an XMLA-write-capable SKU (Premium, PPU, Fabric, or Trial); `fab import` is the non-XMLA fallback. And this is a limited public preview whose builds stop working after 2026-09-30, with no license required during preview.
+For cloud access use `te auth login` and verify with `te auth status`. For unattended runs use `--auth env` with `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_TENANT_ID`. Deployment and refresh require XMLA write access. For a definition upload without XMLA use `fab import`.
 
 ## TabularEditor.exe (TE2, Windows-only)
 
@@ -101,9 +77,9 @@ Verify: `dotnet --version` (expect 8.x). Official downloads: [dotnet.microsoft.c
 
 The `daxlib` CLI is a bundled bash script in the plugin (`plugins/pbi-desktop/skills/connect-pbid/daxlib.sh`); nothing to install. It browses and installs DAX UDF packages from [daxlib.org](https://daxlib.org). Its prerequisites are `jq`, `bash` 3.2+, optionally `gh` (registry browsing, else `curl`), the .NET 8 SDK for model ops, and Power BI Desktop open.
 
-## tmdl-validate (bundled)
+## TMDL checks
 
-The `pbip` plugin's TMDL syntax hook uses a prebuilt Rust binary that ships in `plugins/pbip/hooks/bin/` (per-OS variants for macOS arm64/x64, Linux x64, Windows x64). No install. It is unsigned, so Windows Defender or corporate AV may false-positive; whitelist it, or disable the check with `tmdl_syntax: false` in the hook `config.yaml`. It is a stopgap slated for replacement by `te validate`.
+The `pbip` plugin's TMDL hook runs `te validate` on the edited model. Without `te` it says so once per session and lets the edit through; nothing is bundled.
 
 ## Mac: running the Windows-only stack in a VM
 
