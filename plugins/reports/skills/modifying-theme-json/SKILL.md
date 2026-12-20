@@ -1,11 +1,11 @@
 ---
 name: modifying-theme-json
-description: Use when creating, standardising, auditing, rebranding or validating a Power BI report theme with pbir, or when visuals carry many local formatting overrides that a theme should own (palette, text classes, wildcard and visual-type defaults, promoting a visual's formatting into the theme, clearing overrides). Not for editing theme JSON by hand; not for general layout or design judgement (use pbi-report-design).
+description: Change or audit a Power BI report theme with pbir. Use for palettes, text classes, visual defaults, theme validation or clearing local overrides.
 ---
 
 # Power BI report themes
 
-Command syntax is in `pbir theme --help`; schema facts, the cascade and the limits of released pbir are in [theme cascade](../../wiki/report-theme-cascade.md). The `pbir-cli` skill covers everything else about pbir.
+See `pbir theme --help` and the [theme cascade](../../wiki/report-theme-cascade.md).
 
 ## Rules
 
@@ -32,12 +32,7 @@ pbir theme validate "R.Report"
 
 Run `pbir schema describe <visualType> <object>` before setting an unfamiliar property.
 
-## Decisions pbir cannot make
-
-- Palette size: as many data colours as the report has categories, not more
-- Sentiment colours (good, neutral, bad, selected, disabled, hyperlink) keep one meaning across pages; never rely on hue alone
-- One portable font family (Segoe UI) and a small type scale; hierarchy through size and weight
-- After a theme swap, clear stale overrides, normalise surviving hex colours, and check that foreground and background did not invert so text stays readable
+After a theme swap, check surviving overrides and foreground contrast in the render.
 
 ## Limits of released pbir
 
