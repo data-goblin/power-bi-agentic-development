@@ -30,7 +30,8 @@ On macOS and Linux every `pbir desktop` command fails. Instead, ask permission, 
 - **`--skip`** (a global flag) takes `structure, schema, schema-version, fields, enums, qa` (comma-separated or repeated); `--rawdog` skips all. Prefer fixing the cause.
 - **`pbir cat` does not read filters or bookmarks**: use `pbir filters json` or `pbir bookmarks json`.
 - **`pbir publish` takes positional arguments**: `pbir publish "R.Report" "WS.Workspace/R.Report" -f`; with no destination it overwrites the saved link (`pbir report link`). Publish a `.pbix` as a `.pbix`; never convert and then publish the PBIR folder.
-- Copy field references from `pbir model "R.Report" -d`. Check installed help for the binding syntax. With typed references, use `pbir visuals bind "R.Report/P.Page/V.Visual" --add "Data:Sales.Revenue.Measure"` or `pbir add filter "Date.Year.Column" -r "R.Report" --values 2025`. For DAX use `'Table'[Column]` and `[Measure]`.
+- Check names with `pbir model "R.Report" -d`. Bind `Role:Table.Field` with `pbir visuals bind "R.Report/P.Page/V.Visual" --add "Data:Sales.Revenue" --type Measure`. Use `--type Column` for columns. In DAX use `'Table'[Column]` and `[Measure]`.
+- `pbir add filter <Table> <Field>` takes two positional arguments. It validates the field against the model and fails if the model is unreachable.
 - **DMVs fail on thin reports.** `pbir model -q` against a `byConnection` report runs EVALUATE only (`INFO.TABLES()` returns 400); use `pbir model -d` for schema. Thick reports (`byPath`) open in Desktop query the local engine.
 - **Extension measures**: `pbir dax measures add` needs `-d` (data type) and a `-t` table that already exists in the model; a measure on a phantom table breaks every visual that uses it in Desktop. Recipes: [extension measures](../../wiki/pbir-extension-measures.md).
 - **Conditional formatting** is created with `pbir visuals cf` and read, edited and removed with `pbir get|set` on a `.cf` path; a wrong selector shape renders nothing without any error. Pass `--target-field` when the driving field is not the formatted one. Details: [conditional formatting](../../wiki/pbir-conditional-formatting.md).
@@ -44,7 +45,7 @@ On macOS and Linux every `pbir desktop` command fails. Instead, ask permission, 
 ```yaml
 explore:        pbir ls [--tree -v], pbir find, pbir get, pbir model -d, pbir fields list, pbir filters list
 create:         pbir new report, pbir add page|visual|filter|bookmark|title, pbir download (remote report to local)
-bind fields:    pbir visuals bind -a "Role:Table.Field.Measure", pbir fields replace|replace-table|find (renames across a report)
+bind fields:    pbir visuals bind -a "Role:Table.Field" --type Column|Measure, pbir fields replace|replace-table|find (renames across a report)
 format:         pbir theme *, pbir visuals format|title|legend|labels|cf|..., pbir set|get, pbir color list|replace, pbir fonts list|replace
 layout:         pbir visuals position|resize|align|snap|spacing|z-order|group|mobile, pbir pages resize|type|conform
 interactions:   pbir pages interactions|drillthrough|set-tooltip, pbir visuals action, pbir bookmarks *, pbir filters pane-*

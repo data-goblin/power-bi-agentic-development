@@ -8,7 +8,7 @@ description: Create a new Power BI report from a published semantic model with p
 ## Rules
 
 1. A report needs a **published semantic model** in Fabric or Power BI. A model that exists only in Desktop must be published first.
-2. Inspect the default theme and Page 1 before adding content. Rename the existing page and reuse its title. `pbir add page` defaults to 1920x1080 in 0.9.32. Set dimensions explicitly for a 1280x720 layout. Use `--no-title` to omit the title on a new page.
+2. The default page size is 1280x720. Keep the sqlbi theme unless the user requests another. Rename Page 1 and reuse its title textbox (x 20, y 20, 1240x90). Start content at y 120. To omit that title, use `pbir new report --no-title`. Pages added with `pbir add page` have a 480x120 title textbox, so start at y 140 there.
 3. **Never guess fields.** `pbir model "R.Report" -d` for the schema and `pbir model "R.Report" -q "EVALUATE VALUES('T'[C])"` for values; role names per visual type from `pbir schema roles <type>`.
 4. **Theme first** for static formatting; extension measures returning theme tokens for conditional formatting ([conditional formatting](../../wiki/pbir-conditional-formatting.md)).
 5. **Visuals must not overlap and must stay on the canvas**: `pbir add visual` refuses both unless `-f`; confirm with `pbir validate --qa`.
@@ -25,7 +25,7 @@ description: Create a new Power BI report from a published semantic model with p
    mkdir -p sales-dashboard && cd sales-dashboard
    pbir new report "Sales.Report" -c "Workspace/Model.SemanticModel"
    pbir pages rename "Sales.Report/Page 1.Page" --to "Overview" -f
-   pbir add page "Sales.Report/Detail.Page" -n "Detail" --width 1280 --height 720
+   pbir add page "Sales.Report/Detail.Page" -n "Detail"
    pbir pages active-page "Sales.Report" "Overview"
    ```
 
@@ -41,13 +41,13 @@ description: Create a new Power BI report from a published semantic model with p
 
    ```bash
    pbir add visual cardVisual "Sales.Report/Overview.Page" --title "Revenue" \
-     -d "Data:Sales.Revenue.Measure" --x 20 --y 120 --width 298 --height 140
+     -d "Data:Sales.Revenue" --x 20 --y 120 --width 298 --height 140
    pbir visuals sort "Sales.Report/Overview.Page/Chart.Visual" -f "Sales.Revenue" -d Descending
    ```
 
    Set the sort explicitly after binding. Page title names the subject, visual titles name the differentiator; hide redundant subtitles (`pbir visuals subtitle ... --no-show`). A tooltip page is `pbir pages set-tooltip "Sales.Report/Tip.Page"`.
 5. **Interactivity.** Apply query reduction when the page has slicers or heavy visuals, wire cross-filter exceptions, prefer a `pageNavigator` visual, build a reset button from a Data-scoped bookmark, collapse near-duplicate visuals with field parameters: [interactivity](../../wiki/report-interactivity.md).
-6. **Filters and slicers.** `pbir add filter "Date.Year.Column" -r "Sales.Report" --values 2025`; page and visual scope with `-p` and `-v`.
+6. **Filters and slicers.** `pbir add filter Date Year -r "Sales.Report" --values 2025` sets a report filter. Use `-p` for page scope or `-v` for visual scope.
 7. **Dynamic titles and conditional colour** are extension measures: `SELECTEDVALUE` with a fallback, text and colour measures kept separate, literal title cleared first.
 8. **Validate and look.** `pbir validate "Sales.Report" --all`, `pbir bpa run "Sales.Report" --fail-on error`, then render ([render verification](../../wiki/pbir-render-verification.md)): `pbir open "Sales.Report"` for Desktop on Windows, else publish to a sandbox with `pbir publish "Sales.Report" "Sandbox.Workspace/Sales.Report" -o`.
 

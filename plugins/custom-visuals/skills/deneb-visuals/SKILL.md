@@ -25,8 +25,8 @@ description: Edit a Deneb 2.0 Vega or Vega-Lite spec in PBIR. Use for jsonSpec, 
 Start with a registered Deneb visual. Copy it with `pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"` or add it in Desktop. Check the destination registration in `publicCustomVisuals`. Use the example JSON as a reference only.
 
 ```bash
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category.Column"
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue.Measure"
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category" --type Column
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue" --type Measure
 pbir visuals deneb "R.Report/P.Page/Rev.Visual" --spec-file chart.vl.json --provider vegaLite --config-file examples/standard-config.json
 pbir validate "R.Report" --all
 ```

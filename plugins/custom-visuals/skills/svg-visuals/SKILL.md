@@ -24,7 +24,7 @@ description: Build or repair a DAX measure that returns a static SVG data URI. U
 
 ```bash
 pbir dax measures add "R.Report" -t Sales -n "Bullet SVG" -e "$EXPRESSION" -d Text --data-category ImageUrl
-pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG.Measure"
+pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG" --type Measure
 pbir visuals table-density "R.Report/P.Page/Matrix.Visual" --image-height 24 --image-width 110
 pbir validate "R.Report" --all
 ```
