@@ -9,10 +9,12 @@ case "${FILE//\\\\//}" in
 esac
 command -v pbir >/dev/null 2>&1 || exit 0
 
+SID=$(field session_id '[A-Za-z0-9_-]\{1,\}')
 STATE="${CLAUDE_PLUGIN_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/power-bi-agentic-development}/notes"
-MARKER="$STATE/$(field session_id '[A-Za-z0-9_-]*')-pbir-nudge"
-[[ -d "$MARKER" ]] && exit 0
-mkdir -p "$STATE" 2>/dev/null && find "$STATE" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rmdir {} + 2>/dev/null
-mkdir "$MARKER" 2>/dev/null
-printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"This file belongs to a PBIR report. pbir set, add, rm and the visuals and theme commands validate their own writes; prefer them to hand-editing JSON, and run pbir validate after any manual change."}}'
+if [[ -n "$SID" ]]; then
+    [[ -d "$STATE/$SID-pbir-nudge" ]] && exit 0
+    mkdir -p "$STATE" 2>/dev/null && find "$STATE" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rmdir {} + 2>/dev/null
+    mkdir "$STATE/$SID-pbir-nudge" 2>/dev/null
+fi
+printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"This file belongs to a PBIR report. Change it with pbir (set, add, rm and the visuals and theme commands), which validates its own writes. If pbir does not support the operation, do not edit the JSON by hand: tell the user which operation is missing."}}'
 exit 0
