@@ -26,7 +26,7 @@ fail() {
     exit 2
 }
 
-name_of() { jq -r '.name // empty' "$1" 2>/dev/null; }
+name_of() { jq_text '.name // empty' "$1"; }
 
 check_names() {
     local segs seg name
@@ -45,15 +45,19 @@ check_names() {
 
 check_binding() {
     local kind target item found
-    { read -r kind; read -r target; read -r item; } < <(jq -r '
+    { read -r kind; read -r target; read -r item; } < <(jq_text '
+        def part($re): first(capture($re; "i").name | sub("\\s+$"; ""));
         (.datasetReference | objects) as $ref
-        | if ($ref.byPath | type) == "object" then "path", ($ref.byPath.path // "")
+        | [$ref.byPath, $ref.byConnection] as $both
+        | if ($both | map(values) | length) != 1 then empty
+          elif ($ref.byPath | type) == "object" then "path", ($ref.byPath.path // "")
           elif ($ref.byConnection | type) == "object" then
-            ($ref.byConnection.connectionString // "") as $conn
+            ($ref.byConnection.connectionString // "" | gsub("\\s+"; " ")) as $conn
             | "connection", $conn,
-              ($conn | capture("v1\\.0/[^/]+/(?<ws>[^;\"]+).*;\\s*initial catalog=\"?(?<model>[^;\"]+)"; "i")
-                | "/\(.ws).Workspace/\(.model).SemanticModel")
-          else empty end' "$FILE_PATH" 2>/dev/null | tr -d '\r')
+              ($conn | part("v1\\.0/[^/;\"]+/(?<name>[^;\"]+)") as $workspace
+                | part("(^|;)\\s*initial catalog\\s*=\\s*\"?(?<name>[^;\"]+)") as $model
+                | "/\($workspace).Workspace/\($model).SemanticModel")
+          else empty end' "$FILE_PATH")
     case "$kind" in
         path)
             [[ -n "$target" ]] || fail "datasetReference.byPath.path is empty."
@@ -70,13 +74,13 @@ check_binding() {
             found=$(run_limited 10 fab exists "$item" 2>/dev/null)
             [[ "$found" == *false* ]] && warn "fab exists says $item is missing, or your fab login cannot see it. Check: fab auth status"
             ;;
-        *) fail "datasetReference needs byPath or byConnection." ;;
+        *) fail "datasetReference needs exactly one of byPath or byConnection, as an object." ;;
     esac
     return 0
 }
 
 check_with_pbir() {
-    local out rc tail errors
+    local out rc tail errors loose
     out=$(run_limited 25 pbir validate "$REPORT_ROOT" --json --verbose 2>/dev/null)
     rc=$?
     [[ $rc -eq 0 ]] && return
@@ -89,32 +93,37 @@ check_with_pbir() {
         */page.json) tail="$(name_of "$FILE_PATH")/$BASENAME" ;;
         *) tail="$BASENAME" ;;
     esac
-    if ! errors=$(printf '%s' "$out" | jq -r --arg tail "$tail" --arg rel "${REL#definition/}" '
+    if ! errors=$(printf '%s' "$out" | jq_text --arg tail "$tail" --arg rel "${REL#definition/}" '
         if has("errors") then .errors[] else error("no errors key") end
         | (.location // "") as $at
-        | select($at == "" or $at == $tail or $at == $rel or ($at | endswith("/" + $tail)))
-        | "\(.code) \($at): \(.message)"' 2>/dev/null); then
+        | select($at == $tail or $at == $rel or ($at | endswith("/" + $tail)))
+        | "\(.code) \($at): \(.message)"'); then
         note_once pbirshape "pbip hooks: this pbir version prints a validate report the hook cannot read, so this edit was not schema-checked. Upgrade pbir-cli."
         return
     fi
     [[ -z "$errors" ]] || fail "pbir validate reports errors in this file:
 $(printf '%s' "$errors" | head -20)"
+    loose=$(printf '%s' "$out" | jq_text '.errors[] | select((.location // "") == "") | "\(.code): \(.message)"')
+    [[ -z "$loose" ]] || warn "pbir validate reports errors in $REPORT_ROOT without naming a file; this edit may not be the cause:
+$(printf '%s' "$loose" | head -20)"
 }
 
 check_required_fields() {
-    local required missing schema family="definition/"
+    local required missing schema
+    local base='https://developer.microsoft.com/json-schemas/fabric/item/report' expected='definition/...' pattern='/definition/'
     case "$BASENAME" in
         visual.json) required='["$schema","name","position"]' ;;
         page.json) required='["$schema","name","displayName","displayOption"]' ;;
         report.json) required='["$schema","themeCollection"]' ;;
-        definition.pbir) required='["$schema","version","datasetReference"]'; family="definitionProperties/" ;;
+        definition.pbir) required='["$schema","version","datasetReference"]'
+            expected='definitionProperties/<version>/schema.json' pattern='/definitionProperties/[0-9]+\.[0-9]+\.[0-9]+/schema\.json$' ;;
         *) return ;;
     esac
-    missing=$(jq -r --argjson required "$required" '$required - keys | join(", ")' "$FILE_PATH" 2>/dev/null)
+    missing=$(jq_text --argjson required "$required" '$required - keys | join(", ")' "$FILE_PATH")
     [[ -z "$missing" ]] || fail "Missing required properties: $missing"
-    schema=$(jq -r '."$schema"' "$FILE_PATH" 2>/dev/null)
-    [[ "$schema" == "https://developer.microsoft.com/json-schemas/fabric/item/report/$family"* ]] ||
-        fail "Unexpected \$schema: $schema (expected https://developer.microsoft.com/json-schemas/fabric/item/report/$family...)"
+    schema=$(jq_text '."$schema"' "$FILE_PATH")
+    [[ "$schema" == "$base"/* && "${schema#"$base"}" =~ ^$pattern ]] ||
+        fail "Unexpected \$schema: $schema (expected $base/$expected)"
 }
 
 if ! ERR=$(jq empty "$FILE_PATH" 2>&1); then

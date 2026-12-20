@@ -18,10 +18,12 @@ warn() {
 note_once() {
     local key="$1" msg="$2" sid state
     state="${CLAUDE_PLUGIN_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/power-bi-agentic-development}/notes"
-    sid=$(printf '%s' "$INPUT" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/\1/p' | head -1)
-    [[ -d "$state/$sid-$key" ]] && return 0
-    mkdir -p "$state" 2>/dev/null && find "$state" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rmdir {} + 2>/dev/null
-    mkdir "$state/$sid-$key" 2>/dev/null
+    sid=$(printf '%s' "$INPUT" | sed -n 's/.*"session_\{0,1\}[iI]d"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]\{1,\}\)".*/\1/p' | head -1)
+    if [[ -n "$sid" ]]; then
+        [[ -d "$state/$sid-$key" ]] && return 0
+        mkdir -p "$state" 2>/dev/null && find "$state" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rmdir {} + 2>/dev/null
+        mkdir "$state/$sid-$key" 2>/dev/null
+    fi
     printf '%s\n' "$msg" >&2
     warn "$msg"
 }
@@ -41,11 +43,14 @@ run_limited() {
     if command -v timeout >/dev/null 2>&1; then timeout "$secs" "$@"; else "$@"; fi
 }
 
+jq_text() { jq -r "$@" 2>/dev/null | tr -d '\r'; }
+
 edited_path() {
     local path
-    path=$(printf '%s' "$INPUT" | jq -r '
-        select(.tool_name | IN("Write", "Edit", "write", "edit", "create"))
-        | .tool_input | (.file_path // .path // empty) | gsub("\\\\"; "/")' 2>/dev/null)
+    path=$(printf '%s' "$INPUT" | jq_text '
+        select(.tool_name // .toolName | IN("Write", "Edit", "write", "edit", "create"))
+        | .tool_input // .toolArgs | if type == "string" then fromjson else . end
+        | (.file_path // .path // empty) | gsub("\\\\"; "/")')
     [[ -f "$path" ]] || return 1
     printf '%s' "$path"
 }

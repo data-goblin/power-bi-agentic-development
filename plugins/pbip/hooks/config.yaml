@@ -13,7 +13,7 @@ name_format: true
 # Run pbir validate on the report after a PBIR edit when pbir is installed; only errors in the edited file block
 pbir_validate: true
 
-# Fallback when pbir is missing: required properties and $schema prefix per file type
+# Fallback when pbir is missing: required properties and $schema URL per file type
 required_fields: true
 
 # definition.pbir byPath target folder must exist
