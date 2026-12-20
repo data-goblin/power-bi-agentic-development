@@ -1,18 +1,6 @@
 # Set up agentic Power BI and Fabric development
 
-A prescriptive workflow to get a machine ready to work these plugins. It maps each plugin to the external tools it needs, gives Windows, macOS and Linux install commands for each tool, and ends with authentication and a verification pass.
-
-The guiding principle, echoed in the marketplace README: install only what the task needs. Each installed tool and skill competes for the agent's attention and context. Install the small base layer everyone shares, then add the tools for the plugins actually in use; skip the rest.
-
-## How to use this install workflow
-
-1. Confirm the target OS (Windows, macOS or Linux) and whether the user drives Power BI Desktop locally, since that decides several Windows-only paths. On Linux skip every `windows-only` tool
-2. Install the base layer (everyone needs it); see `foundation.md`
-3. Look up the plugins in the map below, collect the union of tools, and install them from the matching reference file
-4. Authenticate the cloud tools and any MCP servers
-5. Run the verification pass at the end of this file
-
-Do not install tools the user has no plugin for. If unsure which plugins they want, ask before installing anything beyond the base layer.
+Confirm the operating system, whether Desktop runs locally and which plugins the task needs. Check existing tools first. Ask before installing missing prerequisites. Authenticate only the required services, then verify the setup.
 
 ## The base layer (everyone)
 
@@ -28,15 +16,7 @@ shared CLIs       jq (nearly every hook + script), plus gh and ripgrep where not
 
 ## Plugin to tool map
 
-Each block lists what a plugin needs beyond the base layer. `windows-only` means there is no native macOS path (on a Mac, run it inside a Windows VM). `optional` means the plugin degrades gracefully without it. The `install:` line points to the reference file with the commands.
-
-One stance to carry into these choices: for any model change, work down this cascade and stop at the first tool that is available.
-
-```
-te CLI  >  Power BI Modeling MCP  >  connect-pbid (live TOM/ADOMD)  >  hand-authored TMDL
-```
-
-`te` is the default because it drives changes through a validated API and keeps the model consistent; an MCP server is the next best. The `pbi-desktop` / `connect-pbid` path (TOM and ADOMD.NET over PowerShell) is a fallback for when no CLI or MCP is available; it is also the tool for querying and tracing a live local model. Hand-authoring TMDL is the last resort: it is manual text surgery, the easiest way to leave the model inconsistent. Directly modifying model metadata is not recommended as a habit; prefer the validated tools at the top of the cascade and descend only when you must. That is why the connect-pbid stack and hand-authored TMDL show up as `optional` / last-resort below.
+Windows-only tools require a Windows host or VM. Prefer `te` for model changes, then a modeling MCP server. Use `connect-pbid` for live Desktop access and traces.
 
 ```yaml
 tabular-editor:
@@ -44,22 +24,19 @@ tabular-editor:
   windows-only: [TabularEditor.exe (TE2)]        # Mac: Windows VM only
   install: models.md
 
-pbi-desktop:                                     # fallback path; skip it if you use te or an MCP
+pbi-desktop:
   needs: [Power BI Desktop, PowerShell, NuGet CLI, TOM + ADOMD.NET NuGet packages, jq]
   optional: [.NET 8 SDK (daxlib model ops), gh (daxlib registry), Parallels Desktop (Mac -> Windows VM)]
   note: Windows-only, runs against a live local model; good for querying and tracing
-  model-edits: fallback only; prefer te then an MCP. Live TOM outranks hand-authored TMDL, below both tools
   install: models.md
 
 pbip:
   needs: [pbir CLI, jq, te CLI for the TMDL hook]
-  optional: [Gemini API deps (google-genai, pillow, keyring) for AI report backgrounds]
-  install: reports-and-visuals.md   # pbir CLI and Gemini; the te install is in models.md
+  install: [reports-and-visuals.md, models.md]
 
 semantic-models:
   needs: [te CLI, fab (Fabric CLI), az (Azure CLI)]   # te is the primary path for every model change
   optional: [pbir CLI (rename propagation), Power BI Modeling MCP, connect-pbid/TOM (fallback)]
-  change-order: te > MCP > connect-pbid > hand-authored TMDL (last resort)
   python: [requests, azure-identity, pyarrow]    # auto-installed via uv run --with
   install: models.md   # te + local model tools; fab/az live in fabric.md
 
@@ -70,13 +47,14 @@ reports:
   install: reports-and-visuals.md
 
 custom-visuals:
-  needs: [Node.js 20.19+, pbiviz (powerbi-visuals-tools), pbir CLI]
   by-skill:
+    deneb-visuals: [pbir CLI]
+    powerbi-custom-visuals: [Node.js 20.19+, pbiviz (powerbi-visuals-tools)]
     script-visuals:
+      needs: [pbir CLI]
       pythonVisual: [Python 3.11 runtime + matplotlib/seaborn locally]
       scriptVisual: [R runtime (4.3.3 matches the Service)]
-    svg-visuals: [a model-editing path (te > MCP > connect-pbid > TMDL) + daxlib packages]
-  mcp: [pbiviz MCP (npx powerbi-visuals-tools mcp)]
+    svg-visuals: [pbir CLI, optional daxlib packages for model UDFs]
   install: reports-and-visuals.md
 
 paginated-reports:
@@ -114,36 +92,19 @@ etl:
   install: fabric.md
 ```
 
-## Reference files
+## Installation instructions
 
-Read the file that matches the plugins in scope. Each is self-contained with Windows + macOS commands, auth, and prerequisites.
-
-```
-foundation.md            Base layer everyone needs: coding agent + marketplace,
-                                    uv, git + Windows long paths, Python, Node/bun, shared
-                                    CLIs (jq, gh, ripgrep), and the auth + verify overview
-
-fabric.md                Cloud and service tools: fab, az (+ microsoft-fabric),
-                                    the MCP servers and their tokens, DuckDB, sqlcmd, nb,
-                                    Spark/Livy. For fabric-cli, fabric-admin, etl, and the
-                                    cloud operations of semantic-models and reports
-
-models.md                Semantic model tools: te CLI, TE2, Power BI
-                                    Desktop + PowerShell + TOM/ADOMD.NET (NuGet) + .NET 8,
-                                    daxlib, the TMDL hook, and Mac-via-Parallels.
-                                    For tabular-editor, pbi-desktop, pbip (TMDL), semantic-models
-
-reports-and-visuals.md   Report and visual tools: pbir CLI (+ Desktop bridge and
-                                    local DAX), pbiviz + Node, R and Python visual runtimes,
-                                    the Gemini background script, and paginated report tooling.
-                                    For reports, custom-visuals, paginated-reports, pbip (PBIR)
-```
+- [Foundation](foundation.md) for shared tools and Windows long paths
+- [Fabric](fabric.md) for cloud authentication, SQL and OneLake
+- [Models](models.md) for Tabular Editor and Windows Desktop tools
+- [Reports and visuals](reports-and-visuals.md) for PBIR, custom visuals and RDL
 
 ## Authentication summary
 
 Most cloud tools authenticate independently even when they share an identity, so log in to each one you installed. Full commands live in the reference files; this is the checklist.
 
 ```
+pbir auth login         Fabric access for thin reports and workspace operations
 fab auth login          Fabric CLI; check with `fab auth status`. Works on Pro, PPU, or Fabric
 az login                Azure CLI; underpins tokens for DuckDB, sqlcmd, Livy, pbir usage, lineage
 te auth login           Tabular Editor CLI; browser login cached. CI uses --auth env + SPN vars
@@ -173,7 +134,8 @@ te --version && te auth status
 
 # Reports / visuals
 pbir --version
-node --version              # if custom-visuals is in use
+pbir auth status
+node --version
 
 # Data / query (fabric-cli, etl)
 duckdb --version
@@ -192,4 +154,4 @@ On Windows, also confirm long paths are enabled if `git clone` of the marketplac
 git config --system --get core.longpaths     # should print: true
 ```
 
-If any tool is missing, return to its reference file and install it. If a cloud command errors on auth, re-run the matching login from the authentication summary.
+Ask before installing a missing tool. If a cloud command errors on auth, re-run the matching login from the authentication summary.

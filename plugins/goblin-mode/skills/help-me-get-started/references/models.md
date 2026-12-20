@@ -4,24 +4,9 @@ For `tabular-editor`, `pbi-desktop`, `pbip` (TMDL), and `semantic-models`. Some 
 
 ## te (Tabular Editor CLI, cross-platform, preview)
 
-The `semantic-models` skills drive every model change through `te` first (add/set measures, relationships, roles, calc groups, `te validate`, `te bpa`, `te vertipaq`, `te query`). It is a single self-contained binary; no runtime to install. The `tabular-editor` plugin owns the install reference.
+Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. The 0.8.1.1 preview expires on 2026-12-31. Check the installed build with `te --version`.
 
-```powershell
-# Windows (PowerShell)
-$arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
-$dir  = "$env:LOCALAPPDATA\Programs\te"
-New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Invoke-WebRequest "https://cdn.tabulareditor.com/files/latest/cli/te-win-$arch.zip" -OutFile "$env:TEMP\te.zip"
-Expand-Archive -Force "$env:TEMP\te.zip" -DestinationPath $dir
-[Environment]::SetEnvironmentVariable('Path', "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", 'User')
-& "$dir\te.exe" --version
-```
-
-Install steps for macOS, Linux and Windows are in the tabular-editor plugin's te-cli skill, `references/get-te-cli.md`: download the archive to a file, record its SHA-256 (the CDN publishes no checksum or signature), then unpack.
-
-Authenticate with `te auth login` (browser, cached); check `te auth status`. CI or unattended runs use `te --auth env` with `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` / `AZURE_TENANT_ID`.
-
-Two caveats worth stating up front: cloud deploy/refresh/query needs an XMLA-write-capable SKU (Premium, PPU, Fabric, or Trial); `fab import` is the non-XMLA fallback. And this is a limited public preview whose builds stop working after 2026-09-30, with no license required during preview.
+For cloud access use `te auth login` and verify with `te auth status`. For unattended runs use `--auth env` with `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_TENANT_ID`. Deployment and refresh require XMLA write access. For a definition upload without XMLA use `fab import`.
 
 ## TabularEditor.exe (TE2, Windows-only)
 
