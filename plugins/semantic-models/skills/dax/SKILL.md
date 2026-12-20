@@ -1,24 +1,24 @@
 ---
 name: dax
-description: Tune slow DAX with server timings. Use when a measure, visual query or DAX query is slow, when reading a Formula Engine / Storage Engine trace (xmSQL, CallbackDataID, fusion, parallelism), when a rewrite must be proven equal to the original, or when a SUMMARIZECOLUMNS or calendar time intelligence result looks wrong. Not for writing ordinary DAX, which needs no skill; UDF details are in the wiki page linked below.
+description: Profile slow DAX measures and visual queries with server timings, xmSQL and CallbackDataID. Verify rewrites and diagnose SUMMARIZECOLUMNS or calendar time intelligence regressions.
 ---
 
 # DAX performance tuning
 
-Rules
+## Rules
 
-- Measure first, then rewrite. A rewrite without a before/after trace and an equal-result check is a guess
-- Object reference format (`'Table'[Column]`, `[Measure]`) is owned by the `semantic-model` skill; follow it in every rewrite
-- Rewriting a measure or UDF is yours to do. Changing the report query, the model (relationships, columns, aggregations) or Delta layout needs the user's approval first, and a model copy for model changes
-- Equal output is the success test: same rows, columns and values (`te query -o a.csv` before, `-o b.csv` after, then diff)
+- Capture a baseline before changing a measure or UDF. Get approval before changing the visual query, model structure or Delta layout. Work on a copy for structural changes.
+- Follow the `semantic-model` object reference conventions. Compare identical filter contexts and verify every result row, column and value before accepting a speedup.
+- `te query` defaults to 100 rows. Set `--limit` above the expected row count, confirm neither export is truncated and use a stable sort for the diff. Confirm permission to clear the server cache before cold runs.
 
 ## Loop
 
 ```bash
-te query --file q.dax --trace --cold --runs 10 --plan -s <workspace> -d <model>
-te query --file q.dax -o before.csv
-te validate --errors-only --model <folder>
+te query --file q.dax --trace --cold --runs 10 --plan -s "$WS" -d "$MODEL"
+te query --file q.dax --limit "$ROW_LIMIT" -o before.csv -s "$WS" -d "$MODEL"
 ```
+
+Validate local edits with `te validate --errors-only --model <folder>`. Repeat both queries against the revised model with the same settings, saving the second result to `after.csv`.
 
 - `--runs N` implies `--trace --cold` per run; compare medians and drop the first run. `--plan` needs `--trace` and may be missing on Fabric
 - Local Desktop model on Windows: add `--local`. Direct Lake models are not exposed through the Desktop proxy; use the workspace endpoint
@@ -29,10 +29,9 @@ te validate --errors-only --model <folder>
 
 Fix in this order: callbacks, FE time, SE query count, then data volume and parallelism. Full cue table: [references/signals.md](references/signals.md)
 
-## Gotchas Learn documents and models get wrong
+## Changes that can affect results
 
 - SUMMARIZECOLUMNS in measures changed in June 2024: GroupBy columns are no longer filtered by columns of other tables (SelfValue), rows fully covered by one TREATAS are validated, and mixing KeepFilters with plain filters in one table cluster errors. A "faster" rewrite to SUMMARIZECOLUMNS can change rows. `SUMMARIZE` keeps the old behaviour. Source: https://learn.microsoft.com/en-us/dax/summarizecolumns-function-dax
-- A bare predicate in CALCULATE replaces an existing filter on that column; `FILTER(table, ...)` intersects. Only `KEEPFILTERS(predicate)` matches it
 - Calendar-based time intelligence is still preview and Desktop/TMDL-authored only (no service authoring, no live or composite models); Learn advises against offset columns on date tables except in special cases. `DATEADD` takes `extension` (precise, extended, endaligned) and `truncation` (anchored, blank) with calendars. Source: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence
 - UDFs: [wiki/udf-authoring.md](../../wiki/udf-authoring.md); dynamic format strings from a UDF library: [wiki/daxlib-formatstring-udfs.md](../../wiki/daxlib-formatstring-udfs.md)
 - Model metadata through DAX: `INFO.*` functions run in `te query` and DAX query view
