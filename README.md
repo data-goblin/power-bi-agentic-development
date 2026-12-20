@@ -24,6 +24,9 @@
 > consolidated, renamed, removed, or made less automatic between weekly releases in this range.
 > Pin **26.25 or earlier** if you need the pre-transition skill structure and behavior; do not
 > assume compatibility from one transition release to the next.
+>
+> **Version numbers are back to `0.n.x`.** v0.27.0 is the release after v26.45; installed plugins
+> update to it even though the number is lower.
 
 ---
 
@@ -173,6 +176,8 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 - `plugins/pbip/hooks/config.yaml` -- PBIR, TMDL, and report binding validation
 - `plugins/tabular-editor/hooks/config.yaml` -- C# script compile check
 - `plugins/pbi-desktop/hooks/config.yaml` -- Windows only: `te validate --local` after model saves and a measure-metadata note; the hooks say at session start when they are off
+- `plugins/paginated-reports/hooks/config.yaml` -- RDL validation
+- `plugins/custom-visuals/hooks/config.yaml` -- Deneb and SVG measure lint
 
 ### Power BI and Fabric skills, agents, and hooks: available plugins
 
@@ -212,11 +217,9 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 |------|------|-------------|
 | Skill | [`connect-pbid`](plugins/pbi-desktop/skills/connect-pbid/) | Windows only: traces, port discovery, TOM, and the Desktop Bridge for a running Power BI Desktop; `te --local` covers ordinary model edits |
 | Agent | [`query-listener`](plugins/pbi-desktop/agents/query-listener.agent.md) | Capture DAX queries from Power BI Desktop visuals with a trace subscription |
-| Hook | DAX reference validation | Validates table, column, and measure references against the connected model; suggests corrections |
-| Hook | Measure metadata enforcement | Blocks adding measures without DisplayFolder, Description, and FormatString |
-| Hook | Referential integrity check | Reports unmatched many-side keys after relationship or column changes |
-| Hook | Metadata cache refresh | Auto-snapshots model metadata on TOM connect or model modification |
-| Hook | Compatibility level check | Reports features available by upgrading; optional auto-upgrade |
+| Hook | Model validation | Windows only: after a command that saves model changes, `te validate --local` checks the open Desktop model; a validation error is returned to the agent |
+| Hook | Measure metadata note | After the same commands, lists visible measures without a description, display folder or format string; never blocks |
+| Hook | Session start note | Says when the hooks are off because the machine is not Windows or `te` is missing |
 
 </details>
 
@@ -229,10 +232,9 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 | Skill | [`tmdl`](plugins/pbip/skills/tmdl/) | Diagnose TMDL parse and reference errors, check function syntax and convert BIM to TMDL. Use `te-cli` for object changes |
 | Skill | [`pbir-format`](plugins/pbip/skills/pbir-format/) | Read-only reference for the PBIR format (visual.json, page.json, filters, schema versions, enum codes); changes go through `pbir` |
 | Agent | [`pbip-validator`](plugins/pbip/agents/pbip-validator.agent.md) | Runs `validate_pbip.py`, `pbir validate` and `te validate` on a project and triages the findings |
-| Hook | PBIR validation | After a Write or Edit in a `.Report` folder: JSON syntax, the page and visual name rule, then `pbir validate` (errors in the edited file block); a jq fallback when `pbir` is missing |
+| Hook | PBIR validation | After a Write or Edit in a `.Report` folder: JSON syntax, the page and visual name rule, then `pbir validate` (errors in the edited file block); a jq fallback when `pbir` is missing, which it says once per session |
 | Hook | Report binding validation | `definition.pbir` has byPath or byConnection and a byPath target exists; the `fab exists` check for byConnection is off by default |
 | Hook | TMDL validation | Runs `te validate` on the model after a `.tmdl` edit; parse errors block, reference and DAX errors are advisory; says so once per session when `te` is missing |
-| Hook | Dependency doctor | SessionStart note listing which of the checks above are off because `jq`, `pbir` or `te` is missing |
 
 </details>
 
@@ -246,7 +248,7 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 | Skill | [`modifying-theme-json`](plugins/reports/skills/modifying-theme-json/) | Create, standardise, audit and validate report themes through the `pbir` CLI, checked against theme schema 2.159 |
 | Skill | [`review-report`](plugins/reports/skills/review-report/) | Report review: runs `pbir validate`, `pbir bpa`, `pbir usage` and `pbir access` first, then interprets usage, performance, accessibility and governance |
 | Skill | [`pbir-cli`](plugins/reports/skills/pbir-cli/) | Rules and gotchas for the [`pbir` CLI](https://github.com/maxanatsko/pbir.tools); Windows-only Power BI Desktop refresh and screenshots |
-| Hook | [`pbir-nudge`](plugins/reports/hooks/README.md) | Advice (never a block) to use `pbir` instead of hand-editing PBIR JSON; says so on stderr when `pbir` is missing |
+| Hook | [`pbir-nudge`](plugins/reports/hooks/README.md) | Advice (never a block) to use `pbir` instead of hand-editing PBIR JSON, once per session |
 | Mod | [`/report-pane`](plugins/reports/hooks/README.md) | Report pane: pages, visuals, bookmarks, filters and report measures of the `.Report` folder as a tree that follows `pbir`, with live highlights of what Claude reads or changes. Optional arg: a path to a `.Report` folder. Icons: [FabricSymbols NF](https://github.com/data-goblin/fabric-nf) |
 | Agent | [`deneb-reviewer`](plugins/reports/agents/deneb-reviewer.agent.md) | Review Deneb visual specs for Vega/Vega-Lite syntax and conventions |
 | Agent | [`svg-reviewer`](plugins/reports/agents/svg-reviewer.agent.md) | Review SVG DAX measures for syntax and design quality |

@@ -20,6 +20,6 @@ fontHint:    on | off; a one-time hint about the fonts when icons fall back to p
 
 ## `pbir-nudge.sh`
 
-A `PreToolUse` hook on `Write` and `Edit` of files under `*.Report/definition/` and `*.Report/StaticResources/`. It adds context telling the model that `pbir` validates its own writes and to run `pbir validate` after a manual change. It never blocks: Microsoft documents PBIR as hand-editable. When `pbir` is not on `PATH` it says so on stderr and does nothing else.
+A `PreToolUse` hook on `Write` and `Edit` of files under `*.Report/definition/` and `*.Report/StaticResources/`. It adds context telling the model to change the report with `pbir`, and to report an operation that `pbir` does not support instead of editing the JSON by hand. It speaks once per session (on every edit when the payload has no session id) and never blocks. When `pbir` is not on `PATH` it does nothing; the `pbip` plugin's hooks report the missing tool.
 
 PBIR structure checks after an edit belong to the `pbip` plugin's hooks.

@@ -3,5 +3,5 @@
 # Master switch for every hook in this plugin
 all_hooks_enabled: true
 
-# Compile .csx and .cs scripts with te script --validate (advisory, never blocks)
+# Compile .csx scripts with te script --validate (advisory, never blocks)
 csx_validate: true

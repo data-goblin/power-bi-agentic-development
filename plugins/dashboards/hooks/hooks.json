@@ -1,5 +1,5 @@
 {
-  "description": "Lints .dax files written with Write, Edit or MultiEdit against the querying-fabric query rules (advice, never a block), and asks before Claude resolves a dashboard comment thread",
+  "description": "Lints .dax files written with Write or Edit against the querying-fabric query rules (advice, never a block), and asks before Claude resolves a dashboard comment thread",
   "hooks": {
     "PostToolUse": [
       {
@@ -21,17 +21,6 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/lint-dax.sh\"",
             "timeout": 10,
             "if": "Edit(**/*.dax)"
-          }
-        ]
-      },
-      {
-        "matcher": "MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/lint-dax.sh\"",
-            "timeout": 10,
-            "if": "MultiEdit(**/*.dax)"
           }
         ]
       }

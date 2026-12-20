@@ -1,6 +1,6 @@
 # pbi-desktop hooks
 
-Windows only. Power BI Desktop and its local Analysis Services engine exist only on Windows, so on Linux and macOS these hooks are off. They say so: a SessionStart message names the missing piece (not Windows, or `te` not on PATH). When everything is on the hook is silent.
+Windows only. Power BI Desktop and its local Analysis Services engine exist only on Windows, so on Linux and macOS these hooks are off. They say so: a SessionStart message names the missing piece (not Windows, or no `te`). When everything is on the hook is silent. When `te` on PATH is a self-updating wrapper, the hook calls the binary it manages and skips the wrapper; with no managed binary yet, the check is off.
 
 ## What runs
 
@@ -12,7 +12,7 @@ PostToolUse on Bash, only when the command or the .ps1 it runs contains SaveChan
   te bpa run --local -r measure-metadata-rules.json   visible measures without description, display folder or format string: a note, never a block
 ```
 
-Everything else fails open: `te` missing (one stderr note per session), `te` failing to attach (note with the first line of its error), a timeout, no `jq` (the metadata note is skipped). The old regex checks of DAX references, referential integrity and compatibility level, and the cache file written into the project, are gone: `te validate` covers DAX and relationship integrity against the real engine.
+Everything else fails open: `te` missing (a stderr note; Claude Code also says it at session start), `te` failing to attach (note with the first line of its error), a timeout, no `jq` (the metadata note is skipped). The old regex checks of DAX references, referential integrity and compatibility level, and the cache file written into the project, are gone: `te validate` covers DAX and relationship integrity against the real engine.
 
 ## Config
 

@@ -4,7 +4,7 @@
 # "PostToolUse hook error" notices (see README.md, Known Windows issues).
 all_hooks_enabled: true
 
-# JSON syntax of every file in *.Report/ (jq empty)
+# JSON syntax of every .json and .pbir file in *.Report/ (jq empty)
 json_syntax: true
 
 # Page and visual folder and name rule: letters, digits, underscore or hyphen, at most 50 characters
@@ -13,7 +13,7 @@ name_format: true
 # Run pbir validate on the report after a PBIR edit when pbir is installed; only errors in the edited file block
 pbir_validate: true
 
-# Fallback when pbir is missing: required properties and $schema prefix per file type
+# Fallback when pbir is missing: required properties and $schema URL per file type
 required_fields: true
 
 # definition.pbir byPath target folder must exist

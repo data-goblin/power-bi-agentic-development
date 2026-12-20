@@ -4,6 +4,7 @@ import { openCommand } from './open'
 import type { AppInfo, FileNode, FileTree, Source, Theme } from '../types'
 import { itemUrl, merge, parseSources } from './apps'
 import { CLIS } from './clis'
+import { type GitScan, gitAt, scanGit } from './git'
 import { glyphFor, KIND_LABEL, type Tier } from './glyphs'
 import type { RowSpec, RowsProps, Seg } from './rows'
 import { FABRIC_SVG } from './svg-data'
@@ -19,8 +20,6 @@ import {
   inside,
   join,
   mapLimit,
-  parseGit,
-  parseNumstat,
   rollCounts,
   rollUp,
   parseTheme,
@@ -308,7 +307,6 @@ type Since = { ms: number; mark: string; os: 'linux' | 'darwin' | 'win32' }
 type Job = { since: Since; usedCli: boolean; deploy: boolean; deployDir: string; busy: boolean }
 
 let platform: Promise<'linux' | 'darwin' | 'win32'> | null = null
-let markId = 0
 let home = ''
 
 function osName($: EngineInterface): Promise<'linux' | 'darwin' | 'win32'> {
@@ -337,9 +335,8 @@ async function sinceNow($: EngineInterface, watch: boolean): Promise<Since> {
   if (!watch) return { ms, mark: '', os: 'linux' }
   const os = await osName($)
   if (os !== 'darwin') return { ms, mark: '', os }
-  const mark = `${((await $.env.get('TMPDIR')) || '/tmp').replace(/\/+$/, '')}/${PANE}-${await $.session.id()}-${++markId}.mark`
   try {
-    await $.process.run(['touch', mark], { timeoutMs: 3_000 })
+    const mark = (await $.process.run(['mktemp', '-t', PANE], { timeoutMs: 3_000 })).stdout.trim()
     return { ms, mark, os }
   } catch {
     return { ms, mark: '', os }
@@ -603,32 +600,6 @@ async function syncApps($: EngineInterface, found?: AppInfo[], at = epoch): Prom
     return { nodes: [...appNodes, ...rest] }
   })
   return { added, changed }
-}
-
-type GitScan = { dir: string; git: Record<string, string>; ignored: string[]; untrackedDirs: string[]; diff: Record<string, [number, number]>; files: Record<string, Change> }
-
-async function gitAt($: EngineInterface, dir: string): Promise<{ top: string; prefix: string } | null> {
-  const run = await $.process.run(['git', '-C', dir, 'rev-parse', '--show-prefix', '--show-toplevel'], { timeoutMs: 10_000 })
-  if (run.exitCode !== 0) return null
-  const [prefix = '', toplevel = ''] = run.stdout.split('\n')
-  return { top: toplevel.trim(), prefix: prefix.trim() }
-}
-
-async function scanGit($: EngineInterface, dir: string, prefix: string): Promise<GitScan | null> {
-  const git = (args: string[]) => $.process.run(['git', '--no-optional-locks', '-C', dir, ...args], { timeoutMs: 20_000, env: { GIT_OPTIONAL_LOCKS: '0' } })
-  const run = await git(['status', '--porcelain=v1', '-z', '--ignored=traditional', '--untracked-files=normal', '--', '.'])
-  if (run.exitCode !== 0) return null
-  const parsed = parseGit(run.stdout, dir, prefix)
-  const diff: Record<string, [number, number]> = {}
-  const head = await git(['diff', 'HEAD', '--numstat', '-z', '--', '.'])
-  if (head.exitCode === 0) parseNumstat(head.stdout, dir, prefix, diff)
-  const files = { ...parsed.files }
-  if (parsed.untrackedDirs.length) {
-    const others = await git(['ls-files', '-o', '--exclude-standard', '-z', '--', ...parsed.untrackedDirs.map(d => d.slice(dir.length + 1) || '.')])
-    if (others.exitCode === 0) for (const rel of others.stdout.split('\0').filter(Boolean)) files[join(dir, rel)] = 'new'
-  }
-  for (const path of Object.keys(diff)) if (files[path] === 'new') delete diff[path]
-  return { dir, git: parsed.git, ignored: parsed.ignored, untrackedDirs: parsed.untrackedDirs, diff, files }
 }
 
 async function readGit($: EngineInterface): Promise<void> {
