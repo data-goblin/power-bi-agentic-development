@@ -12,7 +12,7 @@ PostToolUse on Bash, only when the command or the .ps1 it runs contains SaveChan
   te bpa run --local -r measure-metadata-rules.json   visible measures without description, display folder or format string: a note, never a block
 ```
 
-Everything else fails open: `te` missing (one stderr note per session), `te` failing to attach (note with the first line of its error), a timeout, no `jq` (the metadata note is skipped). The old regex checks of DAX references, referential integrity and compatibility level, and the cache file written into the project, are gone: `te validate` covers DAX and relationship integrity against the real engine.
+Everything else fails open: `te` missing (a stderr note; Claude Code also says it at session start), `te` failing to attach (note with the first line of its error), a timeout, no `jq` (the metadata note is skipped). The old regex checks of DAX references, referential integrity and compatibility level, and the cache file written into the project, are gone: `te validate` covers DAX and relationship integrity against the real engine.
 
 ## Config
 
