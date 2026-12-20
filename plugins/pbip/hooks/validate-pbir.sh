@@ -1,114 +1,134 @@
 #!/bin/bash
-#
-#
-#
 
 set -o pipefail
-INPUT=$(cat 2>/dev/null || printf '%s' '{}')
+INPUT=$(cat 2>/dev/null)
+[[ "$INPUT" == *.Report[/\\]* ]] || exit 0
 # shellcheck source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]:-$0}")/lib.sh" 2>/dev/null || exit 0
-hooks_disabled && exit 0
+cfg_enabled all_hooks_enabled || exit 0
 
 if ! command -v jq >/dev/null 2>&1; then
-    note_once nojq "pbip hooks: jq is not installed, so PBIR files are not checked after edits. Install jq or run pbir validate by hand."
+    note_once nojq "pbip hooks: jq is not installed, so PBIR and TMDL edits are not checked. Install jq, or run pbir validate and te validate by hand."
     exit 0
 fi
 
 FILE_PATH=$(edited_path) || exit 0
-case "$FILE_PATH" in *.json|*.pbir) ;; *) exit 0 ;; esac
-[[ "$FILE_PATH" == *.Report/* ]] || exit 0
-[[ -f "$FILE_PATH" ]] || exit 0
+case "$FILE_PATH" in *.Report/*.json | *.Report/*.pbir) ;; *) exit 0 ;; esac
 
 REPORT_ROOT="${FILE_PATH%%.Report/*}.Report"
 REL="${FILE_PATH#*.Report/}"
-BASENAME=$(basename "$FILE_PATH")
-NAME_RULE='^[[:alnum:]_-]+$'
-TIP="See the pbir-format skill; prefer pbir commands over hand-editing PBIR JSON."
+DIR="${FILE_PATH%/*}"
+BASENAME="${FILE_PATH##*/}"
+NAME_RULE='^[[:alnum:]_-]{1,50}$'
 
 fail() {
-    printf 'PBIR validation failed: %s\n\n%s\n\n%s\n' "$FILE_PATH" "$1" "$TIP" >&2
+    printf 'PBIR validation failed: %s\n\n%s\n\nSee the pbir-format skill; prefer pbir commands over hand-editing PBIR JSON.\n' "$FILE_PATH" "$1" >&2
     exit 2
 }
 
-if cfg_enabled json_syntax && ! ERR=$(jq empty "$FILE_PATH" 2>&1); then
-    fail "Invalid JSON: $ERR"
-fi
+name_of() { jq -r '.name // empty' "$1" 2>/dev/null; }
 
-if cfg_enabled name_format; then
-    case "$REL" in
-        definition/pages/*|definition/bookmarks/*)
-            IFS='/' read -r -a SEGS <<< "$REL"
-            for i in 0 1 2 3 4; do
-                SEG="${SEGS[$i]:-}"
-                [[ -z "$SEG" ]] && continue
-                case "$i" in
-                    0|1|3) continue ;;
-                esac
-                [[ "$SEG" == *.* ]] && continue
-                if [[ ! "$SEG" =~ $NAME_RULE ]] || [[ ${#SEG} -gt 50 ]]; then
-                    fail "Folder name '$SEG' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the page or visual in a folder with any other name."
-                fi
-            done
-            ;;
-    esac
-    case "$BASENAME" in
-        visual.json|page.json)
-            NAME=$(jq -r '.name // empty' "$FILE_PATH" 2>/dev/null)
-            if [[ -n "$NAME" ]] && { [[ ! "$NAME" =~ $NAME_RULE ]] || [[ ${#NAME} -gt 50 ]]; }; then
-                fail "The name '$NAME' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the object."
-            fi
-            ;;
-    esac
-fi
-
-if cfg_enabled pbir_validate && command -v pbir >/dev/null 2>&1; then
-    OUT=$(run_limited 25 pbir validate "$REPORT_ROOT" --json 2>/dev/null)
-    RC=$?
-    if [[ $RC -eq 1 ]]; then
-        case "$BASENAME" in
-            visual.json)
-                PAGE_JSON="$(dirname "$(dirname "$(dirname "$FILE_PATH")")")/page.json"
-                TAIL="$(jq -r '.name // empty' "$PAGE_JSON" 2>/dev/null)/$(jq -r '.name // empty' "$FILE_PATH" 2>/dev/null)/visual.json" ;;
-            page.json)
-                TAIL="$(jq -r '.name // empty' "$FILE_PATH" 2>/dev/null)/page.json" ;;
-            *) TAIL="$BASENAME" ;;
-        esac
-        ERRS=$(printf '%s' "$OUT" | jq -r --arg t "$TAIL" '
-            (.errors // [])[] | select((.location // "") == $t or (.location // "") == "") | "\(.code) \(.location): \(.message)"' 2>/dev/null | head -20)
-        if [[ -n "$ERRS" ]]; then
-            fail "pbir validate reports errors in this file:
-$ERRS"
-        elif ! printf '%s' "$OUT" | jq -e 'has("errors")' >/dev/null 2>&1; then
-            note_once pbirshape "pbip hooks: this pbir version prints a validate report the hook cannot read, so this edit was not schema-checked. Upgrade pbir-cli."
-        fi
-    elif [[ $RC -ne 0 ]]; then
-        note_once pbirfail "pbip hooks: pbir validate did not finish (exit $RC), so this edit was not schema-checked."
+check_names() {
+    local segs seg name
+    if [[ "$REL" == definition/pages/*/* ]]; then
+        IFS='/' read -r -a segs <<< "${REL%/*}"
+        for seg in "${segs[2]:-}" "${segs[4]:-}"; do
+            [[ -z "$seg" || "$seg" =~ $NAME_RULE ]] ||
+                fail "Folder name '$seg' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the page or visual in a folder with any other name."
+        done
     fi
+    case "$BASENAME" in visual.json | page.json) ;; *) return ;; esac
+    name=$(name_of "$FILE_PATH")
+    [[ -z "$name" || "$name" =~ $NAME_RULE ]] ||
+        fail "The name '$name' breaks the naming rule: letters, digits, underscore or hyphen, at most 50 characters. Desktop silently ignores the object."
+}
+
+check_binding() {
+    local kind target item found
+    { read -r kind; read -r target; read -r item; } < <(jq -r '
+        (.datasetReference | objects) as $ref
+        | if ($ref.byPath | type) == "object" then "path", ($ref.byPath.path // "")
+          elif ($ref.byConnection | type) == "object" then
+            ($ref.byConnection.connectionString // "") as $conn
+            | "connection", $conn,
+              ($conn | capture("v1\\.0/[^/]+/(?<ws>[^;\"]+).*;\\s*initial catalog=\"?(?<model>[^;\"]+)"; "i")
+                | "/\(.ws).Workspace/\(.model).SemanticModel")
+          else empty end' "$FILE_PATH" 2>/dev/null | tr -d '\r')
+    case "$kind" in
+        path)
+            [[ -n "$target" ]] || fail "datasetReference.byPath.path is empty."
+            cfg_enabled bypath_exists && [[ ! -d "$DIR/$target" ]] &&
+                fail "byPath points at $target, which does not exist relative to definition.pbir."
+            ;;
+        connection)
+            [[ -n "$target" ]] || fail "datasetReference.byConnection.connectionString is empty."
+            [[ -n "$item" ]] && grep -qE '^fab_exists:[[:space:]]*true' "$HOOK_CONFIG" 2>/dev/null || return 0
+            if ! command -v fab >/dev/null 2>&1; then
+                note_once nofab "pbip hooks: fab_exists is on but fab is not installed; the byConnection model was not checked."
+                return 0
+            fi
+            found=$(run_limited 10 fab exists "$item" 2>/dev/null)
+            [[ "$found" == *false* ]] && warn "fab exists says $item is missing, or your fab login cannot see it. Check: fab auth status"
+            ;;
+        *) fail "datasetReference needs byPath or byConnection." ;;
+    esac
+    return 0
+}
+
+check_with_pbir() {
+    local out rc tail errors
+    out=$(run_limited 25 pbir validate "$REPORT_ROOT" --json --verbose 2>/dev/null)
+    rc=$?
+    [[ $rc -eq 0 ]] && return
+    if [[ $rc -ne 1 ]]; then
+        note_once pbirfail "pbip hooks: pbir validate did not finish (exit $rc), so this edit was not schema-checked."
+        return
+    fi
+    case "$REL" in
+        */visuals/*/*.json) tail="$(name_of "$DIR/../../page.json")/$(name_of "$DIR/visual.json")/$BASENAME" ;;
+        */page.json) tail="$(name_of "$FILE_PATH")/$BASENAME" ;;
+        *) tail="$BASENAME" ;;
+    esac
+    if ! errors=$(printf '%s' "$out" | jq -r --arg tail "$tail" --arg rel "${REL#definition/}" '
+        if has("errors") then .errors[] else error("no errors key") end
+        | (.location // "") as $at
+        | select($at == "" or $at == $tail or $at == $rel or ($at | endswith("/" + $tail)))
+        | "\(.code) \($at): \(.message)"' 2>/dev/null); then
+        note_once pbirshape "pbip hooks: this pbir version prints a validate report the hook cannot read, so this edit was not schema-checked. Upgrade pbir-cli."
+        return
+    fi
+    [[ -z "$errors" ]] || fail "pbir validate reports errors in this file:
+$(printf '%s' "$errors" | head -20)"
+}
+
+check_required_fields() {
+    local required missing schema family="definition/"
+    case "$BASENAME" in
+        visual.json) required='["$schema","name","position"]' ;;
+        page.json) required='["$schema","name","displayName","displayOption"]' ;;
+        report.json) required='["$schema","themeCollection"]' ;;
+        definition.pbir) required='["$schema","version","datasetReference"]'; family="definitionProperties/" ;;
+        *) return ;;
+    esac
+    missing=$(jq -r --argjson required "$required" '$required - keys | join(", ")' "$FILE_PATH" 2>/dev/null)
+    [[ -z "$missing" ]] || fail "Missing required properties: $missing"
+    schema=$(jq -r '."$schema"' "$FILE_PATH" 2>/dev/null)
+    [[ "$schema" == "https://developer.microsoft.com/json-schemas/fabric/item/report/$family"* ]] ||
+        fail "Unexpected \$schema: $schema (expected https://developer.microsoft.com/json-schemas/fabric/item/report/$family...)"
+}
+
+if ! ERR=$(jq empty "$FILE_PATH" 2>&1); then
+    cfg_enabled json_syntax && fail "Invalid JSON: $ERR"
     exit 0
 fi
+cfg_enabled name_format && check_names
+[[ "$REL" == definition.pbir ]] && check_binding
 
 if ! command -v pbir >/dev/null 2>&1; then
-    note_once nopbir "pbip hooks: pbir is not installed, so PBIR edits get only the JSON, naming and required-field checks. Install it with: uv tool install pbir-cli"
+    note_once nopbir "pbip hooks: pbir is not installed, so PBIR edits get only the JSON, naming, binding and required-field checks. Install it with: uv tool install pbir-cli"
+elif cfg_enabled pbir_validate; then
+    check_with_pbir
+    exit 0
 fi
-
-if cfg_enabled required_fields; then
-    case "$BASENAME" in
-        visual.json)     REQ='["$schema","name","position"]' ;;
-        page.json)       REQ='["$schema","name","displayName","displayOption"]' ;;
-        report.json)     REQ='["$schema","themeCollection"]' ;;
-        definition.pbir) REQ='["$schema","version","datasetReference"]' ;;
-        *) exit 0 ;;
-    esac
-    MISSING=$(jq -r --argjson req "$REQ" '. as $d | $req - ($d | keys) | join(", ")' "$FILE_PATH" 2>/dev/null)
-    [[ -n "$MISSING" ]] && fail "Missing required properties: $MISSING"
-    SCHEMA=$(jq -r '."$schema" // empty' "$FILE_PATH" 2>/dev/null)
-    case "$BASENAME" in
-        definition.pbir)
-            [[ "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definitionProperties/[0-9]+\.[0-9]+\.[0-9]+/schema\.json$ ]] \
-                || fail "Unexpected \$schema: $SCHEMA (expected .../report/definitionProperties/<version>/schema.json)" ;;
-        *)
-            [[ "$SCHEMA" =~ ^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definition/ ]] \
-                || fail "Unexpected \$schema: $SCHEMA (expected https://developer.microsoft.com/json-schemas/fabric/item/report/definition/...)" ;;
-    esac
-fi
+cfg_enabled required_fields && check_required_fields
 exit 0

@@ -1,17 +1,6 @@
 {
-  "description": "Checks PBIR and TMDL edits: te validate for TMDL, pbir validate plus naming rules for PBIR, binding check for definition.pbir; says so when a tool is missing",
+  "description": "Checks PBIR and TMDL edits: te validate for TMDL; naming, definition.pbir binding and pbir validate for PBIR; says so once per session when a tool is missing",
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/doctor.sh\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Edit",
@@ -19,7 +8,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-pbir.sh\"",
-            "timeout": 30,
+            "timeout": 40,
             "if": "Edit(**/*.Report/**)"
           },
           {
@@ -27,12 +16,6 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-tmdl.sh\"",
             "timeout": 30,
             "if": "Edit(**/*.tmdl)"
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-report-binding.sh\"",
-            "timeout": 15,
-            "if": "Edit(**/definition.pbir)"
           }
         ]
       },
@@ -42,7 +25,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-pbir.sh\"",
-            "timeout": 30,
+            "timeout": 40,
             "if": "Write(**/*.Report/**)"
           },
           {
@@ -50,12 +33,6 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-tmdl.sh\"",
             "timeout": 30,
             "if": "Write(**/*.tmdl)"
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/validate-report-binding.sh\"",
-            "timeout": 15,
-            "if": "Write(**/definition.pbir)"
           }
         ]
       }

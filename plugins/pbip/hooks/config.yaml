@@ -4,7 +4,7 @@
 # "PostToolUse hook error" notices (see README.md, Known Windows issues).
 all_hooks_enabled: true
 
-# JSON syntax of every file in *.Report/ (jq empty)
+# JSON syntax of every .json and .pbir file in *.Report/ (jq empty)
 json_syntax: true
 
 # Page and visual folder and name rule: letters, digits, underscore or hyphen, at most 50 characters

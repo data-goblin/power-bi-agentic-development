@@ -4,37 +4,36 @@ HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd)"
 HOOK_CONFIG="$HOOK_DIR/config.yaml"
 
 cfg_enabled() {
-    [[ -f "$HOOK_CONFIG" ]] || return 0
-    grep -qE "^$1:[[:space:]]*(false|False|FALSE|no)" "$HOOK_CONFIG" 2>/dev/null && return 1
-    return 0
-}
-
-hooks_disabled() {
-    cfg_enabled all_hooks_enabled || return 0
-    return 1
-}
-
-note_once() {
-    local key="$1" msg="$2" sid marker
-    sid=$(printf '%s' "$INPUT" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
-    marker="${TMPDIR:-/tmp}/pbip-hooks-${sid:-nosession}-$key"
-    [[ -e "$marker" ]] && return 0
-    : > "$marker" 2>/dev/null
-    printf '%s\n' "$msg" >&2
-    printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"%s"}}\n' "$msg"
+    ! grep -qiE "^$1:[[:space:]]*(false|no|off)" "$HOOK_CONFIG" 2>/dev/null
 }
 
 warn() {
-    jq -cn --arg m "$1" '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:$m}}'
+    if command -v jq >/dev/null 2>&1; then
+        jq -cn --arg m "$1" '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:$m}}'
+    else
+        printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"%s"}}\n' "$1"
+    fi
 }
 
-te_ready() {
-    local p
-    p=$(command -v te 2>/dev/null) || return 1
-    if [[ "$(head -c 2 "$p" 2>/dev/null)" == "#!" ]] && grep -q 'tabular-editor-cli' "$p" 2>/dev/null; then
-        [[ -x "${XDG_DATA_HOME:-$HOME/.local/share}/tabular-editor-cli/te" ]] || return 1
+note_once() {
+    local key="$1" msg="$2" sid state
+    state="${CLAUDE_PLUGIN_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/power-bi-agentic-development}/notes"
+    sid=$(printf '%s' "$INPUT" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/\1/p' | head -1)
+    [[ -d "$state/$sid-$key" ]] && return 0
+    mkdir -p "$state" 2>/dev/null && find "$state" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rmdir {} + 2>/dev/null
+    mkdir "$state/$sid-$key" 2>/dev/null
+    printf '%s\n' "$msg" >&2
+    warn "$msg"
+}
+
+te_bin() {
+    local te managed="${XDG_DATA_HOME:-$HOME/.local/share}/tabular-editor-cli/te"
+    te=$(command -v te 2>/dev/null) || return 1
+    if [[ "$(head -c 2 "$te" 2>/dev/null | tr -d '\0')" == "#!" ]] && grep -q 'tabular-editor-cli' "$te" 2>/dev/null; then
+        [[ -x "$managed" ]] || return 1
+        te="$managed"
     fi
-    return 0
+    printf '%s' "$te"
 }
 
 run_limited() {
@@ -43,10 +42,10 @@ run_limited() {
 }
 
 edited_path() {
-    local tool p
-    tool=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty' 2>/dev/null)
-    case "$tool" in Write|Edit|MultiEdit|write|edit|create) ;; *) return 1 ;; esac
-    p=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // .tool_input.path // empty' 2>/dev/null)
-    [[ -n "$p" ]] || return 1
-    printf '%s' "${p//\\//}"
+    local path
+    path=$(printf '%s' "$INPUT" | jq -r '
+        select(.tool_name | IN("Write", "Edit", "write", "edit", "create"))
+        | .tool_input | (.file_path // .path // empty) | gsub("\\\\"; "/")' 2>/dev/null)
+    [[ -f "$path" ]] || return 1
+    printf '%s' "$path"
 }
