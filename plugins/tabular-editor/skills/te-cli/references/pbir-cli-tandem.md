@@ -16,8 +16,8 @@ te move "'Actuals'[Actuals MTD]" "'Actuals'[Sales MTD]" --save -s "Workspace" -d
 te validate --errors-only -s "Workspace" -d "Model"
 te bpa run --fail-on error -s "Workspace" -d "Model"
 
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure" --dry-run
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure"
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD" --dry-run
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD"
 pbir validate "Report.Report" --fields
 ```
 
@@ -36,7 +36,7 @@ Moving a measure between tables also changes its report identity. Table-qualifie
 ```bash
 te find "Actuals[Margin]" --in expressions -s "Workspace" -d "Model"
 te move "'Actuals'[Margin]" "'_Measures'[Margin]" --save -s "Workspace" -d "Model"
-pbir fields replace "Report.Report" --from "Actuals.Margin.Measure" --to "_Measures.Margin.Measure"
+pbir fields replace "Report.Report" --from "Actuals.Margin" --to "_Measures.Margin"
 ```
 
 ## Add a model measure, then bind it
@@ -53,7 +53,7 @@ te validate --errors-only -s "Workspace" -d "Model"
 
 pbir model "Report.Report" -d -t _Measures
 pbir visuals bind "Report.Report/Page.Page/Chart.Visual" \
-  --add "Y:_Measures.Margin %.Measure"
+  --add "Y:_Measures.Margin %" --type Measure
 pbir validate "Report.Report" --fields
 ```
 
@@ -67,7 +67,7 @@ Remove report references while the field still exists, then delete the model obj
 te deps "'Sales'[Legacy Region]" --downstream -s "Workspace" -d "Model"
 pbir fields find "Sales.Legacy Region" "Report.Report" --threshold 1.0
 pbir visuals bind "Report.Report/Page.Page/Chart.Visual" \
-  --remove "Category:Sales.Legacy Region.Column"
+  --remove "Category:Sales.Legacy Region" --type Column
 pbir validate "Report.Report" --fields
 
 te remove "'Sales'[Legacy Region]" --save -s "Workspace" -d "Model"

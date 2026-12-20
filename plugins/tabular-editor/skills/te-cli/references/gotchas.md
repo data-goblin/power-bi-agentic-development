@@ -1,13 +1,18 @@
-# Tabular Editor CLI diagnostics
+# `te` gotchas
 
-## Syntax
+Sharp edges and non-obvious behavior. Companion to the te-cli skill (SKILL.md). Each entry: what you see (the tell), then the fix.
 
-- For an unrecognised positional model path, pass `--model ./model`. For properties use `te set <path> -p Name=Value` and `te get <path> -p Name`.
-- Use `te get .` for a summary, `te script` for bulk rewrites and `te get <table>/RefreshPolicy` for incremental refresh.
-- Pass a script as an existing file, `--file` or `--inline`. Compile without a model using `te script --validate --file x.csx`.
-- Supply external VertiPaq rules with `te bpa run --rules rules.json --vpax stats.vpax`. The six `VPA_*` rules are absent from the built-in set.
-- Save snapshots with `te test snapshot --output-file <file>`. Persist VertiPaq annotations with `te vertipaq --annotate --push`.
-- Use `te util format-dax` or `te util format-m` for loose text. For stored expressions use `te set <path> --format <Property>`.
+## Gotchas
+
+### Syntax that no longer exists
+
+- **`-q` / `-i` are gone**. Tell: `Error: Unrecognized option '-q'.` followed by `Unrecognized command or argument '<name>'`. Fix: `te set <path> -p Name=Value` (repeatable, or bare `Name=Value` after the path), `te get <path> -p <name>`, `te add <path> -t Measure -p Expression="..."`. Same on `te macro set` and `te bpa rules set`.
+- **Trailing model path is rejected**. Tell: `Error: Unrecognized command or argument './model'.` Fix: the model is only ever `--model`/`-m` (or `-s`/`-d`, `--local`, `--recent`, or the active `te connect`). `te deploy ./model` → `te deploy --model ./model`.
+- **Removed commands** (`te load`, `te open`, `te replace`, `te format`, `te incremental-refresh`, `te migrate`). Tell: `Error: Unrecognized command or argument 'format'.` Fix: `te get .` for the summary `load` printed; `te script` for bulk rewrites instead of `replace`; `te set <path> --format <Property>` / `te util format-dax` / `te util format-m` instead of `format`; `te get|set <table>/RefreshPolicy` instead of `incremental-refresh`; `te util migrate`.
+- **`te script` source flags are `--file` and `--inline` only**. `--script`, `-S`, `--expression`, `-e` and `--dry-run` fail as unrecognized options. A bare positional must be an existing `.cs`/`.csx` file; `--validate` compiles without a model.
+- **`te bpa run --vpa-rules` is gone** and the six `VPA_*` rules are not built-ins. Tell: `Error: Unrecognized option '--vpa-rules'.` Fix: copy the rule definition into your own rules file (`--rules` / `bpa.rules`) and feed statistics with `--vpax <file>`.
+- **`--save` only means "persist this mutation"**. Tell: `Error: Unrecognized option '--save'.` on `te test snapshot`, `te vertipaq` or `te auth login`. Fix: `te test snapshot --output-file <file>` (`-o`); `te vertipaq --annotate --push`; drop `--save=false` from `te auth login` and use `--auth env` with `AZURE_CLIENT_*` variables when the secret must not be cached.
+- **`te util` never loads a model**. Tell: `Error: Unrecognized option '--model'.` with a hint. Fix: `te set <path> --format <Property>` for an expression stored in a model; `te util format-dax` only for loose text.
 
 ### Path & property-name asymmetries
 
@@ -25,7 +30,7 @@
 - **`-t DataColumn` needs both `SourceColumn` and `DataType`**. Tell: `Error: -t DataColumn needs an explicit data type: -p DataType=<type>.` Fix: `te add Sales/Qty -t DataColumn -p SourceColumn=Qty -p DataType=Int64 --save`, or `te set Sales --update-schema --save` to detect types from the source. Refused on calculated tables and calculation groups.
 - **`-p` on `te add -t Table` targets the table, not the partition**. Tell: `Warning: Skipped unknown property 'Query': Property 'Query' not found on Table.` Fix: only `-p Expression=...` (or `--partition-expression`) reaches the new partition; use `--source-type query|m` to pick the partition kind.
 - **Workflow ordering; relationships before measures**: measures that use `RELATED()` or cross-table `CALCULATE()` are validated at save time. If the relationship does not exist yet, the save gate rejects with `DAX0002: Column '<T>'[<C>] doesn't have a relationship to any table available in the current context`. Add relationships first. If that order is impossible, use `--force` only as a last resort and run `te validate` immediately after.
-- Add a replacement partition before removing the last partition. Otherwise the engine reports `Cannot remove last partition`.
+- **`te remove` on the last partition fails, but `--dry-run` does not warn**. `te remove Sales/Partitions/Sales --dry-run` prints `Would remove: Partition 'Sales/Partitions/Sales'`; the real (in-memory or `--save`) run errors with `Cannot remove last partition from table 'Sales'`. Add a replacement partition first (`te add Sales/Partitions/New -t MPartition -p Expression="<M>"`), then remove.
 - **Single-object perspective membership is not addressable**. `te add "Perspectives/P/Sales"` adds a whole table, but `te add "Perspectives/P/Sales/Revenue"` fails (`Type is required` / `could not be resolved` with `-t`). Fix: `te script --inline 'Model.Tables["Sales"].Measures["Revenue"].InPerspective["P"] = true;' --save`.
 - **Translation for a missing culture is a silent no-op**. `te set Sales/Revenue -p "TranslatedNames[fr-FR]=Revenu"` on a model without `fr-FR` prints `No changes.` and exits 0. Fix: `te add Cultures/fr-FR -t Culture --save` first.
 - **`te set <table> --format Expression` reaches nothing**. Tell: `Cannot format non-expression property 'Expression' on Table. Formattable properties: DefaultDetailRowsExpression.` A table holds no expression; name the partition: `te set Sales/Partitions/Sales --format Expression --save`.
