@@ -81,3 +81,33 @@ One line per check: `YYYY-MM-DD <page> <what was checked against what>`.
 2026-11-23 plugins/fabric-cli/wiki/paginated-reports.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
 2026-11-23 plugins/fabric-cli/wiki/scorecards.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
 2026-11-23 plugins/etl/wiki/livy-api.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
+2026-12-22 plugins/custom-visuals/wiki/deneb-pbir-objects.md pbir 1.0.0 add deneb, visuals deneb, cp and set run on a scratch report
+2026-12-22 plugins/custom-visuals/wiki/svg-measure-wiring-by-visual.md pbir 1.0.0 measure add, bind, set and visuals image run on a scratch report
+2026-12-22 plugins/pbi-desktop/wiki/desktop-bridge.md pbir 1.0.0 desktop help and bridge client source; no live Desktop
+2026-12-22 plugins/pbip/wiki/pbip-entry-files.md schema versions from microsoft/json-schemas; validate_pbip.py and pbir 1.0.0 validate on examples/bikes
+2026-12-22 plugins/pbip/wiki/pbip-rename-gaps.md pbir 1.0.0 fields replace source and a sparkline fixture
+2026-12-22 plugins/pbip/wiki/pbir-expression-values.md pbir 1.0.0 schema describe and visuals cf help
+2026-12-22 plugins/pbip/wiki/pbir-filters.md pbir 1.0.0 add filter help
+2026-12-22 plugins/pbip/wiki/pbir-page-json.md pbir 1.0.0 validate --fields --strict on examples/bikes; pages set-tooltip help
+2026-12-22 plugins/pbip/wiki/pbir-schema-map.md schema versions from microsoft/json-schemas; pbir 1.0.0 schema upgrade help
+2026-12-22 plugins/pbip/wiki/pbir-theme-cascade.md pbir 1.0.0 theme and validate help
+2026-12-22 plugins/reports/wiki/pbir-conditional-formatting.md pbir 1.0.0 visuals cf, get and set run on a scratch report
+2026-12-22 plugins/reports/wiki/pbir-desktop-bridge.md pbir 1.0.0 desktop help and source; no live Desktop
+2026-12-22 plugins/reports/wiki/pbir-extension-measures.md pbir 1.0.0 dax measures add, mv and rm run on a scratch report
+2026-12-22 plugins/reports/wiki/pbir-model-rename-cascade.md pbir 1.0.0 fields replace and visuals bind run on a scratch report
+2026-12-22 plugins/reports/wiki/pbir-render-verification.md pbir 1.0.0 get, visuals format, set and unset run on a scratch report
+2026-12-22 plugins/reports/wiki/pbir-structural-gotchas.md pbir 1.0.0 filters, reference lines, error bars and bookmarks run on a scratch report
+2026-12-22 plugins/reports/wiki/report-accessibility-audit.md pbir 1.0.0 get and ls run on a scratch report
+2026-12-22 plugins/reports/wiki/report-custom-visual-choice.md pbir 1.0.0 visuals deneb and add annotation help
+2026-12-22 plugins/reports/wiki/report-eval-gate-and-rubric.md check-gate.py run with pbir 1.0.0
+2026-12-22 plugins/reports/wiki/report-filter-pane.md pbir 1.0.0 mv on a filter path run on a scratch report
+2026-12-22 plugins/reports/wiki/report-governance-audit.md pbir 1.0.0 access help and model on a thick report
+2026-12-22 plugins/reports/wiki/report-interactivity.md pbir 1.0.0 interactions, bookmarks, slicer and field parameter commands run on a scratch report
+2026-12-22 plugins/reports/wiki/report-kpi-cards.md pbir 1.0.0 schema roles and add visual run on a scratch report
+2026-12-22 plugins/reports/wiki/report-mobile-layout.md pbir 1.0.0 visuals mobile run on a scratch report
+2026-12-22 plugins/reports/wiki/report-performance-audit.md pbir 1.0.0 schema describe and set of totals properties
+2026-12-22 plugins/reports/wiki/report-tables-and-matrices.md pbir 1.0.0 schema describe tableEx grid, width and density commands
+2026-12-22 plugins/reports/wiki/report-theme-cascade.md theme schema 2.160; pbir 1.0.0 theme commands and validate --theme
+2026-12-22 plugins/reports/wiki/report-tooltips-and-annotations.md pbir 1.0.0 tooltip and annotation commands run on a scratch report
+2026-12-22 plugins/reports/wiki/report-usage-interpretation.md pbir 1.0.0 usage, access and ls help
+2026-12-22 plugins/reports/wiki/report-usage-sources.md pbir 1.0.0 usage and access help
