@@ -6,8 +6,8 @@ status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-themes
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
 last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:

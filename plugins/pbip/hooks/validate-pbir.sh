@@ -81,7 +81,7 @@ check_binding() {
 
 check_with_pbir() {
     local out rc tail errors loose
-    out=$(run_limited 25 pbir validate "$REPORT_ROOT" --json --verbose 2>/dev/null)
+    out=$(run_limited 25 pbir --output-format json validate "$REPORT_ROOT" --verbose 2>/dev/null)
     rc=$?
     [[ $rc -eq 0 ]] && return
     if [[ $rc -ne 1 ]]; then

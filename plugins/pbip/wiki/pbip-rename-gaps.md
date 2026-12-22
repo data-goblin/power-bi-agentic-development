@@ -6,12 +6,12 @@ status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
-  - url: https://pypi.org/project/pbir-cli/0.9.33/
+  - url: https://pypi.org/project/pbir-cli/1.0.0/
 tools:
   te: 0.8.1.1
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 verified_by:
   - te mv --help
@@ -21,7 +21,7 @@ skills: [pbip/pbip]
 
 # What a rename leaves behind
 
-Rename the model object with `te mv --save`, then repair each report with `pbir fields replace` or `pbir fields replace-table`. Both validate their own writes. Afterwards search for the old name in the places below; these hold names in free text, not in the structures the tools walk. In the pbir 0.9.33 source, `replace_field` and `replace_table` rewrite field references in visuals, filters and bookmarks of the report only; a search of that source finds no code that reads SparklineData selectors, linguistic metadata, DAX query files, TMDL scripts or the diagram layout, so those stay manual.
+Rename the model object with `te mv --save`, then repair each report with `pbir fields replace` or `pbir fields replace-table`. Both validate their own writes. Afterwards search for the old name in the places below; these hold names in free text, not in the structures the tools walk. In pbir 1.0.0 they rewrite field references in the report, its pages, visuals and bookmarks, and in the DAX of visual calculations and report measures. They leave SparklineData selectors, linguistic metadata, DAX query files, TMDL scripts and the diagram layout alone, so those stay manual. When a SparklineData selector holds a measure name with a dot, `pbir fields replace` refuses with `Ambiguous source field reference`.
 
 ```bash
 grep -rn "Old Name" Project.Report Project.SemanticModel --include="*.json" --include="*.tmdl" --include="*.dax"
