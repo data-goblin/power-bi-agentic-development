@@ -6,9 +6,9 @@ status: current
 sources:
   - url: https://code.claude.com/docs/en/plugin-evals
 tools:
-  pbir: 0.9.32
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - python3 -I plugins/reports/wiki/examples/report-eval/check-gate.py
@@ -66,8 +66,8 @@ Plugin eval scores a run as the weighted fraction of graders passed, so a failed
 
 ```yaml
 load:        claude plugin eval loads both cases with no grader warning
-gate:        check-gate.py passes on the reference solution and fails on the untouched fixture
-reference:   add-bar-reference, 1 run: 3 of 3 gate graders pass, quality 7 of 10 (polish 0, style 1), judge cost about 0.06 USD
+gate:        check-gate.py passes on the reference solution and fails on the untouched fixture (pbir 1.0.0)
+reference:   add-bar-reference, 1 run with pbir 0.9.32: 3 of 3 gate graders pass, quality 7 of 10 (polish 0, style 1), judge cost about 0.06 USD
 fixture:     add-bar-two-measures with the visual missing: every grader fails
 agent run:   add-bar-two-measures cannot run in claude plugin eval 2.1.330 on a machine where pbir is installed under the home directory (see below)
 ```

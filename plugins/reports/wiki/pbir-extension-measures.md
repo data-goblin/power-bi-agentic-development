@@ -7,9 +7,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures
   - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir dax measures add --help
@@ -36,8 +36,8 @@ pbir dax measures add "R.Report" -t Sales -n "Status Color" -d Text \
   -e 'IF([Revenue] >= [Target], "good", "bad")'
 ```
 
-- `-d/--data-type` is required: Text for colours, icons, dynamic titles and image URLs; Double or Integer for numbers. A wrong type hides the measure from the conditional-formatting picker
-- `-t` must name a table that already exists in the model, even for a helper such as `_Fmt`. A measure on a phantom table breaks every visual that references it in Desktop. Check `pbir model "R.Report" -d` first and do not bypass with `--no-validate`
+- `-d/--data-type` defaults to `Variant`; set it: Text for colours, icons, dynamic titles and image URLs; Double or Integer for numbers. A wrong type hides the measure from the conditional-formatting picker
+- `-t` must name a table that already exists in the model, even for a helper such as `_Fmt`. A measure on a phantom table breaks every visual that references it in Desktop. Check `pbir model "R.Report" -d` first and do not bypass with `--no-model-check`
 - `--data-category ImageUrl` for SVG or image measures that tables and matrices render as images
 - `-F` format string, `--description` optional
 
@@ -45,14 +45,14 @@ pbir dax measures add "R.Report" -t Sales -n "Status Color" -d Text \
 
 ```bash
 pbir dax measures update "R.Report" "Sales.Status Color" --expression-file status.dax --data-type Text
-pbir dax measures rename "R.Report" "Sales.Old" "New"
+pbir mv "R.Report/Sales.Table/Old.Measure" "New"
 pbir dax measures list "R.Report"
-pbir rm "R.Report" --measure "Sales.Status Color" -f
+pbir rm "R.Report/Sales.Table/Status Color.Measure" -f
 ```
 
 - Keep long DAX in a file and pass `--expression-file`; it avoids shell quoting
 - Use the qualified `Table.Measure` name in automation; an ambiguous short name reports candidates instead of updating the first match
-- `rename` also rewrites other extension measures that reference the measure
+- `pbir mv` also rewrites other extension measures that reference the measure; `pbir rm` refuses to remove a measure that others reference
 - Test an expression with `pbir model "R.Report" -q "EVALUATE ROW(\"x\", [Revenue])"` before saving it
 
 ## Dynamic titles

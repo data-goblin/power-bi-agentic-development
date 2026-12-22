@@ -9,9 +9,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir pages interactions --help
@@ -40,20 +40,20 @@ Do it when creating the page: retrofitting leaves stale pairs. A hard-coded `Hig
 
 ## Slicers
 
-- Force single select where the analysis assumes one value: `pbir set "<slicer>.Visual.selection.singleSelect" --value true`, and `strictSingleSelect` for metric-swap and single-entity slicers (multi-select there is the common silent break)
-- Sync is not a slicer property. It lives in `report.json` as a named sync group; a trailing space in the name de-syncs silently; one field per slicer only. pbir exposes no sync command in 0.9.33, so report the gap instead of editing `report.json`
+- Force single select where the analysis assumes one value: `pbir set "<slicer>.Visual" selection.singleSelect=true`, and `selection.strictSingleSelect=true` for metric-swap and single-entity slicers (multi-select there is the common silent break)
+- Sync is not a slicer property. It lives in `report.json` as a named sync group; a trailing space in the name de-syncs silently; one field per slicer only. pbir 1.0.0 exposes no sync command, so report the gap instead of editing `report.json`
 - A reset button is a Data-scoped bookmark plus a button action ([bookmarks](pbir-structural-gotchas.md)). The report setting "Don't allow end users to save filters" fits kiosk reports; persistence plus a launch bookmark conflict, so choose one model per report
 
 ## Field parameters
 
-[Learn: field parameters](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters). The table is model work; in PBIR it behaves like a column:
+[Learn: field parameters](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters). The table is model work. Bind the visible parameter column; with the model loaded, pbir writes each field the parameter shows plus the `fieldParameters` entry:
 
 ```bash
-pbir add visual barChart "R.Report/P.Page" -d "Category:Product.Category" -d "Y:Metric.Metric Fields"
-pbir add visual slicer "R.Report/P.Page" -d "Values:Metric.Metric"
+pbir add visual "R.Report/P.Page" --visual-type barChart -d "Category:Product.Category.Column" -d "Y:Metric.Metric.Column"
 pbir validate "R.Report" --fields
 ```
 
+- pbir 1.0.0 refuses to bind the parameter column to any slicer (`Role 'Values' requires ['Column']`), so add the parameter slicer in Desktop and report the gap
 - An empty selection means all, not none: use strict single select with a default
 - Top N on the parameter ranks alphabetically by display name, not value: apply it to a helper measure that reads the active row with `SELECTEDVALUE` and `SWITCH`
 - Conditional formatting binds to a concrete field and does not follow the swap: drive it from the same helper

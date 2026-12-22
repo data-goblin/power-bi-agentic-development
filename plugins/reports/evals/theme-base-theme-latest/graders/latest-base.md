@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'CY26SU10'
+pattern: 'CY26SU11'
 ---

@@ -638,13 +638,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "section": {
-              "expr": {
-                "Literal": {
-                  "Value": "'bf728418368097c42629'"
-                }
-              }
             }
           }
         }

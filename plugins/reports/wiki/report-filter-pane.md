@@ -6,9 +6,9 @@ status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir filters lock --help
@@ -33,7 +33,7 @@ rule: lock to inform, hide to clean. Never hide a business filter the reader exp
 
 ## Rename and order
 
-- The card title is independent of the model field: `pbir filters rename` replaces jargon (`'D_SHOP'[Reporting Row Name]`) with "Report Line". A matching slicer keeps its old header: rename it too
+- The card title is independent of the model field: `pbir mv "R.Report/D_SHOP.Reporting Row Name.Filter" "Report Line"` replaces jargon with a reader's word. A matching slicer keeps its old header: rename it too
 - The pane groups cards by scope (report, page, visual); order can change only inside a scope. A page-level filter the reader must reach first belongs in a slicer on the canvas
 
 ## Applied versus available

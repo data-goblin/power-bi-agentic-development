@@ -9,9 +9,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-python-packages-support
   - url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-r-packages-support
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 verified_by:
   - pbir visuals deneb --help

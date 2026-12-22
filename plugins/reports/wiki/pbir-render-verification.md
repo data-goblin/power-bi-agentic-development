@@ -7,9 +7,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir validate plugins/reports/wiki/examples/K201-MonthSlicer.Report
@@ -24,14 +24,14 @@ skills: [reports/pbir-cli]
 ## What each check proves
 
 ```yaml
-pbir validate --all:   JSON, schema, field existence, layout QA, catalog names. Not rendering
+pbir validate --all:   JSON, schema, field existence, layout QA, catalog names, theme. Not rendering
 pbir bpa run:          governance and layout rules. A clean run is not a good design
 pbir visuals test:     times each visual's DAX query; proves the query runs, not how it looks
 pbir desktop screenshot: the only local proof of rendering (Windows only, report view active)
 publish to sandbox + browser screenshot: the proof everywhere else; ask before publishing
 ```
 
-A valid write can be renderer-inert: modern visuals keep many objects under instance selectors, and a plain value in the wrong shape passes the schema and renders nothing. Prefer plain paths on a current `pbir` (it routes known objects to the selector Desktop expects). If a value reads back but does not render, `pbir cat` a visual that was formatted by hand in Desktop and compare the selector shape before adding a one-off path.
+A valid write can be renderer-inert: modern visuals keep many objects under instance selectors, and a plain value in the wrong shape passes the schema and renders nothing. Prefer plain paths on a current `pbir` (it routes known objects to the selector Desktop expects). If a value reads back but does not render, print a visual that was formatted by hand in Desktop with `pbir --output-format pbir get <visual>` and compare the selector shape before adding a one-off path.
 
 ## Fast loop for renderer-sensitive work
 
@@ -46,7 +46,7 @@ Publish after each coherent batch once the user has authorised regular publishin
 
 ## Comparing a user's manual edit
 
-Download into a new folder (`pbir download`), never over the working copy. Compare effective formatting with `pbir visuals format --json` (it merges theme and local layers); raw JSON diffs are mostly noise. Ignore these unless a renderer or semantic effect is shown:
+Download into a new folder (`pbir download`), never over the working copy. Compare effective formatting with `pbir --output-format json visuals format <visual>` (it merges theme and local layers); raw JSON diffs are mostly noise. Ignore these unless a renderer or semantic effect is shown:
 
 - `.platform` display names and other service-owned metadata
 - base theme rewrites and key ordering
@@ -60,7 +60,7 @@ Power BI Desktop can declare a visual schema version before Microsoft publishes 
 
 - `layout.alignment = top` moves the whole callout, image and reference-label group; `image.verticalAlignment = middle` centres only the icon. Setting the second alone leaves the group misplaced.
 - Use the container title or the internal `label`, not both.
-- Native table width modes are mutually exclusive: `--stretch-columns` sets `autoSizeColumnWidth=false` and `columnAdjustment=growToFit`; `--fit-columns-to-content` sets `autoSizeColumnWidth=true` and `columnAdjustment=fitToContent`. Remove stale `customColumnWidth` overrides when switching.
+- Native table width modes are mutually exclusive: `pbir set <table> columnHeaders.autoSizeColumnWidth=false columnHeaders.columnAdjustment=growToFit` stretches; `true` with `fitToContent` fits the content. Remove a stale column width with `pbir set <table> --unset "columnWidth.field(Table.Column).value"`.
 
 ## Orphaned resources
 
@@ -68,4 +68,4 @@ Service and Desktop round trips can drop unreferenced registered resources. Afte
 
 ## Example
 
-`examples/K201-MonthSlicer.Report` is a real PBIR report with a before and an after page; `pbir validate` accepts it with warnings and info only (hidden visual, undersized slicer, schema versions newer than the bundled catalog).
+`examples/K201-MonthSlicer.Report` is a real PBIR report with a before and an after page. `pbir validate` accepts it and warns about bookmark states that name a deleted page; `--qa` adds a hidden visual and undersized slicers. `--fields` needs access to its published model.

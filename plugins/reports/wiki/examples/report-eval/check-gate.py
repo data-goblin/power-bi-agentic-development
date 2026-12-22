@@ -6,10 +6,10 @@ from pathlib import Path
 
 CASE = Path(__file__).resolve().parent / "add-bar-two-measures"
 ADD = [
-    "pbir", "add", "visual", "clusteredBarChart", "Bikes.Report/Overview.Page",
+    "pbir", "add", "visual", "Bikes.Report/Overview.Page", "--visual-type", "clusteredBarChart",
     "--name", "sales_returns", "--title", "Sales and returns by category",
     "-x", "40", "-y", "40", "-w", "600", "-h", "360",
-    "-d", "Category:Product.Category", "-d", "Y:Sales.Total Sales", "-d", "Y:Sales.Returned Sales",
+    "-d", "Category:Product.Category.Column", "-d", "Y:Sales.Total Sales.Measure", "-d", "Y:Sales.Returned Sales.Measure",
 ]
 
 
