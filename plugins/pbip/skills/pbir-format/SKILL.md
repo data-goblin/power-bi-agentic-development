@@ -10,7 +10,7 @@ Learn: [PBIR report folder](https://learn.microsoft.com/en-us/power-bi/developer
 ## Rules
 
 - Change a report only through `pbir` (pbir-cli skill). Do not hand-edit, text-replace or script writes to PBIR JSON. If `pbir` has no command for a change, say so instead of writing raw JSON
-- Inspect objects, properties and enums with `pbir schema describe <visual type> [object]`. Use `pbir schema roles <type>` for data roles and `pbir cat` for files
+- Inspect objects, properties and enums with `pbir schema describe <visual type> [object]`. Use `pbir schema roles <type>` for data roles and `pbir --output-format pbir get <path>` for the JSON of one object
 - Real, Desktop-written visual.json files for every common visual type are in `examples/visuals/` (index: `examples/visuals/__index.md`), and a whole report in `examples/K201-MonthSlicer.Report`. Copy a property's shape from there
 - PBIR is the default and generally available format. `report.json` at the report root (and `mobileState.json`) is PBIR-Legacy: Desktop converts it when it saves; do not convert by script
 - Valid JSON is not rendering JSON. A visual can pass `pbir validate` and still show nothing (field missing in the model, container too small, query timeout). Check rendering in Desktop or the service, or ask

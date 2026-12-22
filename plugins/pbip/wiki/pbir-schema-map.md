@@ -7,9 +7,9 @@ sources:
   - url: https://github.com/microsoft/json-schemas/tree/main/fabric/item/report/definition
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 30
 verified_by:
   - pbir validate plugins/pbip/wiki/examples/bikes/Bikes.Report --strict
@@ -18,7 +18,7 @@ skills: [pbip/pbir-format]
 
 # PBIR schema versions and which schema embeds which
 
-Latest versions in [microsoft/json-schemas](https://github.com/microsoft/json-schemas/tree/main/fabric/item/report/definition) on 2026-11-23. Microsoft ships new versions roughly monthly; list what exists with `gh api repos/microsoft/json-schemas/contents/fabric/item/report/definition/<type> --jq '.[].name'`.
+Latest versions in [microsoft/json-schemas](https://github.com/microsoft/json-schemas/tree/main/fabric/item/report/definition) on 2026-12-22. Microsoft ships new versions roughly monthly; list what exists with `gh api repos/microsoft/json-schemas/contents/fabric/item/report/definition/<type> --jq '.[].name'`.
 
 ```yaml
 visualContainer: 2.13.0     visual.json
@@ -38,7 +38,7 @@ URL shapes: `https://developer.microsoft.com/json-schemas/fabric/item/report/def
 
 ## Schemas move as a set
 
-`report` 3.3.0 embeds `filterConfiguration` 1.3.0 and `formattingObjectDefinitions` 1.5.0. `page` 2.1.0 embeds those two plus `semanticQuery` 1.4.0. Checked by reading the `$ref` URLs in the schema files. A fragment copied between reports with different parent versions can pass a JSON check and still lose properties at load, so keep one report's `$schema` URLs as a matched set and let `pbir validate --update-schemas` move them together. `reportVersionAtImport` in `themeCollection` records the schema versions when a theme was imported; Desktop manages it, do not edit it.
+`report` 3.3.0 embeds `filterConfiguration` 1.3.0 and `formattingObjectDefinitions` 1.5.0. `page` 2.1.0 embeds those two plus `semanticQuery` 1.4.0. Checked by reading the `$ref` URLs in the schema files. A fragment copied between reports with different parent versions can pass a JSON check and still lose properties at load, so keep one report's `$schema` URLs as a matched set and let `pbir schema upgrade <report>` move them together. `reportVersionAtImport` in `themeCollection` records the schema versions when a theme was imported; Desktop manages it, do not edit it.
 
 ## Learn limits for PBIR
 

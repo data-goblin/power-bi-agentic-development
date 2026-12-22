@@ -10,7 +10,7 @@ Learn: [PBIP overview](https://learn.microsoft.com/en-us/power-bi/developer/proj
 ## Rules
 
 - A PBIX cannot be converted by script. Only Desktop, File > Save as > Power BI Project, converts it. Do not unzip a PBIX or rebuild PBIR from it; ask for a PBIP source instead
-- Page, visual and bookmark folder names must be letters, digits, underscore or hyphen, at most 50 characters (the `name` property in the schemas). Desktop silently ignores anything else: no error, the page just vanishes. Rename with `pbir pages rename`, never by renaming the folder
+- Page, visual and bookmark folder names must be letters, digits, underscore or hyphen, at most 50 characters (the `name` property in the schemas). Desktop silently ignores anything else: no error, the page just vanishes. `pbir mv` renames a page's display name or a visual's title and leaves the folder alone. To fix a bad folder name, rename the folder to a valid one, keep `name`, `pageOrder` and the other references in step, then run `scripts/validate_pbip.py`
 - `definition.pbir` `byConnection` only reaches a Fabric-hosted semantic model. For any other Analysis Services model use `byPath` to a semantic model folder that holds `modelReference.json` (schema `fabric/item/semanticModel/modelReference`)
 - Desktop does not reload external edits unless the preview feature "Detect and reload external PBIP changes" is on (Desktop August 2026 or later); then it shows an Apply external changes banner. Renaming a PBIR folder still needs a restart. Without the feature, close and reopen Desktop
 - Not editable externally: `definition.pbir`, `report.json` (PBIR-Legacy), `mobileState.json`, `semanticModelDiagramLayout.json`. `cache.abf` is never reloaded

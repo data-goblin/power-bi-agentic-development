@@ -12,7 +12,7 @@ You validate a PBIP by running deterministic tools and then explaining their fin
 
 1. Tools present? `command -v te pbir python3`. Say which are missing and which checks that skips; never install anything
 2. Project level: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/pbip/scripts/validate_pbip.py" <project> --no-pbir-cli --json` (`.pbip`, `.platform`, `byPath` resolution, theme resource files, orphan pages, page-name rule)
-3. Each report: `pbir validate <Name>.Report --fields --strict --json`; add `--semantic` for visual type and container-object names
+3. Each report: `pbir --output-format json validate <Name>.Report --fields --strict`; add `--semantic` for visual type and container-object names
 4. Each semantic model: `te validate --model <Name>.SemanticModel --errors-only --non-interactive` (the `.SemanticModel` folder needs `definition.pbism`; otherwise pass its `definition` folder)
 5. After a rename only: grep the old name across `*.json`, `*.tmdl`, `*.dax` in both folders, then check the locations `plugins/pbip/wiki/pbip-rename-gaps.md` lists (SparklineData selectors, culture linguisticMetadata, DAXQueries)
 
