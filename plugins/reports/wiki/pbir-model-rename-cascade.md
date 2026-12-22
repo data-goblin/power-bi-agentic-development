@@ -6,10 +6,10 @@ status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 tools:
-  pbir: 0.9.33
+  pbir: 1.0.0
   te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir fields replace --help
@@ -31,8 +31,8 @@ te deps "'Actuals'[Actuals MTD]" --downstream -s "WS" -d "Model"
 pbir fields find "Actuals.Actuals MTD" "Report.Report" --threshold 1.0
 te mv "'Actuals'[Actuals MTD]" "'Actuals'[Sales MTD]" --save -s "WS" -d "Model"
 te validate --errors-only -s "WS" -d "Model"
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD" --dry-run
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD"
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure" --dry-run
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure"
 pbir validate "Report.Report" --fields
 ```
 
@@ -40,14 +40,14 @@ Re-test bookmarks afterwards: captured data states can need recreation.
 
 ## Rename a table, or move a measure to another table
 
-A table rename uses `pbir fields replace-table "Report.Report" --from OldSales --to Sales` (dry run first). Moving a measure changes its `Table.Field` identity even when the name stays, so use `pbir fields replace` with the old and new qualified names.
+A table rename uses `pbir fields replace-table "Report.Report" --from OldSales --to Sales` (dry run first). Moving a measure changes its `Table.Field` identity even when the name stays, so use `pbir fields replace` with the old and new typed references (`Table.Field.Measure`). The new name must already exist in the model the report reads.
 
 ## Remove a field
 
 Clean the report while the field still exists, then delete it from the model:
 
 ```bash
-pbir visuals bind "R.Report/P.Page/V.Visual" --remove "Category:Sales.Legacy Region" --type Column --dry-run
+pbir visuals bind "R.Report/P.Page/V.Visual" --remove "Category:Sales.Legacy Region" --dry-run
 pbir validate "R.Report" --fields
 te rm "'Sales'[Legacy Region]" --save -s "WS" -d "Model"
 ```

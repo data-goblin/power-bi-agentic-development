@@ -8,9 +8,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
   - url: https://github.com/microsoft/json-schemas/tree/main/fabric
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - python3 -I plugins/pbip/skills/pbip/scripts/validate_pbip.py plugins/pbip/wiki/examples/bikes --no-pbir-cli

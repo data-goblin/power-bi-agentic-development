@@ -1,6 +1,6 @@
 {
   "name": "custom-visuals",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Build Deneb, SVG and pbiviz visuals for Power BI. Use script-visuals to maintain or migrate R and Python visuals before May 2027.",
   "author": {
     "name": "Kurt Buhler",

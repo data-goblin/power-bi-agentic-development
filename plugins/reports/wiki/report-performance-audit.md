@@ -7,9 +7,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
   - url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir visuals test --help
@@ -44,7 +44,7 @@ The Desktop-only JSON export splits each visual into: DAX query (model work, the
 ## Report-layer levers for DirectQuery
 
 - Write filters before binding fields so an unfiltered intermediate never runs
-- Turn off unused totals: `pbir set "<visual>.totals.show" --value false`
+- Turn off unused totals: `pbir set "<table>" total.totals=false`, or `subTotals.rowSubtotals=false` and `subTotals.columnSubtotals=false` on a matrix
 - Avoid measure filters and Top N on high-cardinality columns
 - Prefer single-select slicers or an Apply button; multi-select fires a query per added item
 - `NoFilter` interactions from slicers to heavy visuals ([interactivity](report-interactivity.md))

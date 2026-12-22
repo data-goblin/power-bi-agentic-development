@@ -22,18 +22,17 @@ description: Edit a Deneb 2.0 Vega or Vega-Lite spec in PBIR. Use for jsonSpec, 
 
 ## Workflow
 
-Start with a registered Deneb visual. Copy it with `pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"` or add it in Desktop. Check the destination registration in `publicCustomVisuals`. Use the example JSON as a reference only.
+Add a visual with `pbir add deneb "R.Report/P.Page" --field "Product.Category.Column" --field "Sales.Revenue.Measure" --spec-file chart.vl.json --name Rev`, or copy one with `pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"`. Both register the visual in `publicCustomVisuals`. Use the example JSON as a reference only.
 
 ```bash
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category" --type Column
-pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue" --type Measure
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Product.Category.Column"
+pbir visuals bind "R.Report/P.Page/Rev.Visual" --add "dataset:Sales.Revenue.Measure"
 pbir visuals deneb "R.Report/P.Page/Rev.Visual" --spec-file chart.vl.json --provider vegaLite --config-file examples/standard-config.json
 pbir validate "R.Report" --all
 ```
 
 - Name spec files `*.vl.json` (Vega-Lite) or `*.vega.json` (Vega): the plugin's PostToolUse hook lints those for the rules above and prints what it cannot check
-- Use double quotes in expressions such as `datum["Order Lines"]`. Single quotes can break the PBIR literal around the spec.
-- Set `enableSelection`, `enableHighlight`, `selectionMode` and `renderMode` in Desktop when the CLI lacks these properties.
+- `pbir set` rejects the `vega.*` properties, so set `enableSelection`, `enableHighlight`, `selectionMode` and `renderMode` in Desktop
 - Examples that a tool accepted: [kpi-card visual](examples/visual/kpi-card.json), [Vega bar spec](examples/spec/vega/bar-chart.json), [Vega-Lite KPI spec](examples/spec/vega-lite/kpi-card.json), [standard config](examples/standard-config.json)
 - The `deneb-reviewer` agent ships with the reports plugin, not this one; without it, rely on the hook and `pbir validate`
 

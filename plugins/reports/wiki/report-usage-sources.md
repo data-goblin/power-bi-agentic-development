@@ -9,9 +9,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-modern-usage-metrics
   - url: https://learn.microsoft.com/en-us/rest/api/power-bi/admin/reports-get-report-subscriptions-as-admin
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 verified_by:
   - pbir usage --help
@@ -21,7 +21,7 @@ skills: [reports/review-report]
 
 # Where report usage data comes from
 
-Start with `pbir usage` and `pbir access`: they use your `az login` token, resolve a local report to its published identity (`pbir report link`) and wrap the sources below.
+Start with `pbir usage` and `pbir access`: they use the token of `pbir auth login`, resolve a local report to its published identity (`pbir report link`) and wrap the sources below.
 
 ```yaml
 pbir usage <workspace|report>:  views, viewers, pages, load times, last visited. Add --model for richer page and viewer detail

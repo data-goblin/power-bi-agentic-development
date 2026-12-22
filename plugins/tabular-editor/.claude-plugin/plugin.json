@@ -1,6 +1,6 @@
 {
   "name": "tabular-editor",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Automate semantic models from the terminal with Tabular Editor.",
   "author": {
     "name": "Kurt Buhler",

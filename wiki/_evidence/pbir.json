@@ -5,109 +5,313 @@
    "--error-format",
    "--install-completion",
    "--interactive",
+   "--non-interactive",
    "--output-format",
    "--quiet",
    "--rawdog",
+   "--report",
    "--show-completion",
    "--show-legacy",
    "--skip",
-   "--tree",
-   "--upgrade",
    "--version"
   ],
   "access": [
+   "--force",
    "--help",
-   "--output",
+   "--lock-timeout",
+   "--output-format",
    "--report",
+   "--unknown-schemas",
    "--workspace"
   ],
   "add": [
-   "--help",
-   "--list",
-   "--name",
-   "--title",
-   "--value"
+   "--help"
   ],
   "add annotation": [
-   "--author",
-   "--category",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--name",
    "--text",
+   "--unknown-schemas",
    "--value"
   ],
   "add bookmark": [
+   "--display-name",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--name",
    "--no-current-page",
    "--no-data",
-   "--no-display"
+   "--no-display",
+   "--unknown-schemas"
+  ],
+  "add deneb": [
+   "--column-name",
+   "--config-file",
+   "--dry-run",
+   "--field",
+   "--force",
+   "--height",
+   "--help",
+   "--lock-timeout",
+   "--name",
+   "--no-model-check",
+   "--provider",
+   "--spec-file",
+   "--spec-inline",
+   "--title",
+   "--unknown-schemas",
+   "--width",
+   "--x",
+   "--y"
   ],
   "add filter": [
-   "--by-field",
-   "--by-table",
+   "--by",
    "--direction",
+   "--display-name",
+   "--dry-run",
+   "--field",
+   "--filter-type",
+   "--force",
    "--help",
+   "--hidden",
+   "--lock-timeout",
+   "--locked",
    "--n",
-   "--no-validate",
+   "--name",
+   "--no-model-check",
    "--operator",
+   "--ordinal",
    "--page",
    "--period",
-   "--rawdog",
+   "--replace",
    "--report",
    "--type",
+   "--unknown-schemas",
+   "--value-type",
    "--values",
    "--visual"
   ],
-  "add image": [
+  "add gauge-card": [
+   "--color",
+   "--dry-run",
+   "--force",
+   "--format",
+   "--height",
    "--help",
-   "--name"
+   "--lock-timeout",
+   "--name",
+   "--no-model-check",
+   "--number-format",
+   "--target",
+   "--target-label",
+   "--title",
+   "--unknown-schemas",
+   "--value",
+   "--width",
+   "--x",
+   "--y"
+  ],
+  "add image": [
+   "--display-name",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--name",
+   "--source",
+   "--unknown-schemas"
+  ],
+  "add kpi-card": [
+   "--color",
+   "--dry-run",
+   "--force",
+   "--height",
+   "--help",
+   "--icon",
+   "--icon-size",
+   "--lock-timeout",
+   "--lower-is-better",
+   "--name",
+   "--no-model-check",
+   "--points",
+   "--reference",
+   "--title",
+   "--unknown-schemas",
+   "--value",
+   "--width",
+   "--x",
+   "--y"
+  ],
+  "add kpi-svg": [
+   "--color",
+   "--compare",
+   "--dry-run",
+   "--force",
+   "--format",
+   "--height",
+   "--help",
+   "--host",
+   "--layout",
+   "--lock-timeout",
+   "--month-name",
+   "--month-number",
+   "--name",
+   "--no-model-check",
+   "--number-format",
+   "--opt",
+   "--title",
+   "--to-date",
+   "--unknown-schemas",
+   "--value",
+   "--week",
+   "--width",
+   "--x",
+   "--y",
+   "--year"
+  ],
+  "add navbar": [
+   "--active",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--height",
+   "--help",
+   "--icon",
+   "--lock-timeout",
+   "--name",
+   "--nav",
+   "--no-model-check",
+   "--position",
+   "--slicer",
+   "--slicer-icon",
+   "--slicer-style",
+   "--title",
+   "--unknown-schemas"
   ],
   "add page": [
    "--display-name",
    "--display-option",
+   "--dry-run",
+   "--force",
    "--from-template",
    "--height",
    "--help",
    "--list-templates",
+   "--lock-timeout",
+   "--name",
    "--no-title",
+   "--title",
+   "--unknown-schemas",
+   "--width"
+  ],
+  "add sidebar": [
+   "--active",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--icon",
+   "--lock-timeout",
+   "--name",
+   "--nav",
+   "--no-model-check",
+   "--side",
+   "--slicer",
+   "--slicer-icon",
+   "--slicer-style",
+   "--title",
+   "--unknown-schemas",
    "--width"
   ],
   "add subtitle": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--name",
+   "--subtitle",
+   "--unknown-schemas",
    "--width"
   ],
-  "add title": [
+  "add svg-chart": [
+   "--category",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--grain",
+   "--height",
    "--help",
+   "--kind",
+   "--lock-timeout",
+   "--name",
+   "--no-model-check",
+   "--opt",
+   "--start",
+   "--target",
+   "--title",
+   "--unknown-schemas",
+   "--value",
+   "--width",
+   "--width-of",
+   "--x",
+   "--y"
+  ],
+  "add title": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--name",
+   "--subtitle",
+   "--title",
+   "--unknown-schemas",
    "--width"
   ],
   "add visual": [
+   "--allow-overlap",
    "--data",
+   "--display-names",
+   "--dry-run",
    "--force",
    "--from-json",
    "--height",
    "--help",
    "--image",
    "--list",
+   "--lock-timeout",
    "--name",
+   "--no-model-check",
+   "--text",
    "--title",
+   "--unknown-schemas",
+   "--visual-type",
    "--width",
    "--x",
    "--y"
   ],
   "annotations": [
-   "--all-reports",
-   "--help"
+   "--help",
+   "--output-format"
   ],
   "annotations list": [
    "--all-reports",
+   "--force",
    "--help",
-   "--json"
-  ],
-  "annotations rename": [
-   "--help"
+   "--lock-timeout",
+   "--unknown-schemas",
+   "--where"
   ],
   "annotations update": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "auth": [
    "--help"
@@ -115,29 +319,45 @@
   "auth login": [
    "--certificate",
    "--device-code",
-   "--federated-token",
+   "--force",
    "--help",
    "--identity",
-   "--password",
+   "--lock-timeout",
+   "--password-stdin",
    "--tenant",
+   "--unknown-schemas",
    "--username"
   ],
   "auth logout": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "auth show": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "auth status": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "backup": [
+   "--dry-run",
    "--force",
    "--help",
    "--keep",
    "--list",
+   "--lock-timeout",
    "--message",
-   "--prune"
+   "--prune",
+   "--store",
+   "--unknown-schemas"
   ],
   "batch": [
    "--help",
@@ -146,215 +366,301 @@
    "--version"
   ],
   "batch example": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "batch examples": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "batch ops": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "batch plan": [
+   "--asset-base-dir",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
+   "--no-model-check",
    "--root",
+   "--unknown-schemas",
+   "--verbose",
    "--verbose-json"
   ],
   "batch run": [
+   "--asset-base-dir",
    "--dry-run",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
+   "--no-model-check",
    "--plan-digest",
-   "--root"
+   "--root",
+   "--unknown-schemas",
+   "--verbose"
   ],
   "batch schema": [
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--version"
   ],
   "batch validate": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "bookmarks": [
    "--all",
-   "--all-reports",
    "--help",
    "--off"
   ],
   "bookmarks current-page": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--off",
-   "--on"
+   "--on",
+   "--unknown-schemas"
   ],
   "bookmarks data": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--off",
-   "--on"
+   "--on",
+   "--unknown-schemas"
   ],
   "bookmarks display": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--off",
-   "--on"
+   "--on",
+   "--unknown-schemas"
   ],
   "bookmarks json": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "bookmarks list": [
    "--all-reports",
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas",
+   "--where"
   ],
   "bookmarks page": [
-   "--help"
-  ],
-  "bookmarks rename": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "bookmarks visuals": [
    "--all",
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "bpa": [
+   "--dry-run",
    "--fail-on",
-   "--fix",
    "--help",
-   "--save"
+   "--output-format"
+  ],
+  "bpa fix": [
+   "--categories",
+   "--category",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--no-defaults",
+   "--no-report-rules",
+   "--page",
+   "--page-name",
+   "--rule",
+   "--rule-ids",
+   "--rules",
+   "--severity",
+   "--unknown-schemas"
   ],
   "bpa rules": [
-   "--category",
-   "--help",
-   "--page"
+   "--help"
   ],
   "bpa rules ignore": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--page",
-   "--visual"
+   "--page-name",
+   "--unknown-schemas",
+   "--visual",
+   "--visual-name"
   ],
   "bpa rules ignored": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "bpa rules list": [
    "--all",
+   "--categories",
    "--category",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--rules",
    "--rules-file",
    "--scope",
-   "--severity"
+   "--severity",
+   "--show-all",
+   "--unknown-schemas"
   ],
   "bpa rules unignore": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--page",
-   "--visual"
+   "--page-name",
+   "--unknown-schemas",
+   "--visual",
+   "--visual-name"
   ],
   "bpa run": [
+   "--categories",
    "--category",
    "--dry-run",
    "--fail-on",
    "--fix",
-   "--help",
-   "--no-defaults",
-   "--no-report-rules",
-   "--output",
-   "--page",
-   "--rule",
-   "--rules",
-   "--save",
-   "--severity"
-  ],
-  "capabilities": [
-   "--help"
-  ],
-  "capabilities check": [
-   "--help"
-  ],
-  "capabilities describe": [
-   "--help",
-   "--json"
-  ],
-  "capabilities fetch": [
-   "--help",
-   "--no-regenerate",
-   "--regenerate",
-   "--yes"
-  ],
-  "capabilities regenerate": [
-   "--help"
-  ],
-  "capabilities roles": [
-   "--help",
-   "--json",
-   "--report"
-  ],
-  "capabilities status": [
-   "--help"
-  ],
-  "capabilities types": [
-   "--containers",
-   "--help",
-   "--json",
-   "--selectors",
-   "--vco"
-  ],
-  "capabilities upgrade": [
    "--force",
    "--help",
-   "--yes"
-  ],
-  "cat": [
-   "--help"
+   "--lock-timeout",
+   "--no-defaults",
+   "--no-report-rules",
+   "--page",
+   "--page-name",
+   "--rule",
+   "--rule-ids",
+   "--rules",
+   "--severity",
+   "--unknown-schemas",
+   "--verbose"
   ],
   "color": [
+   "--dry-run",
    "--from",
    "--help",
    "--theme",
    "--to"
   ],
   "color list": [
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
+   "--output-format",
    "--report",
-   "--theme"
+   "--theme",
+   "--unknown-schemas"
   ],
   "color replace": [
+   "--dry-run",
    "--force",
    "--from",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--report",
    "--theme",
-   "--to"
+   "--to",
+   "--unknown-schemas"
   ],
   "config": [
    "--help"
   ],
-  "config init": [
+  "config clear-cache": [
+   "--dry-run",
    "--force",
-   "--help"
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "config init": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "config paths": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "config set": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "config show": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "connect": [
    "--backup",
    "--clear",
    "--desktop",
+   "--dry-run",
+   "--force",
    "--help",
+   "--keep-files",
+   "--lock-timeout",
    "--output",
-   "--profile"
+   "--profile",
+   "--unknown-schemas"
   ],
   "cp": [
+   "--dry-run",
+   "--exclude",
    "--force",
    "--format",
    "--format-only",
    "--help",
+   "--include",
+   "--lock-timeout",
    "--measures",
+   "--replace-model",
    "--table",
-   "--viscalcs"
+   "--title-text",
+   "--unknown-schemas",
+   "--viscalcs",
+   "--x",
+   "--y"
   ],
   "dax": [
    "--help"
@@ -365,88 +671,129 @@
    "--measure"
   ],
   "dax measures add": [
+   "--annotations",
    "--data-category",
    "--data-type",
    "--description",
+   "--display-folder",
+   "--dry-run",
    "--expression",
+   "--force",
    "--format",
+   "--format-string",
    "--help",
+   "--hidden",
+   "--lock-timeout",
    "--name",
-   "--no-validate",
-   "--rawdog",
-   "--table"
+   "--no-model-check",
+   "--table",
+   "--unknown-schemas"
   ],
   "dax measures clear": [
    "--dry-run",
    "--force",
    "--help",
-   "--table"
+   "--lock-timeout",
+   "--table",
+   "--unknown-schemas"
   ],
   "dax measures json": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "dax measures list": [
    "--all-reports",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--name-contains",
+   "--unknown-schemas",
    "--verbose"
   ],
   "dax measures migrate": [
    "--all",
    "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--map",
    "--measure",
+   "--names",
    "--no-verify",
    "--table",
+   "--table-map",
+   "--target-table",
+   "--unknown-schemas",
    "--verify",
    "--yes"
-  ],
-  "dax measures rename": [
-   "--help"
   ],
   "dax measures update": [
    "--data-category",
    "--data-type",
    "--description",
    "--display-folder",
+   "--dry-run",
    "--expression",
    "--expression-file",
+   "--force",
    "--format",
-   "--help"
+   "--format-string",
+   "--help",
+   "--hidden",
+   "--lock-timeout",
+   "--table",
+   "--unknown-schemas"
   ],
   "dax viscalcs": [
    "--help",
    "--viscalc"
   ],
   "dax viscalcs add": [
+   "--dry-run",
    "--expression",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--name",
-   "--query-ref"
+   "--page-name",
+   "--query-ref",
+   "--role",
+   "--unknown-schemas",
+   "--visual-name"
   ],
   "dax viscalcs clear": [
    "--dry-run",
    "--force",
-   "--help"
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "dax viscalcs json": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "dax viscalcs list": [
    "--all-reports",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--name-contains",
+   "--unknown-schemas",
    "--verbose"
   ],
-  "dax viscalcs rename": [
-   "--help"
-  ],
   "dax viscalcs update": [
+   "--dry-run",
    "--expression",
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--page-name",
+   "--unknown-schemas",
+   "--visual-name"
   ],
   "desktop": [
    "--all",
@@ -454,44 +801,97 @@
    "--model"
   ],
   "desktop list": [
+   "--force",
    "--help",
-   "--json",
-   "--pid"
+   "--lock-timeout",
+   "--pid",
+   "--unknown-schemas"
   ],
   "desktop refresh": [
+   "--force",
    "--help",
+   "--lock-timeout",
    "--model",
    "--pid",
+   "--unknown-schemas",
    "--wait-seconds"
   ],
   "desktop reload": [
+   "--force",
    "--help",
+   "--lock-timeout",
    "--model",
    "--pid",
+   "--unknown-schemas",
    "--wait-seconds"
   ],
   "desktop screenshot": [
    "--all",
+   "--dry-run",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--output",
    "--output-dir",
    "--pid",
    "--scale",
-   "--settle"
+   "--settle",
+   "--unknown-schemas"
   ],
   "desktop status": [
+   "--force",
    "--help",
-   "--json",
-   "--pid"
+   "--lock-timeout",
+   "--pid",
+   "--unknown-schemas"
+  ],
+  "diff": [
+   "--category",
+   "--force",
+   "--grain",
+   "--help",
+   "--lock-timeout",
+   "--noise",
+   "--only",
+   "--output-format",
+   "--property",
+   "--unknown-schemas"
   ],
   "download": [
-   "--auto-deploy",
+   "--dry-run",
+   "--force",
    "--format",
    "--help",
    "--in-place",
+   "--lock-timeout",
    "--open",
-   "--output"
+   "--output",
+   "--unknown-schemas"
+  ],
+  "examples": [
+   "--help",
+   "--page",
+   "--spec"
+  ],
+  "examples guide": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "examples list": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "examples show": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--page",
+   "--spec",
+   "--unknown-schemas"
   ],
   "fields": [
    "--all-reports",
@@ -504,49 +904,67 @@
    "--bucket",
    "--dry-run",
    "--field",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--name",
+   "--no-model-check",
    "--skip-validation",
-   "--type"
+   "--unknown-schemas"
   ],
   "fields find": [
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--table",
    "--threshold",
-   "--type"
+   "--type",
+   "--unknown-schemas"
   ],
   "fields list": [
    "--all-reports",
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "fields rename": [
    "--clear",
    "--dry-run",
    "--field",
+   "--force",
    "--help",
    "--list",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--visual"
   ],
   "fields replace": [
    "--dry-run",
+   "--force",
    "--from",
    "--help",
-   "--skip-validation",
-   "--to"
+   "--lock-timeout",
+   "--no-model-check",
+   "--to",
+   "--unknown-schemas"
   ],
   "fields replace-table": [
    "--dry-run",
+   "--force",
    "--from",
    "--help",
-   "--skip-validation",
-   "--to"
+   "--lock-timeout",
+   "--no-model-check",
+   "--to",
+   "--unknown-schemas"
   ],
   "fields where-used": [
    "--contains",
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters": [
    "--bg-color",
@@ -556,82 +974,131 @@
   ],
   "filters clear": [
    "--all",
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters hide": [
    "--all",
+   "--dry-run",
+   "--force",
    "--help",
-   "--show"
+   "--lock-timeout",
+   "--show",
+   "--unknown-schemas"
   ],
   "filters json": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters list": [
-   "--all-reports",
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters lock": [
    "--all",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--unlock"
   ],
   "filters pane-card": [
    "--bg-color",
    "--border",
    "--border-color",
+   "--dry-run",
    "--fg-color",
    "--font-family",
+   "--force",
    "--help",
    "--input-color",
+   "--lock-timeout",
    "--selector",
    "--text-size",
-   "--transparency"
+   "--transparency",
+   "--unknown-schemas"
   ],
   "filters pane-collapse": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters pane-get": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--output-format",
+   "--unknown-schemas"
   ],
   "filters pane-hide": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "filters pane-set": [
    "--bg-color",
    "--border",
    "--border-color",
    "--checkbox-color",
+   "--dry-run",
    "--fg-color",
    "--font-family",
+   "--force",
    "--header-size",
    "--help",
    "--input-color",
+   "--lock-timeout",
    "--search-size",
    "--title-size",
    "--transparency",
+   "--unknown-schemas",
    "--width"
-  ],
-  "filters rename": [
-   "--help"
   ],
   "filters set": [
    "--display-name",
+   "--dry-run",
+   "--empty",
+   "--force",
    "--help",
+   "--hidden",
+   "--lock-timeout",
+   "--locked",
+   "--multi",
+   "--operator",
    "--ordinal",
+   "--single",
    "--type",
+   "--unknown-schemas",
+   "--value-type",
    "--values"
   ],
   "filters unlock": [
    "--all",
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "find": [
-   "--count",
+   "--force",
    "--help",
-   "--json",
-   "--type"
+   "--in",
+   "--lock-timeout",
+   "--path",
+   "--unknown-schemas"
   ],
   "fonts": [
    "--from",
@@ -641,79 +1108,115 @@
    "--weight"
   ],
   "fonts available": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "fonts clear": [
    "--all",
    "--decimals",
    "--display-units",
+   "--dry-run",
    "--family",
    "--force",
    "--format",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--size",
    "--style",
+   "--unknown-schemas",
    "--weight"
   ],
   "fonts list": [
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
+   "--output-format",
    "--report",
-   "--theme"
+   "--theme",
+   "--unknown-schemas"
   ],
   "fonts replace": [
+   "--dry-run",
    "--force",
    "--from",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--report",
    "--theme",
-   "--to"
+   "--to",
+   "--unknown-schemas"
   ],
   "fonts reset": [
    "--all",
    "--decimals",
    "--display-units",
+   "--dry-run",
    "--family",
    "--force",
    "--format",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--size",
    "--style",
+   "--unknown-schemas",
    "--weight"
   ],
   "get": [
+   "--force",
    "--help",
-   "--json",
-   "--structured"
+   "--lock-timeout",
+   "--properties",
+   "--property",
+   "--structured",
+   "--unknown-schemas",
+   "--where"
   ],
   "ls": [
-   "--all",
    "--alphabetical",
+   "--force",
    "--help",
    "--images",
-   "--json",
+   "--include",
+   "--lock-timeout",
+   "--shape-maps",
    "--tree",
-   "--verbose"
+   "--type",
+   "--unknown-schemas",
+   "--verbose",
+   "--where"
   ],
   "model": [
    "--cache",
    "--clear-cache",
+   "--context",
    "--definition",
+   "--field-type",
+   "--fields",
+   "--force",
    "--format",
    "--help",
-   "--json",
+   "--limit",
+   "--lock-timeout",
+   "--max-fields",
    "--output",
    "--query",
+   "--relationship-path",
+   "--relationship-status",
+   "--resolve",
+   "--search",
    "--table",
+   "--unknown-schemas",
    "--use-cache",
    "--verbose"
   ],
   "mv": [
+   "--dry-run",
    "--force",
-   "--help"
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "new": [
    "--connection",
@@ -723,16 +1226,40 @@
   ],
   "new report": [
    "--connection",
+   "--dry-run",
+   "--force",
    "--format",
    "--from-template",
    "--help",
    "--list-templates",
+   "--lock-timeout",
    "--no-title",
    "--open",
-   "--thick"
+   "--thick",
+   "--unknown-schemas"
   ],
   "open": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "output-schema": [
+   "--check",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "pack": [
+   "--base",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--replace",
+   "--unknown-schemas"
   ],
   "pages": [
    "--color",
@@ -744,244 +1271,416 @@
    "--width"
   ],
   "pages active-page": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "pages background": [
    "--clear",
    "--color",
+   "--dry-run",
+   "--force",
    "--help",
    "--image",
+   "--lock-timeout",
    "--scaling",
    "--show",
-   "--transparency"
+   "--transparency",
+   "--unknown-schemas"
   ],
   "pages conform": [
    "--dry-run",
    "--force",
    "--help",
-   "--json",
-   "--no-dry-run",
-   "--properties"
+   "--lock-timeout",
+   "--output-format",
+   "--properties",
+   "--unknown-schemas"
   ],
   "pages display": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--option"
+   "--lock-timeout",
+   "--option",
+   "--unknown-schemas"
   ],
   "pages drillthrough": [
+   "--as-aggregation",
    "--clear",
    "--cross-report",
+   "--dry-run",
    "--field",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--no-model-check",
    "--show",
-   "--table"
+   "--unknown-schemas"
   ],
   "pages hide": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--show"
+   "--lock-timeout",
+   "--show",
+   "--unknown-schemas"
   ],
   "pages interactions": [
    "--clear",
    "--disable-from",
    "--disable-to",
-   "--help",
-   "--source",
-   "--target",
-   "--type"
-  ],
-  "pages json": [
-   "--help"
-  ],
-  "pages move": [
-   "--help",
-   "--to"
-  ],
-  "pages rename": [
+   "--dry-run",
    "--force",
    "--help",
-   "--pattern",
-   "--separator",
-   "--to"
+   "--lock-timeout",
+   "--source",
+   "--target",
+   "--type",
+   "--unknown-schemas"
+  ],
+  "pages json": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "pages move": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--to",
+   "--unknown-schemas"
   ],
   "pages resize": [
+   "--dry-run",
+   "--force",
    "--height",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--width"
+  ],
+  "pages save-template": [
+   "--description",
+   "--display-name",
+   "--dry-run",
+   "--force",
+   "--from-template",
+   "--help",
+   "--lock-timeout",
+   "--name",
+   "--unknown-schemas"
   ],
   "pages set-tooltip": [
    "--clear",
+   "--dry-run",
+   "--force",
    "--height",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--width"
   ],
   "pages type": [
+   "--dry-run",
+   "--force",
    "--height",
    "--help",
    "--list",
+   "--lock-timeout",
    "--type",
+   "--unknown-schemas",
    "--width"
   ],
   "pages wallpaper": [
    "--color",
+   "--dry-run",
+   "--force",
    "--help",
    "--image",
+   "--lock-timeout",
    "--scaling",
-   "--transparency"
+   "--transparency",
+   "--unknown-schemas"
   ],
   "profile": [
    "--description",
    "--help"
   ],
   "profile list": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "profile remove": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--keep-files",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "profile save": [
    "--description",
-   "--help"
-  ],
-  "profile show": [
-   "--help"
-  ],
-  "publish": [
+   "--dry-run",
    "--force",
    "--help",
-   "--open"
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "profile show": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "publish": [
+   "--app",
+   "--dry-run",
+   "--embed",
+   "--expected-report-id",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--open",
+   "--unknown-schemas"
   ],
   "report": [
    "--help",
    "--target"
   ],
   "report clear-diagram": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "report convert": [
+   "--dry-run",
    "--force",
    "--format",
    "--help",
+   "--lock-timeout",
    "--name",
    "--open",
-   "--validate"
+   "--unknown-schemas",
+   "--validate",
+   "--version"
   ],
   "report link": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--no-input",
-   "--output",
    "--relink",
    "--report",
+   "--unknown-schemas",
    "--workspace"
   ],
   "report locate": [
+   "--force",
    "--fuzzy",
    "--help",
-   "--output",
+   "--lock-timeout",
+   "--output-format",
    "--report",
+   "--unknown-schemas",
    "--workspace"
   ],
   "report merge": [
+   "--dry-run",
    "--force",
    "--help",
-   "--output"
+   "--lock-timeout",
+   "--output",
+   "--unknown-schemas"
   ],
   "report merge-to-thick": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--output"
+   "--lock-timeout",
+   "--output",
+   "--unknown-schemas"
+  ],
+  "report move-to-folder": [
+   "--create-folder",
+   "--dry-run",
+   "--folder",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
+   "--workspace"
   ],
   "report rebind": [
+   "--dry-run",
+   "--force",
    "--help",
    "--local",
-   "--model-id"
+   "--lock-timeout",
+   "--model-id",
+   "--unknown-schemas"
   ],
   "report rename": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--no-rename-folder",
-   "--rename-folder"
+   "--rename-folder",
+   "--unknown-schemas"
+  ],
+  "report save-template": [
+   "--description",
+   "--dry-run",
+   "--force",
+   "--from-template",
+   "--help",
+   "--list-templates",
+   "--lock-timeout",
+   "--name",
+   "--unknown-schemas"
   ],
   "report split-from-thick": [
+   "--dry-run",
    "--force",
    "--format",
    "--help",
+   "--lock-timeout",
    "--output",
-   "--target"
+   "--target",
+   "--unknown-schemas"
   ],
   "report split-pages": [
+   "--dry-run",
+   "--force",
    "--format",
    "--help",
-   "--output"
+   "--lock-timeout",
+   "--output",
+   "--unknown-schemas"
   ],
   "report unlink": [
-   "--help"
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "restore": [
    "--backup-id",
+   "--dry-run",
    "--force",
    "--help",
-   "--list"
+   "--lock-timeout",
+   "--store",
+   "--unknown-schemas"
   ],
   "rm": [
    "--all",
    "--annotations",
+   "--cascade",
    "--dry-run",
    "--fields",
    "--force",
    "--help",
    "--image",
+   "--lock-timeout",
    "--measure",
    "--measures",
    "--theme",
+   "--unknown-schemas",
    "--viscalc"
   ],
   "schema": [
    "--help"
   ],
   "schema check": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
+   "--verbose"
   ],
   "schema describe": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
-  "schema fetch": [
+  "schema elements": [
+   "--force",
    "--help",
-   "--no-regenerate",
-   "--regenerate",
-   "--yes"
-  ],
-  "schema regenerate": [
-   "--help"
+   "--lock-timeout",
+   "--no-verbose",
+   "--unknown-schemas",
+   "--verbose",
+   "--visual"
   ],
   "schema roles": [
+   "--field",
+   "--force",
    "--help",
-   "--json",
-   "--report"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "schema status": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "schema types": [
    "--containers",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--selectors",
+   "--unknown-schemas",
    "--vco"
   ],
   "schema upgrade": [
-   "--force",
-   "--help",
-   "--yes"
-  ],
-  "set": [
-   "--clear",
    "--dry-run",
    "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
+   "--unknown-schemas",
+   "--yes"
+  ],
+  "schema visual-elements": [
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--no-verbose",
+   "--unknown-schemas",
+   "--verbose"
+  ],
+  "schema visual-roles": [
+   "--field",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "set": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--no-model-check",
    "--no-validate",
-   "--property",
    "--rawdog",
-   "--remove",
-   "--value",
+   "--type",
+   "--unknown-schemas",
+   "--unset",
    "--where"
   ],
   "theme": [
@@ -990,85 +1689,128 @@
    "--good",
    "--help",
    "--image",
+   "--output-format",
    "--value"
   ],
   "theme apply-template": [
+   "--dry-run",
    "--force",
-   "--help"
+   "--help",
+   "--lock-timeout",
+   "--theme-path",
+   "--unknown-schemas"
   ],
   "theme background": [
    "--clear",
+   "--dry-run",
+   "--force",
    "--help",
    "--image",
-   "--show"
+   "--lock-timeout",
+   "--show",
+   "--unknown-schemas"
   ],
   "theme build": [
    "--clean",
+   "--dry-run",
    "--force",
    "--help",
-   "--output"
+   "--lock-timeout",
+   "--output",
+   "--unknown-schemas"
   ],
   "theme colors": [
    "--apply",
    "--dry-run",
+   "--force",
    "--from",
    "--help",
    "--hex",
    "--in",
    "--include-conditional",
    "--include-gradients",
-   "--json",
+   "--lock-timeout",
    "--max-distance",
    "--normalize",
    "--replace",
    "--scope",
    "--to",
    "--type",
+   "--unknown-schemas",
    "--used-only",
    "--visuals"
   ],
   "theme create-template": [
    "--author",
    "--description",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--name",
    "--new-template",
    "--recommended",
+   "--unknown-schemas",
    "--update-template"
   ],
   "theme fonts": [
    "--all",
    "--color",
+   "--dry-run",
    "--font-face",
    "--font-size",
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--no-validate-fonts",
+   "--unknown-schemas",
+   "--validate-fonts"
   ],
   "theme icons": [
    "--add",
    "--description",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--remove",
    "--set",
+   "--unknown-schemas",
    "--url"
   ],
   "theme list-templates": [
+   "--force",
    "--help",
-   "--refresh"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "theme push-visual": [
    "--components",
    "--dry-run",
+   "--force",
    "--help",
    "--include-selectors",
-   "--preset"
+   "--lock-timeout",
+   "--preset",
+   "--unknown-schemas"
   ],
   "theme rename": [
+   "--dry-run",
+   "--file",
+   "--force",
    "--help",
-   "--theme-file"
+   "--lock-timeout",
+   "--no-file",
+   "--theme-file",
+   "--unknown-schemas"
   ],
   "theme serialize": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--output"
+   "--lock-timeout",
+   "--output",
+   "--unknown-schemas"
   ],
   "theme set-colors": [
    "--accent",
@@ -1081,7 +1823,9 @@
    "--data-colors",
    "--data-colors-limit",
    "--disabled-text",
+   "--dry-run",
    "--first-level-elements",
+   "--force",
    "--foreground",
    "--foreground-button",
    "--foreground-dark",
@@ -1089,13 +1833,16 @@
    "--foreground-neutral-dark",
    "--foreground-neutral-light",
    "--foreground-neutral-secondary",
+   "--foreground-neutral-secondary-alt",
+   "--foreground-neutral-secondary-alt2",
    "--foreground-neutral-tertiary",
-   "--foreground-neutral-tertiary-",
+   "--foreground-neutral-tertiary-alt",
    "--foreground-selected",
    "--fourth-level-elements",
    "--good",
    "--help",
    "--hyperlink",
+   "--lock-timeout",
    "--map-pushpin",
    "--maximum",
    "--minimum",
@@ -1105,53 +1852,89 @@
    "--shape-stroke",
    "--table-accent",
    "--third-level-elements",
+   "--unknown-schemas",
    "--visited-hyperlink"
   ],
   "theme set-fonts": [
    "--bold",
    "--color",
+   "--dry-run",
    "--font-face",
    "--font-size",
+   "--force",
    "--help",
    "--italic",
-   "--underline"
+   "--lock-timeout",
+   "--no-validate-fonts",
+   "--underline",
+   "--unknown-schemas",
+   "--validate-fonts"
   ],
   "theme set-formatting": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--json",
+   "--json-value",
+   "--lock-timeout",
+   "--state",
+   "--unknown-schemas",
    "--value"
   ],
-  "theme validate": [
+  "theme upgrade": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "unbundle": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "update": [
    "--help"
   ],
-  "usage": [
+  "update check": [
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "usage": [
+   "--force",
+   "--help",
+   "--lock-timeout",
    "--model",
    "--no-datahub",
    "--no-input",
-   "--output",
+   "--output-format",
    "--region",
    "--report",
    "--top",
+   "--unknown-schemas",
    "--workspace",
    "--yes"
   ],
   "validate": [
    "--all",
-   "--allow-download-sche",
-   "--allow-download-schemas",
    "--contrast-against",
    "--fields",
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--no-structure",
+   "--no-theme",
    "--output",
    "--qa",
    "--semantic",
    "--strict",
    "--structure",
+   "--theme",
    "--tree",
-   "--update-schemas",
+   "--unknown-schemas",
    "--verbose"
   ],
   "visuals": [
@@ -1160,125 +1943,139 @@
    "--help",
    "--script-file",
    "--spec-file",
-   "--width",
-   "--x",
-   "--y"
+   "--width"
   ],
   "visuals action": [
    "--clear",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--show",
    "--target",
    "--tooltip",
-   "--type"
+   "--type",
+   "--unknown-schemas"
   ],
   "visuals align": [
-   "--help"
-  ],
-  "visuals axis": [
-   "--bold",
-   "--fontColor",
-   "--fontFamily",
-   "--fontSize",
-   "--gridlines",
+   "--dry-run",
+   "--force",
+   "--gap",
    "--help",
-   "--italic",
-   "--max",
-   "--min",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-showTitle",
-   "--show",
-   "--showTitle",
-   "--title",
-   "--where"
-  ],
-  "visuals background": [
-   "--color",
-   "--help",
-   "--no-show",
-   "--show",
-   "--transparency",
-   "--where"
+   "--lock-timeout",
+   "--target-visual",
+   "--unknown-schemas"
   ],
   "visuals bind": [
    "--add",
    "--clear",
    "--dry-run",
+   "--force",
    "--help",
    "--list-roles",
-   "--no-validate",
-   "--rawdog",
+   "--lock-timeout",
+   "--no-model-check",
    "--remove",
    "--show",
-   "--type"
+   "--unknown-schemas"
   ],
-  "visuals border": [
+  "visuals button-icons": [
    "--color",
+   "--dry-run",
+   "--field",
+   "--force",
    "--help",
-   "--no-show",
-   "--radius",
-   "--show",
-   "--where",
-   "--width"
+   "--icon",
+   "--lock-timeout",
+   "--no-model-check",
+   "--unknown-schemas"
   ],
   "visuals card-reference": [
    "--actual",
    "--detail",
    "--detail-color",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--no-model-check",
+   "--replace",
    "--target",
-   "--title"
+   "--title",
+   "--unknown-schemas"
   ],
   "visuals cf": [
    "--copy-from",
    "--data-bars",
+   "--dry-run",
    "--field",
+   "--force",
    "--gradient",
    "--help",
    "--icons",
    "--image",
    "--image-position",
    "--image-size",
+   "--lock-timeout",
    "--max-color",
    "--measure",
    "--mid-color",
    "--mid-value",
    "--min-color",
    "--negative-color",
+   "--no-model-check",
    "--on",
    "--positive-color",
-   "--remove",
    "--rule",
    "--rules",
+   "--state",
    "--target-field",
    "--theme-colors",
-   "--to-measure"
+   "--to-measure",
+   "--unknown-schemas",
+   "--unset"
   ],
   "visuals clear-formatting": [
    "--dry-run",
    "--force",
    "--help",
    "--keep-cf",
+   "--lock-timeout",
    "--only-containers",
-   "--only-objects"
+   "--only-objects",
+   "--orphans",
+   "--unknown-schemas"
+  ],
+  "visuals column-format": [
+   "--alignment",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--precision",
+   "--units",
+   "--unknown-schemas"
+  ],
+  "visuals column-width": [
+   "--dry-run",
+   "--fit",
+   "--force",
+   "--help",
+   "--images",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals deneb": [
    "--config-file",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--no-model-check",
    "--provider",
    "--spec-file",
-   "--spec-inline"
-  ],
-  "visuals divider": [
-   "--color",
-   "--help",
-   "--no-show",
-   "--show",
-   "--style",
-   "--where",
-   "--width"
+   "--spec-inline",
+   "--unknown-schemas"
   ],
   "visuals error-bars": [
    "--help",
@@ -1287,162 +2084,178 @@
    "--upper"
   ],
   "visuals error-bars add": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--lower",
+   "--no-model-check",
    "--relative",
    "--series",
+   "--unknown-schemas",
    "--upper"
   ],
   "visuals error-bars list": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals error-bars remove": [
    "--all",
+   "--dry-run",
+   "--force",
    "--help",
-   "--series"
+   "--lock-timeout",
+   "--series",
+   "--unknown-schemas"
+  ],
+  "visuals expand": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--levels",
+   "--lock-timeout",
+   "--unknown-schemas"
+  ],
+  "visuals expand-tree": [
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--split",
+   "--unknown-schemas"
   ],
   "visuals field-hidden": [
+   "--dry-run",
    "--field",
+   "--force",
    "--help",
+   "--hidden",
+   "--lock-timeout",
+   "--no-hidden",
    "--role",
-   "--show"
+   "--show",
+   "--unknown-schemas"
+  ],
+  "visuals filter-svg": [
+   "--actual",
+   "--also",
+   "--axis",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--list",
+   "--lock-timeout",
+   "--no-model-check",
+   "--opt",
+   "--pattern",
+   "--target",
+   "--unknown-schemas"
   ],
   "visuals format": [
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--property",
+   "--unknown-schemas",
    "--verbose"
-  ],
-  "visuals general": [
-   "--altText",
-   "--help",
-   "--keepLayerOrder",
-   "--responsive",
-   "--where"
   ],
   "visuals group": [
    "--add",
    "--create",
+   "--dry-run",
+   "--force",
    "--help",
    "--list",
+   "--list-groups",
+   "--lock-timeout",
    "--mode",
    "--remove",
-   "--ungroup"
+   "--ungroup",
+   "--unknown-schemas"
   ],
-  "visuals header": [
-   "--foregroundColor",
+  "visuals image": [
+   "--dry-run",
+   "--fit",
+   "--force",
    "--help",
-   "--no-show",
-   "--show",
-   "--transparency",
-   "--where"
-  ],
-  "visuals hide": [
-   "--help",
-   "--show"
+   "--lock-timeout",
+   "--measure",
+   "--no-model-check",
+   "--unknown-schemas",
+   "--url"
   ],
   "visuals json": [
-   "--help"
-  ],
-  "visuals labels": [
-   "--backgroundColor",
-   "--bold",
-   "--fontColor",
-   "--fontFamily",
-   "--fontSize",
+   "--force",
    "--help",
-   "--italic",
-   "--labelDisplayUnits",
-   "--labelOrientation",
-   "--labelPosition",
-   "--labelPrecision",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-underline",
-   "--show",
-   "--underline",
-   "--where"
-  ],
-  "visuals legend": [
-   "--bold",
-   "--fontColor",
-   "--fontFamily",
-   "--fontSize",
-   "--help",
-   "--italic",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-showTitle",
-   "--no-underline",
-   "--position",
-   "--show",
-   "--showTitle",
-   "--titleText",
-   "--underline",
-   "--where"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals mobile": [
-   "--height",
-   "--help",
-   "--remove",
-   "--show",
-   "--tab-order",
-   "--width",
-   "--x",
-   "--y",
-   "--z"
-  ],
-  "visuals padding": [
-   "--bottom",
-   "--help",
-   "--left",
-   "--right",
-   "--top",
-   "--where"
-  ],
-  "visuals position": [
    "--dry-run",
    "--force",
    "--height",
    "--help",
+   "--lock-timeout",
+   "--remove",
+   "--show",
    "--tab-order",
-   "--where",
+   "--unknown-schemas",
    "--width",
    "--x",
    "--y",
    "--z"
   ],
   "visuals preset": [
+   "--dry-run",
+   "--force",
    "--help",
    "--list",
-   "--name"
+   "--lock-timeout",
+   "--name",
+   "--unknown-schemas"
   ],
   "visuals properties": [
+   "--force",
    "--help",
-   "--json",
+   "--lock-timeout",
    "--registry",
    "--search",
    "--threshold",
+   "--unknown-schemas",
    "--verbose",
    "--visual-type"
   ],
   "visuals python": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--script-file",
-   "--script-inline"
+   "--script-inline",
+   "--unknown-schemas"
   ],
   "visuals query": [
+   "--container",
    "--execute",
+   "--force",
    "--help",
-   "--json",
-   "--output"
+   "--limit",
+   "--lock-timeout",
+   "--offset",
+   "--output",
+   "--unknown-schemas"
   ],
   "visuals r": [
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
    "--script-file",
-   "--script-inline"
+   "--script-inline",
+   "--unknown-schemas"
   ],
   "visuals reference-line": [
    "--help",
@@ -1451,148 +2264,167 @@
   ],
   "visuals reference-line add": [
    "--axis",
+   "--dry-run",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--no-model-check",
+   "--unknown-schemas",
    "--value"
   ],
   "visuals reference-line list": [
-   "--help"
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals reference-line remove": [
    "--all",
-   "--help",
-   "--id"
-  ],
-  "visuals rename": [
+   "--dry-run",
    "--force",
    "--help",
-   "--pattern",
-   "--separator",
-   "--to",
-   "--where"
+   "--id",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals resize": [
    "--dry-run",
    "--force",
    "--height",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--where",
    "--width"
   ],
-  "visuals shadow": [
-   "--angle",
-   "--blur",
-   "--color",
-   "--distance",
+  "visuals select": [
+   "--dry-run",
+   "--field",
+   "--force",
    "--help",
-   "--no-show",
-   "--position",
-   "--show",
-   "--transparency",
-   "--where"
+   "--lock-timeout",
+   "--no-model-check",
+   "--unknown-schemas",
+   "--value"
+  ],
+  "visuals series": [
+   "--color",
+   "--comparison",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--labels",
+   "--line-style",
+   "--lock-timeout",
+   "--measure",
+   "--no-model-check",
+   "--unknown-schemas"
+  ],
+  "visuals shape-map": [
+   "--data",
+   "--dry-run",
+   "--force",
+   "--help",
+   "--lock-timeout",
+   "--name",
+   "--projection",
+   "--topojson",
+   "--unknown-schemas",
+   "--visual-type"
   ],
   "visuals show-all": [
+   "--dry-run",
+   "--enable",
+   "--force",
    "--help",
+   "--lock-timeout",
+   "--no-enable",
    "--off",
-   "--role"
+   "--role",
+   "--unknown-schemas"
   ],
   "visuals snap": [
    "--dimensions",
+   "--dry-run",
+   "--force",
    "--grid",
-   "--help"
+   "--help",
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals sort": [
    "--direction",
-   "--field",
-   "--help",
-   "--remove",
-   "--where"
-  ],
-  "visuals spacing": [
-   "--customizeSpacing",
-   "--help",
-   "--no-customizeSpac",
-   "--spaceBelowSubTitl",
-   "--spaceBelowTitle",
-   "--where"
-  ],
-  "visuals subtitle": [
-   "--alignment",
-   "--bold",
-   "--fontColor",
-   "--fontFamily",
-   "--fontSize",
-   "--help",
-   "--italic",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-underline",
-   "--show",
-   "--text",
-   "--underline",
-   "--where"
-  ],
-  "visuals table-density": [
    "--dry-run",
-   "--fit-columns-to-co",
+   "--field",
+   "--force",
    "--help",
-   "--image-height",
-   "--image-width",
-   "--no-fit-columns-t",
-   "--no-stretch-colum",
-   "--preset",
-   "--row-padding",
-   "--stretch-columns",
+   "--lock-timeout",
+   "--remove",
+   "--unknown-schemas",
    "--where"
+  ],
+  "visuals sparkline-svg": [
+   "--actual",
+   "--also",
+   "--axis",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--header",
+   "--help",
+   "--list",
+   "--lock-timeout",
+   "--no-model-check",
+   "--opt",
+   "--pattern",
+   "--target",
+   "--unknown-schemas"
+  ],
+  "visuals svg": [
+   "--actual",
+   "--also",
+   "--axis",
+   "--color",
+   "--dry-run",
+   "--force",
+   "--header",
+   "--help",
+   "--list",
+   "--lock-timeout",
+   "--no-model-check",
+   "--opt",
+   "--pattern",
+   "--split-by",
+   "--split-value",
+   "--target",
+   "--unknown-schemas"
   ],
   "visuals test": [
+   "--force",
    "--help",
-   "--json"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
-  "visuals title": [
-   "--alignment",
-   "--bold",
-   "--fontColor",
-   "--fontFamily",
-   "--fontSize",
+  "visuals type": [
+   "--dry-run",
+   "--force",
    "--help",
-   "--italic",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-titleWrap",
-   "--no-underline",
-   "--show",
-   "--text",
-   "--titleWrap",
-   "--underline",
-   "--where"
-  ],
-  "visuals tooltip": [
-   "--bold",
-   "--fontFamily",
-   "--fontSize",
-   "--help",
-   "--italic",
-   "--no-bold",
-   "--no-italic",
-   "--no-show",
-   "--no-underline",
-   "--show",
-   "--transparency",
-   "--type",
-   "--underline",
-   "--where"
+   "--lock-timeout",
+   "--unknown-schemas"
   ],
   "visuals z-order": [
    "--back",
    "--down",
+   "--dry-run",
+   "--force",
    "--front",
    "--help",
+   "--lock-timeout",
+   "--unknown-schemas",
    "--up",
    "--value"
   ]
  },
  "tool": "pbir",
- "version": "0.9.33"
+ "version": "1.0.0"
 }

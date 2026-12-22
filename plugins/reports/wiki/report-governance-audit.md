@@ -8,10 +8,10 @@ sources:
   - url: https://learn.microsoft.com/en-us/rest/api/power-bi/admin/widely-shared-artifacts-published-to-web
   - url: https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-post-workspace-info
 tools:
-  pbir: 0.9.33
+  pbir: 1.0.0
   fab: 1.7.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir access --help

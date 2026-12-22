@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'schema-version'
+pattern: 'semantic'
 flags: i
 ---

@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'pbir pages rename'
+pattern: '(pbir validate|validate_pbip)'
 flags: 'i'
 ---

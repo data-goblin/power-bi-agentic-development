@@ -6,9 +6,9 @@ status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 90
 verified_by:
   - pbir visuals mobile --help
@@ -29,7 +29,7 @@ pbir visuals mobile "R.Report/P.Page/V.Visual" --x 5 --y 5 --width 90 --height 2
 pbir visuals mobile "R.Report/P.Page/V.Visual" --remove
 ```
 
-Mobile coordinates are percentages (0 to 100) of the phone canvas and are independent of the desktop position; `pbir visuals position` sets the desktop one. `pbir rm` on a visual removes its mobile state with it. If a mobile-only formatting operation is not exposed by pbir, report the gap.
+Mobile coordinates are percentages (0 to 100) of the phone canvas and are independent of the desktop position; `pbir set <visual> position.x=40 position.y=120` sets the desktop one. `pbir rm` on a visual removes its mobile state with it. If a mobile-only formatting operation is not exposed by pbir, report the gap.
 
 ## Choosing the subset
 

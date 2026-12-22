@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'pbir visuals deneb'
+pattern: 'pbir (add|visuals) deneb'
 flags: i
 ---
