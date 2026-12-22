@@ -8,7 +8,7 @@ description: Choose a Power BI page layout, visual type or KPI comparison. Use f
 ## Rules
 
 - Use `pbir-cli` for changes. Preserve the user's visual system. Agree on a tone and a recurring element before layout. Record both in the brief and set shared defaults through `modifying-theme-json`.
-- Give each page one decision and a title (`pbir add title`). Read `pbir get "R.Report/P.Page.width"` and the height before calculating equal margins and gaps. Place the main result top left and detail below.
+- Give each page one decision and a title (`pbir add title`). Read `pbir get "R.Report/P.Page" -p width -p height` before calculating equal margins and gaps. Place the main result top left and detail below.
 - For a KPI, confirm the target, show absolute and percentage gaps, and include a trend. Apply conditional formatting to the gap. See [KPIs and cards](../../wiki/report-kpi-cards.md).
 - Use theme sentiment colours with an icon or label. Provide alt text. Check text contrast at 4.5:1 and large text and controls at 3:1 ([Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports), [accessibility audit](../../wiki/report-accessibility-audit.md)).
 - Pick the [phone subset](../../wiki/report-mobile-layout.md) explicitly with `pbir visuals mobile`. Replace retiring script visuals using the [custom visual guide](../../wiki/report-custom-visual-choice.md).

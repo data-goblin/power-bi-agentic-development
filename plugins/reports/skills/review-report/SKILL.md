@@ -8,11 +8,11 @@ description: Audit an existing Power BI report for broken bindings, performance,
 ## Rules
 
 1. Start with structure, bindings, performance and accessibility. For testing, check tester views. For production, include usage, distribution and exports.
-2. Run the local checks first. Run the last two commands only for a published report with `az login`.
+2. Run the local checks first. Run the last two commands only for a published report, after `pbir auth login`.
 
    ```bash
    pbir validate "R.Report" --all
-   pbir bpa run "R.Report" --fail-on warning -o json
+   pbir --output-format json bpa run "R.Report" --fail-on warning
    pbir ls "R.Report" --tree -v
    pbir usage "R.Report"
    pbir access "R.Report"

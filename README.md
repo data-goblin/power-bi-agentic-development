@@ -245,7 +245,7 @@ Hook checks can be individually toggled via config files. Set any check to `fals
 |------|------|-------------|
 | Skill | [`create-pbi-report`](plugins/reports/skills/create-pbi-report/) | Owns the new-report workflow via the `pbir` CLI: brief, model discovery, page and visual placement checked with `pbir validate --qa`, interactivity, validation, sandbox publishing |
 | Skill | [`pbi-report-design`](plugins/reports/skills/pbi-report-design/) | Choose a tone, a recurring element and one decision per page before planning visuals, KPI comparisons, colour, accessibility and phone layouts |
-| Skill | [`modifying-theme-json`](plugins/reports/skills/modifying-theme-json/) | Create, standardise, audit and validate report themes through the `pbir` CLI, checked against theme schema 2.159 |
+| Skill | [`modifying-theme-json`](plugins/reports/skills/modifying-theme-json/) | Create, standardise, audit and validate report themes through the `pbir` CLI, checked against theme schema 2.160 |
 | Skill | [`review-report`](plugins/reports/skills/review-report/) | Report review: runs `pbir validate`, `pbir bpa`, `pbir usage` and `pbir access` first, then interprets usage, performance, accessibility and governance |
 | Skill | [`pbir-cli`](plugins/reports/skills/pbir-cli/) | Rules and gotchas for the [`pbir` CLI](https://github.com/maxanatsko/pbir.tools); Windows-only Power BI Desktop refresh and screenshots |
 | Hook | [`pbir-nudge`](plugins/reports/hooks/README.md) | Advice (never a block) to use `pbir` instead of hand-editing PBIR JSON, once per session |
