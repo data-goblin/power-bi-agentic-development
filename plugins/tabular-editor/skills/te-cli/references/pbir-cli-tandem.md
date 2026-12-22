@@ -1,6 +1,6 @@
 # `te` + `pbir` tandem workflows
 
-`te` owns semantic-model objects; `pbir` owns report objects. The contract between them is the `Table.Field` identity used by report bindings.
+`te` owns semantic-model objects; `pbir` owns report objects. The contract between them is the `Table.Field` identity used by report bindings. pbir takes typed references (`Table.Field.Measure`, `Table.Field.Column`) where it writes a binding.
 
 Modern `te move` cascades references inside the semantic model and reports how many it changed. It cannot see report bindings, filters, sort definitions, or conditional formatting. After a model rename or move, update the report separately with `pbir fields replace` or `pbir fields replace-table`. There is no whole-model text replace in `te`; for text the cascade did not cover, locate it with `te find` and change it with `te script`.
 
@@ -16,8 +16,8 @@ te move "'Actuals'[Actuals MTD]" "'Actuals'[Sales MTD]" --save -s "Workspace" -d
 te validate --errors-only -s "Workspace" -d "Model"
 te bpa run --fail-on error -s "Workspace" -d "Model"
 
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD" --dry-run
-pbir fields replace "Report.Report" --from "Actuals.Actuals MTD" --to "Actuals.Sales MTD"
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure" --dry-run
+pbir fields replace "Report.Report" --from "Actuals.Actuals MTD.Measure" --to "Actuals.Sales MTD.Measure"
 pbir validate "Report.Report" --fields
 ```
 
@@ -36,7 +36,7 @@ Moving a measure between tables also changes its report identity. Table-qualifie
 ```bash
 te find "Actuals[Margin]" --in expressions -s "Workspace" -d "Model"
 te move "'Actuals'[Margin]" "'_Measures'[Margin]" --save -s "Workspace" -d "Model"
-pbir fields replace "Report.Report" --from "Actuals.Margin" --to "_Measures.Margin"
+pbir fields replace "Report.Report" --from "Actuals.Margin.Measure" --to "_Measures.Margin.Measure"
 ```
 
 ## Add a model measure, then bind it
@@ -53,7 +53,7 @@ te validate --errors-only -s "Workspace" -d "Model"
 
 pbir model "Report.Report" -d -t _Measures
 pbir visuals bind "Report.Report/Page.Page/Chart.Visual" \
-  --add "Y:_Measures.Margin %" --type Measure
+  --add "Y:_Measures.Margin %.Measure"
 pbir validate "Report.Report" --fields
 ```
 
@@ -67,7 +67,7 @@ Remove report references while the field still exists, then delete the model obj
 te deps "'Sales'[Legacy Region]" --downstream -s "Workspace" -d "Model"
 pbir fields find "Sales.Legacy Region" "Report.Report" --threshold 1.0
 pbir visuals bind "Report.Report/Page.Page/Chart.Visual" \
-  --remove "Category:Sales.Legacy Region" --type Column
+  --remove "Category:Sales.Legacy Region"
 pbir validate "Report.Report" --fields
 
 te remove "'Sales'[Legacy Region]" --save -s "Workspace" -d "Model"
