@@ -188,8 +188,17 @@ function positionals(args: string[], valued: string[]): string[] {
   return out
 }
 
+const GLOBAL_VALUED = new Set(['--output-format', '--report', '-r', '--error-format', '--skip'])
+
+export function command(args: string[]): string[] {
+  let i = 0
+  while (args[i]?.startsWith('-')) i += GLOBAL_VALUED.has(args[i] ?? '') ? 2 : 1
+  return args.slice(i)
+}
+
 export function pbirReport(inv: Invocation): string | null {
-  const { args, cwd } = inv
+  const { cwd } = inv
+  const args = command(inv.args)
   if (args[0] === 'connect') {
     const pos = positionals(args, ['-o', '--output', '-p', '--profile'])
     const [first, second] = pos
@@ -201,7 +210,7 @@ export function pbirReport(inv: Invocation): string | null {
       return join(out ? join(cwd, out) : cwd, `${ws}.Workspace/${rpt}.Report`)
     }
   }
-  for (const a of args.slice(1)) {
+  for (const a of inv.args) {
     const m = a.match(/^(.*?\.Report)(\/|$)/)
     if (m?.[1]) return join(cwd, m[1])
   }
