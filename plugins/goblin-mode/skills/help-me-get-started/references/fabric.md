@@ -25,7 +25,7 @@ Discover the command surface with `fab --help` and `fab <command> --help` rather
 
 ## az (Azure CLI)
 
-Mints the access tokens the query tools and scripts use (DuckDB over OneLake, sqlcmd, Livy/Spark, the fabric-sql MCP, `pbir usage`, lineage). Also drives Azure infrastructure and Graph.
+Mints the access tokens the query tools and scripts use (DuckDB over OneLake, sqlcmd, Livy/Spark, the fabric-sql MCP, lineage). Also drives Azure infrastructure and Graph.
 
 ```bash
 # Windows

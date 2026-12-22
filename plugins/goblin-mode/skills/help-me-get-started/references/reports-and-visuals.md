@@ -4,7 +4,7 @@ For `reports`, `custom-visuals`, `paginated-reports`, and the PBIR side of `pbip
 
 ## pbir (Power BI report CLI)
 
-Use `uv tool install pbir-cli` and check `pbir --version`. Fetch report schemas with `pbir schema fetch`. Check the Fabric identity with `pbir auth status` and sign in with `pbir auth login` if needed.
+Use `uv tool install pbir-cli` and check that `pbir --version` is 1.0.0 or later; the skills use the 1.0 commands. Check the Fabric identity with `pbir auth status` and sign in with `pbir auth login` if needed.
 
 ### Desktop bridge and local DAX (Windows)
 
