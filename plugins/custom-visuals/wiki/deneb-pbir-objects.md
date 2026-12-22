@@ -1,19 +1,20 @@
 ---
 title: Deneb visual.json objects and encoding
-summary: How a Deneb visual is stored in PBIR, its object properties, and what pbir 0.9.33 can and cannot change.
+summary: How a Deneb visual is stored in PBIR, its object properties, and what pbir 1.0.0 can and cannot change.
 kind: schema
 status: current
 sources:
   - url: https://deneb.guide/docs/pbir-guide
   - url: https://github.com/deneb-viz/deneb/blob/main/apps/deneb/capabilities.json
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 tools:
-  pbir: 0.9.33
+  pbir: 1.0.0
 verified_by:
   - pbir visuals deneb --help
   - pbir visuals bind --help
+  - pbir add deneb --help
 skills: [custom-visuals/deneb-visuals]
 ---
 
@@ -29,7 +30,7 @@ integer: ends with D (270D)
 boolean: true or false without quotes
 ```
 
-Desktop writes `datum[''Order Lines'']` inside `jsonSpec`. pbir 0.9.33 `visuals deneb` writes the spec between single quotes WITHOUT doubling inner single quotes (read from its source and confirmed on a scratch report). Keep specs free of single quotes: write `datum["Order Lines"]` (JSON-escaped in the file) and use double-quoted string literals.
+Desktop writes `datum[''Order Lines'']` inside `jsonSpec`. pbir 1.0.0 `add deneb` and `visuals deneb` double inner single quotes the same way, so a spec file may use them.
 
 ## Objects and properties
 
@@ -54,14 +55,15 @@ stateManagement: viewportHeight, viewportWidth (Deneb writes these itself), supp
 developer: version, locale (en-US | en-GB | de-DE | fr-FR)
 ```
 
-## What pbir 0.9.33 covers
+## What pbir 1.0.0 covers
 
 ```yaml
-create_visual: no command (pbir add visual --list has no Deneb entry); copy one with pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual", which also carries the report.json publicCustomVisuals entry
-register: no command for publicCustomVisuals; pbir cp does it, otherwise add the visualType to the list in report.json by hand
-bind_fields: pbir visuals bind <visual> --add "dataset:Sales.Revenue" --type Measure
+create_visual: pbir add deneb <page> --field Product.Category.Column --field Sales.Revenue.Measure --spec-file chart.vl.json [--column-name <dataset name>]
+copy_visual: pbir cp "A.Report/P.Page/V.Visual" "B.Report/P.Page/New.Visual"
+register: add deneb and cp write the report.json publicCustomVisuals entry
+bind_fields: pbir visuals bind <visual> --add "dataset:Sales.Revenue.Measure"
 inject_spec: pbir visuals deneb <visual> --spec-file chart.vl.json --provider vegaLite [--config-file config.json]
-vega_properties: pbir set rejects vega.* and dataLimit.* ("Unknown component"), even with --no-validate; edit objects.vega by hand, then run pbir validate
+vega_properties: pbir set rejects vega.* and dataLimit.* ("Unknown component"); set them in Desktop
 ```
 
-Checked against the released 0.9.33 runner on a scratch report. Newer pbir builds may add commands; run `pbir visuals --help` and `pbir add --help` before falling back to hand edits.
+Checked with pbir 1.0.0 on a scratch report. Newer pbir builds may add commands; run `pbir visuals --help` and `pbir add --help` first.

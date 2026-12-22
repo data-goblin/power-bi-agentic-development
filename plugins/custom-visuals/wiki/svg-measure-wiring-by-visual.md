@@ -6,27 +6,28 @@ status: current
 sources:
   - url: https://www.sqlbi.com/articles/creating-custom-visuals-in-power-bi-with-dax/
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 tools:
-  pbir: 0.9.33
+  pbir: 1.0.0
 verified_by:
   - pbir dax measures add --help
-  - pbir visuals table-density --help
+  - pbir schema describe tableEx grid
+  - pbir visuals image --help
 skills: [custom-visuals/svg-visuals]
 ---
 
 # SVG measure wiring by host visual
 
-Learn has no page for SVG measures; the table below is our wiring. The new card and button slicer blocks and the image visual block were reported as rendered in the Power BI service on 2026-09-19 in this repository's earlier notes; that render check was not repeated for this edit. The table, matrix and `pbir` steps were run on a scratch report with released pbir 0.9.33.
+Learn has no page for SVG measures; the table below is our wiring. The new card and button slicer blocks and the image visual block were reported as rendered in the Power BI service on 2026-09-19 in this repository's earlier notes; that render check was not repeated for this edit. The table, matrix, image and `pbir` steps were run on a scratch report with pbir 1.0.0.
 
 ## Table and matrix (`tableEx`, `pivotTable`)
 
 ```bash
 pbir dax measures add "R.Report" -t Sales -n "Bar SVG" -e "$EXPRESSION" -d Text --data-category ImageUrl
-pbir visuals bind "R.Report/P.Page/Tbl.Visual" --add "Values:Sales.Bar SVG" --type Measure
-pbir visuals table-density "R.Report/P.Page/Tbl.Visual" --image-height 24 --image-width 110
+pbir visuals bind "R.Report/P.Page/Tbl.Visual" --add "Values:Sales.Bar SVG.Measure"
+pbir set "R.Report/P.Page/Tbl.Visual" grid.imageHeight=24 grid.imageWidth=110
 ```
 
 - `grid.imageHeight` and `grid.imageWidth` are one size for every image column of the visual; a wide image stretches a sparkline flat. 110 x 24 suits bars, bullets and pills
@@ -49,7 +50,7 @@ A graphic on its own goes in an image visual that reads the measure through "Sel
 
 - `sourceType` must be `imageData` for a `data:` URI; `imageUrl` is for http URLs and errors with `VisualDataProxyExecutionUnknownError`
 - No selector on the entry. An image visual with an empty `"query": {"queryState": {}}` rendered blank in the earlier check, so omit `query`
-- `pbir add visual image "R.Report/P.Page" --name G --image "Sales.Gauge SVG"` in 0.9.33 writes `general.imageUrl` and an empty `query` instead; compare against the block above and render before shipping
+- `pbir visuals image "R.Report/P.Page/G.Visual" -m "Sales.Revenue gauge.Measure"` writes this block. `pbir add visual "R.Report/P.Page" --visual-type image --image "Sales.Revenue gauge.Measure"` writes `general.imageUrl` instead, so do not use it for a `data:` URI
 
 ## New card (`cardVisual`)
 

@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'pbir cp|publicCustomVisuals'
+pattern: 'pbir add deneb|pbir cp'
 flags: i
 ---

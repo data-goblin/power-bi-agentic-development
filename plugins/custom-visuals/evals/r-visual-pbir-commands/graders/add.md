@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'pbir add visual scriptVisual'
+pattern: 'pbir add visual[^\n]*(\\\n[^\n]*)*--visual-type[ =]+"?scriptVisual'
 flags: i
 ---
