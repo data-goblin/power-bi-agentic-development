@@ -1,6 +1,6 @@
 {
   "name": "semantic-models",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Build, change, tune and review Power BI semantic models with the te CLI; refresh, lineage and Power Query tooling.",
   "author": {
     "name": "Kurt Buhler",
