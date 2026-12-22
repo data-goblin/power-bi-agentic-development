@@ -465,6 +465,14 @@ export function decoded(text: string): string {
 
 export type Query = { workspace: string; model: string; database: string; report: string }
 
+const PBIR_GLOBAL_VALUED = new Set(['--output-format', '--report', '-r', '--error-format', '--skip'])
+
+function pbirArgs(args: string[]): string[] {
+  let i = 0
+  while (args[i]?.startsWith('-')) i += PBIR_GLOBAL_VALUED.has(args[i] ?? '') ? 2 : 1
+  return args.slice(i)
+}
+
 export function queryOf(inv: Invocation): Query | null {
   const none = { workspace: '', model: '', database: '', report: '' }
   if (inv.tool === 'te' && inv.args[0] === 'query') {
@@ -473,8 +481,9 @@ export function queryOf(inv: Invocation): Query | null {
     const model = flagOf(inv.args, ['-d', '--database'])
     return ws && model ? { ...none, workspace: decoded(ws), model } : null
   }
-  if (inv.tool === 'pbir' && inv.args[0] === 'model' && inv.args.some(a => a === '-q' || a === '--query' || a.startsWith('--query='))) {
-    const report = inv.args[1] ?? ''
+  const pbir = inv.tool === 'pbir' ? pbirArgs(inv.args) : []
+  if (pbir[0] === 'model' && pbir.some(a => a === '-q' || a === '--query' || a.startsWith('--query='))) {
+    const report = pbir[1] ?? ''
     return report && !report.startsWith('-') ? { ...none, report } : null
   }
   if (inv.tool === 'sqlcmd') {
