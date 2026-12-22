@@ -84,7 +84,7 @@ function filters(list: Json[] | undefined, parent: string, base: string, kind: s
   const out = [node(gid, parent, 'group', `Filters (${list.length})`, '', '', '', file)]
   for (const f of list) {
     const name = fieldName(f.field)
-    out.push(node(`${gid}/${f.name}`, gid, kind, name, `${base}/${name}.Filter`, hash(JSON.stringify(f)), f.type ?? '', file))
+    out.push(node(`${gid}/${f.name}`, gid, kind, name, `${base}/${f.name}.Filter`, hash(JSON.stringify(f)), f.type ?? '', file))
   }
   return out
 }
@@ -173,7 +173,7 @@ export async function loadReport(io: Io, dir: string): Promise<TreeNode[]> {
     out.push(node(bid, root, 'group', `Bookmarks (${files.length})`, '', '', '', bdir))
     for (const f of files) {
       const b = await json(io, dir, `${bdir}/${f.name}`)
-      out.push(node(`${bid}/${f.name}`, bid, 'bookmark', b?.displayName ?? f.name, `${rname}/bookmark:${b?.name ?? f.name.replace(/\.bookmark\.json$/, '')}`, hash(JSON.stringify(b)), '', `${bdir}/${f.name}`))
+      out.push(node(`${bid}/${f.name}`, bid, 'bookmark', b?.displayName ?? f.name, `${rname}/${b?.name ?? f.name.replace(/\.bookmark\.json$/, '')}.Bookmark`, hash(JSON.stringify(b)), '', `${bdir}/${f.name}`))
     }
   }
 

@@ -8,7 +8,7 @@ import { FABRIC_SVG } from './svg-data'
 import type { ZoneProps } from './zone'
 import { ancestors, diff, empty, type Row, visible } from './tree'
 import { idOf, reportUrl, workspaceUrl } from './fabric'
-import { binOf, type Invocation, invocations, join, pbirReport, posix, targetLabel, tokenize, useDrives, useHome } from './parse'
+import { binOf, command, type Invocation, invocations, join, pbirReport, posix, targetLabel, tokenize, useDrives, useHome } from './parse'
 import { loadReport, modelRef, reportDetail } from './report'
 import { pbirTouched } from './touch'
 
@@ -585,10 +585,10 @@ async function taskEnded(text: string): Promise<void> {
   }
 }
 
-const PBIR_READONLY = new Set(['ls', 'list', 'get', 'schema', 'auth', 'validate', 'diff', 'help', 'tree', 'find', 'search', 'info', 'show', 'dump', 'cat', '--help', '-h'])
+const PBIR_READONLY = new Set(['ls', 'list', 'get', 'schema', 'auth', 'validate', 'diff', 'help', 'tree', 'find', 'search', 'info', 'show', 'model', 'output-schema', 'examples', 'access', 'usage', '--help', '-h'])
 
 function readOnlyPbir(inv: Invocation): boolean {
-  return inv.args.filter(a => !a.startsWith('-')).slice(0, 2).some(a => PBIR_READONLY.has(a))
+  return inv.args.includes('--help') || command(inv.args).filter(a => !a.startsWith('-')).slice(0, 2).some(a => PBIR_READONLY.has(a))
 }
 
 async function doRefresh($: EngineInterface): Promise<void> {
