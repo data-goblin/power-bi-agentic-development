@@ -16,7 +16,7 @@ description: Build or repair a DAX measure that returns a static SVG data URI. U
 - Learn gives a practical maximum of about 32,000 characters for a text value, beyond which errors are likely ([data types](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types)); it does not say whether a measure result is held to it, so a 60 month sparkline is the usual victim: shorten the window and check `LEN` of the worst member
 - Prefer a UDF library to hand-written DAX when one has the chart: [DaxLib.SVG](https://daxlib.org/package/DaxLib.SVG/), [PowerofBI.IBCS](https://daxlib.org/package/PowerofBI.IBCS/). Install them into the model with `te` or the connect-pbid skill; this skill's examples are the fallback
 - Host wiring (table, matrix, image, new card, button slicer) and limits: [wiring by host](../../wiki/svg-measure-wiring-by-visual.md), [limits and gotchas](../../wiki/svg-measure-gotchas.md)
-- Accessibility: bind the numbers the SVG encodes as plain adjacent columns and set alt text on the host with `pbir visuals general <visual> --altText "..."`; colour alone must not carry status (pair it with a shape or label)
+- Accessibility: bind the numbers the SVG encodes as plain adjacent columns and set alt text on the host with `pbir set <visual> general.altText="..."`; colour alone must not carry status (pair it with a shape or label)
 
 ## Workflow
 
@@ -25,12 +25,12 @@ description: Build or repair a DAX measure that returns a static SVG data URI. U
 
 ```bash
 pbir dax measures add "R.Report" -t Sales -n "Bullet SVG" -e "$EXPRESSION" -d Text --data-category ImageUrl
-pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG" --type Measure
-pbir visuals table-density "R.Report/P.Page/Matrix.Visual" --image-height 24 --image-width 110
+pbir visuals bind "R.Report/P.Page/Matrix.Visual" --add "Values:Sales.Bullet SVG.Measure"
+pbir set "R.Report/P.Page/Matrix.Visual" grid.imageHeight=24 grid.imageWidth=110
 pbir validate "R.Report" --all
 ```
 
-3. For an image visual, `pbir add visual image "R.Report/P.Page" --name Gauge --image "Sales.Gauge SVG"` writes `general.imageUrl`; the wiring that was rendered in the service uses `objects.image` with `sourceType` `imageData` (see the wiring page). Render the result before shipping
+3. For an image visual, add it with `pbir add visual "R.Report/P.Page" --visual-type image --name Gauge`, then `pbir visuals image "R.Report/P.Page/Gauge.Visual" -m "Sales.Gauge SVG.Measure"`, which writes the `objects.image` wiring with `sourceType` `imageData` that was rendered in the service (see the wiring page). Do not use `add visual --image` for a measure: it writes `general.imageUrl`. Render the result before shipping
 4. The plugin's PostToolUse hook lints every `*.dax` file that contains `data:image/svg+xml` for the prefix, `%23`, double-quoted attributes and scripts. The `svg-reviewer` agent ships with the reports plugin, not this one
 
 ## Examples (checked by the hook)

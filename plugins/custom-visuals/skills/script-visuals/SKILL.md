@@ -36,8 +36,8 @@ pbir visuals r "Report.Report/Page.Page/RChart.Visual" --script-file chart.R
 Use the matching command only when restoring a report that already used script visuals. Check table and field names with `pbir model "Report.Report" -d`, then attach the saved script as above.
 
 ```bash
-pbir add visual pythonVisual "Report.Report/Page.Page" --name PyChart -d "Values:Sales.Date" -d "Values:Sales.Revenue"
-pbir add visual scriptVisual "Report.Report/Page.Page" --name RChart -d "Values:Sales.Date" -d "Values:Sales.Revenue"
+pbir add visual "Report.Report/Page.Page" --visual-type pythonVisual --name PyChart -d "Values:Sales.Date.Column" -d "Values:Sales.Revenue.Measure"
+pbir add visual "Report.Report/Page.Page" --visual-type scriptVisual --name RChart -d "Values:Sales.Date.Column" -d "Values:Sales.Revenue.Measure"
 ```
 
 Run `pbir validate "Report.Report" --all` after any change and check the service render. The optional `reports` plugin includes `python-reviewer` and `r-reviewer`.
