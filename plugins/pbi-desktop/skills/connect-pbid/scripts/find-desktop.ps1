@@ -6,6 +6,7 @@ function Get-DesktopPorts {
     $conns = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ids -contains $_.OwningProcess }
     foreach ($proc in $procs) {
         $port = ($conns | Where-Object OwningProcess -eq $proc.Id | Select-Object -First 1).LocalPort
+        if (-not $port) { continue }
         $parent = (Get-CimInstance Win32_Process -Filter "ProcessId=$($proc.Id)").ParentProcessId
         [pscustomobject]@{ Port = $port; MsmdsrvPid = $proc.Id; DesktopPid = $parent }
     }
