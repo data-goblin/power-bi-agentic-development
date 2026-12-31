@@ -1,7 +1,7 @@
 # Debug DAX expressions using EVALUATEANDLOG and the TOM Trace API.
 # Captures intermediate results and performance timings programmatically.
 #
-# Usage: Run with -Port <port> (auto-detected if omitted). Add Invoke-DebugQuery
+# Usage: Run with -Port <port> (auto-detected if omitted and one Desktop is open). Add Invoke-DebugQuery
 # calls in the "Run Queries" region, then rerun.
 
 param(
@@ -12,17 +12,27 @@ param(
 
 #region Setup
 
-$basePath = "$env:TEMP\tom_nuget\Microsoft.AnalysisServices.retail.amd64\lib\net45"
-Add-Type -Path "$basePath\Microsoft.AnalysisServices.Core.dll"
-Add-Type -Path "$basePath\Microsoft.AnalysisServices.Tabular.dll"
-Add-Type -Path "$env:TEMP\tom_nuget\Microsoft.AnalysisServices.AdomdClient.retail.amd64\lib\net45\Microsoft.AnalysisServices.AdomdClient.dll"
-
 . "$PSScriptRoot\find-desktop.ps1"
 
+Add-TomAssemblies
+$adomd = @(
+    "$env:TEMP\tom_nuget\Microsoft.AnalysisServices.AdomdClient\lib\net472\Microsoft.AnalysisServices.AdomdClient.dll"
+    "$env:TEMP\tom_nuget\Microsoft.AnalysisServices.AdomdClient.retail.amd64\lib\net45\Microsoft.AnalysisServices.AdomdClient.dll"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $adomd) {
+    throw "ADOMD.NET not found under $env:TEMP\tom_nuget. Install: nuget install Microsoft.AnalysisServices.AdomdClient.retail.amd64 -OutputDirectory $env:TEMP\tom_nuget -ExcludeVersion"
+}
+Add-Type -Path $adomd
+
 if ($Port -eq 0) {
-    $first = @(Get-DesktopPorts) | Select-Object -First 1
-    if (-not $first) { Write-Error "No msmdsrv.exe running. Is Power BI Desktop open with a model loaded?"; exit 1 }
-    $Port = $first.Port
+    $found = @(Get-DesktopPorts)
+    if ($found.Count -eq 0) { Write-Error "No msmdsrv.exe running. Is Power BI Desktop open with a model loaded?"; exit 1 }
+    if ($found.Count -gt 1) {
+        $list = ($found | ForEach-Object { "$($_.Port) (PBIDesktop pid $($_.DesktopPid))" }) -join ", "
+        Write-Error "More than one Desktop model is open: $list. Run find-desktop.ps1 to see which model is on which port, then rerun with -Port <port>."
+        exit 1
+    }
+    $Port = $found[0].Port
 }
 
 $server = New-Object Microsoft.AnalysisServices.Tabular.Server
