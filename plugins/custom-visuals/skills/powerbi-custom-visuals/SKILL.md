@@ -38,6 +38,7 @@ Retirement facts and the detection search are in the [script visual retirement p
 ## Scaffold and package
 
 - `pbiviz new <Name>` (`-t default|table|slicer|rvisual|rhtml|circlecard`), `pbiviz start`, `pbiviz package`, `pbiviz lint [--fix]`, `pbiviz info`, `pbiviz install-cert`, `pbiviz mcp --init` (writes `.vscode/mcp.json`)
+- Do not start from `rvisual` or `rhtml`: R-powered visuals retire in May 2027 and cannot be certified
 - `pbiviz.json` can be `pbiviz.js` or `.mjs` since 6.0.0 for generated config; `-f` points at it
-- Templates pin `powerbi-visuals-api` 5.11.1; the registry has 5.11.2 (checked 2026-11-23)
+- Templates pin `powerbi-visuals-api` 5.11.1; the registry has 5.11.2 (checked 2026-12-31)
 - Real source to read before writing from scratch: `microsoft/PowerBI-visuals-sampleBarChart` (certification repo layout) and `microsoft/PowerBI-visuals-circlecard` (tutorial)

@@ -5,15 +5,15 @@ kind: gotcha
 status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 skills: [custom-visuals/script-visuals, custom-visuals/powerbi-custom-visuals]
 ---
 
 # Retirement of R and Python visuals
 
-Learn ([script visuals overview](https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview), dated 2026-11-06) states that R and Python visuals, including R-powered custom visuals, retire in May 2027.
+Learn ([script visuals overview](https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview), updated 2026-11-09) states that R and Python visuals, including R-powered custom visuals, retire in May 2027.
 
 ```yaml
 power_bi_service: R and Python visuals stop rendering in published reports, including reports published before retirement

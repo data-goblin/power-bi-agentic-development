@@ -49,7 +49,15 @@ export_id: opaque base64; URL-encode it into the path
 parameters: PBI_PARAMS holds a JSON array of report parameters
 ```
 
-Learn's REST pages were not re-read for this edit; the flow below is carried over from the scripts and earlier notes.
+Limits per [Learn](https://learn.microsoft.com/en-us/power-bi/developer/embedded/export-paginated-report):
+
+```yaml
+ppu: one request in a five-minute window, then 429
+requests: 250 per minute, or 25 per minute with a service principal profile
+concurrent_renders: 250
+export_time: 60 minutes, the life of the access token
+file_url: available for 24 hours
+```
 
 A non-empty PDF is the pass condition: check the file size, and `pdftotext file.pdf - | wc -w` greater than zero when poppler is installed.
 

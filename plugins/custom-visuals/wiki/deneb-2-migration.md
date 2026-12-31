@@ -6,8 +6,8 @@ status: current
 sources:
   - url: https://deneb.guide/docs/changelog
   - url: https://github.com/deneb-viz/deneb/blob/main/apps/deneb/capabilities.json
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 verified_by:
   - gh api repos/deneb-viz/deneb/contents/apps/deneb/capabilities.json
@@ -29,7 +29,7 @@ supporting_fields: each field's highlight, highlightStatus, highlightComparator,
 field_parameters: stateManagement.consolidateFieldParameters merges a parameter into one array-valued column; off for migrated projects, on for new ones
 continuous_view: dataLimit.enableIncrementalDataUpdates patches data into the live view (default threshold 500 rows, hard ceiling 5000); off by default
 display: display.scrollbarWidth (8 to 16 px, default 10) and stateManagement.scaleToZoom (canvas) are new
-bundled: Vega 6.4.0 and Vega-Lite 6.4.3 (1.9 bundled Vega 6.2.0 and Vega-Lite 6.4.1); npm latest in 2026-11 is Vega 6.4.0 and Vega-Lite 6.5.0
+bundled: Vega 6.4.0 and Vega-Lite 6.4.3 (1.9 bundled Vega 6.2.0 and Vega-Lite 6.4.1); npm has newer versions, which Deneb does not use
 ```
 
 ## 2.0.1 fixes worth knowing
