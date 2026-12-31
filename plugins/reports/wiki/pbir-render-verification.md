@@ -5,11 +5,11 @@ kind: gotcha
 status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
-  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer
 tools:
   pbir: 0.9.33
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir validate plugins/reports/wiki/examples/K201-MonthSlicer.Report

@@ -1,6 +1,6 @@
 ---
-title: Report theme cascade, schema 2.159 and pbir theme commands
-summary: Formatting cascade, what theme schema 2.159 allows, and the pbir theme commands and limits for standardising a report theme.
+title: Report theme cascade, schema 2.161 and pbir theme commands
+summary: Formatting cascade, what theme schema 2.161 allows, and the pbir theme commands and limits for standardising a report theme.
 kind: schema
 status: current
 sources:
@@ -18,9 +18,9 @@ verified_by:
 skills: [reports/modifying-theme-json, reports/pbir-cli]
 ---
 
-# Report theme cascade, schema 2.159 and pbir theme commands
+# Report theme cascade, schema 2.161 and pbir theme commands
 
-[Learn: report themes](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-themes) explains import and export. The JSON Schema is `reportThemeSchema-2.159.json` in [microsoft/powerbi-desktop-samples](https://github.com/microsoft/powerbi-desktop-samples/tree/main/Report%20Theme%20JSON%20Schema) (latest as of 2026-11-23). Check the directory listing before citing a newer number.
+[Learn: report themes](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-themes) explains import and export. The JSON Schema is `reportThemeSchema-2.161.json` in [microsoft/powerbi-desktop-samples](https://github.com/microsoft/powerbi-desktop-samples/tree/main/Report%20Theme%20JSON%20Schema) (latest as of 2026-12-31). A new version comes with most Desktop releases, so check the directory listing first.
 
 ## Cascade
 
@@ -37,7 +37,7 @@ The last layer wins. `pbir visuals format <visual>` prints the effective value a
 
 - `textClasses` keys: `title label callout header largeTitle dataTitle boldLabel largeLabel largeLightLabel lightLabel semiboldLabel smallLabel smallLightLabel smallDataLabel`. Each class takes only `fontFace`, `fontSize`, `fontWeight` and `color`; `underline`, `bold` and `italic` fail validation (`pbir theme set-fonts --italic` and `--underline` are per-visual only)
 - Named colours: `good neutral bad maximum center minimum null accent tableAccent foreground* background* hyperlink visitedHyperlink shapeStroke disabledText mapPushpin foregroundSelected foregroundButton`; `null`, `disabledText`, `foregroundSelected` and `foregroundButton` have no `pbir theme set-colors` flag
-- `baseTheme` accepts the CYyySUnn names and the `Fluent2-CYyySUnn` names; the list currently ends at `CY26SU10` and `Fluent2-CY26SU10`
+- `baseTheme` accepts the CYyySUnn names and the `Fluent2-CYyySUnn` names; in schema 2.161 the list ends at `CY26SU12` and `Fluent2-CY26SU12`
 - `icons` carries custom icons (`pbir theme icons`)
 - `visualStyles.<type>` also holds named style presets; released pbir 0.9.33 cannot author them reliably (`pbir theme push-visual --preset` writes entries `pbir theme validate` rejects), so report the gap instead of editing the theme
 
@@ -64,4 +64,4 @@ pbir theme colors "R.Report" --normalize --apply
 
 ## Examples
 
-`examples/DataGoblins2021.json` is a complete theme that `pbir theme validate` accepts and that validates clean against schema 2.159. Microsoft's own `Fluent2-CY26SU03` sample is not used as an example: it fails 11 schema checks against 2.159 (for example `{"solid":{"color":"secondaryBackground"}}` fills), so validate any theme you copy.
+`examples/DataGoblins2021.json` is a complete theme that `pbir theme validate` accepts and that validates clean against schema 2.161. Microsoft's own `Fluent2-CY26SU03` sample is not used as an example: it failed 11 schema checks against 2.159 (for example `{"solid":{"color":"secondaryBackground"}}` fills), so validate any theme you copy.

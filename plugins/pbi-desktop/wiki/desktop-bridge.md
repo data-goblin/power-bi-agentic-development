@@ -8,7 +8,7 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
   - url: https://pypi.org/project/pbir-cli/0.9.33/
 tools:
-  pbir: 0.9.32
+  pbir: 0.9.33
 last_updated: 2026-12-31
 last_verified: 2026-12-31
 review_cadence_days: 60
