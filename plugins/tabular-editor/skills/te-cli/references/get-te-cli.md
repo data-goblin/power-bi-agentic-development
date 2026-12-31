@@ -43,4 +43,4 @@ Add `$dir` to the user `Path` if it is not there.
 
 - `te --version` prints the build. `latest` is the newest build at download time
 - The CDN answers GET only; HEAD returns 404. Probe a file with a ranged GET (`curl -r 0-99 -o /dev/null -w "%{http_code}"`)
-- Preview builds stop working after 2026-12-31 (Learn: te-cli-limitations); check the docs for the licence that follows
+- `te` 0.8.2.2 stops working after 2027-02-28; earlier preview builds stop after 2026-12-31. If `te` stops working, install the latest build again (https://docs.tabulareditor.com/en/cli/te-cli-limitations.html)
