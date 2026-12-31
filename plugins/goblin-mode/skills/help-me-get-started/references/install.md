@@ -60,7 +60,7 @@ custom-visuals:
 paginated-reports:
   needs: [az, curl, jq, python3]
   optional: [Power BI Report Builder (Windows GUI), Power BI Report Server (local render)]
-  capacity: publish/render needs Premium / Embedded / Fabric capacity (shared won't render)
+  capacity: export needs Premium / Embedded / Fabric capacity; with Pro or PPU you can view reports on shared
   install: reports-and-visuals.md
 
 fabric-cli:

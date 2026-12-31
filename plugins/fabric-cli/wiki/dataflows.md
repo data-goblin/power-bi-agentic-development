@@ -11,8 +11,8 @@ sources:
   - url: https://microsoft.github.io/fabric-cli/commands/api/
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -23,7 +23,7 @@ Learn: [Gen1 Dataflows (Power BI)](https://learn.microsoft.com/en-us/rest/api/po
 
 ```yaml
 Gen1: Power BI REST, fab api -A powerbi, groups/<ws>/dataflows, definition model.json (CDM), refresh tracked by transactionId
-Gen2: Fabric REST, default fab api audience, workspaces/<ws>/items?type=Dataflow, definition dataflow-content.json plus mashup.pq (base64 parts), refresh tracked by a job instance id
+Gen2: Fabric REST, default fab api audience, workspaces/<ws>/items?type=Dataflow, definition dataflow-content.json, or queryMetadata.json plus mashup.pq (base64 parts), refresh tracked by a job instance id
 ```
 
 Gen2 uses the Fabric item type `Dataflow`, so `fab ls`, `fab get` and `fab export` see it like other items.
@@ -43,9 +43,9 @@ Gen2 uses the Fabric item type `Dataflow`, so `fab ls`, `fab get` and `fab expor
 - Lifecycle is definition, then Publish job, then Refresh job. After `updateDefinition`, a refresh without a completed Publish runs the previous definition.
 - Start jobs with `POST workspaces/<ws>/items/<id>/jobs/instances?jobType=Publish` or `Refresh`. Learn now documents `jobs/<jobType>/instances` and keeps the query form for backward compatibility. Both return `202` with a `Location` and `Retry-After` header; poll the job instance until `Completed` or `Failed`.
 - Gen2 trigger returns the job instance id, so polling is deterministic; Gen1 is not.
-- Service principals are not supported for Gen2 dataflow APIs ([Dataflow Gen2 public APIs, current limitations](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-public-apis); the Create Dataflow reference lists them as supported, so treat the limitations page as the stricter rule).
+- A service principal can refresh a Gen2 dataflow with CI/CD and Git integration: `POST workspaces/<ws>/dataflows/<id>/jobs/execute/instances` ([Learn, updated 2026-12-14](https://learn.microsoft.com/en-us/fabric/data-factory/service-principals)). It needs the tenant setting for service principals and Fabric public APIs, the workspace role member or admin, and the User role on each connection that the dataflow uses. Fast copy is off for these runs. The [REST reference](https://learn.microsoft.com/en-us/rest/api/fabric/dataflow/background-jobs/run-on-demand-execute) still says that service principals are not supported, so run a test refresh first. For other calls, check the identity table of the operation.
 - Notifications are not available through the API; use the Monitoring Hub.
-- `getDefinition` is a POST and returns base64 parts. To read one part: `fab api -X post "workspaces/$WS_ID/items/$ITEM_ID/getDefinition" -q "text.definition.parts[?path=='dataflow-content.json'].payload | [0]"`, then base64-decode the output.
+- `getDefinition` is a POST and returns base64 parts. Learn shows two forms, one with `dataflow-content.json` and one with `queryMetadata.json` and `mashup.pq`, so list the part paths first. To read one part: `fab api -X post "workspaces/$WS_ID/items/$ITEM_ID/getDefinition" -q "text.definition.parts[?path=='dataflow-content.json'].payload | [0]"`, then base64-decode the output.
 - Get Item and List Item Access Details do not return correct information when filtered on the dataflow item type; without a type the API returns the Dataflow Gen2 (CI/CD) item ([current limitations](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-public-apis)).
 
 ## Example: update definition, publish, refresh (Gen2)

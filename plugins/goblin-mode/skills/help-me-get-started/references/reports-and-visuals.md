@@ -8,7 +8,7 @@ Use `uv tool install pbir-cli` and check `pbir --version`. Fetch report schemas 
 
 ### Desktop bridge and local DAX (Windows)
 
-`pbir desktop list / refresh / screenshot` reload and screenshot the live report canvas. These are Windows-only and need Power BI Desktop with the preview feature "Enable external tool access to Power BI Desktop through secure local APIs" enabled, then a restart. On macOS/Linux these fail by design; verify instead by publishing to a sandbox (`pbir publish`) and viewing in a browser (Chrome MCP, or Playwright/devtools CLI).
+`pbir desktop list / refresh / screenshot` reload and screenshot the live report canvas. These are Windows-only and need Power BI Desktop with the setting "Enable external tool access to Power BI Desktop through secure local APIs" (Options > Security > Desktop Bridge), which is on by default. Older Desktop versions list it under Preview features; turn it on there and restart Desktop. On macOS/Linux these fail by design; verify instead by publishing to a sandbox (`pbir publish`) and viewing in a browser (Chrome MCP, or Playwright/devtools CLI).
 
 Local thick-report DAX (`pbir model -q`) needs the .NET Framework ADOMD.NET client. `pbir` finds one automatically from an existing DAX Studio or Power BI Desktop install; if none is found, install DAX Studio (Tabular Editor 3's .NET 8 build cannot be loaded for this):
 
@@ -67,7 +67,7 @@ Use `pbir dax measures add` for a report-level measure. Only install model UDF p
 
 The publishing and rendering scripts need `curl`, `jq`, `python3` and an authenticated Azure CLI. Use `az account show` to confirm the account without printing an access token.
 
-Publishing and rendering need a workspace on Premium, Embedded, or Fabric capacity; shared capacity accepts the upload but will not render, and PPU export-to-file is rate-limited to about one request per five minutes.
+The export script needs a workspace on Premium, Embedded, or Fabric capacity, and PPU export-to-file is rate-limited to about one request per five minutes. On shared capacity you can publish a report, and people with Pro or PPU can view it in the service.
 
 Two optional local tools:
 

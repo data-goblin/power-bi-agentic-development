@@ -32,11 +32,11 @@ macOS with Desktop in Parallels: wiki/parallels-macos.md
 
 ## Model and report loop
 
-Change the model with te or TOM, change visuals with `pbir-cli` (never patch report JSON directly), then `pbir desktop refresh` and `pbir desktop screenshot` to confirm the canvas. The Desktop Bridge needs the Desktop preview feature **Enable external tool access to Power BI Desktop through secure local APIs**.
+Change the model with te or TOM, change visuals with `pbir-cli` (never patch report JSON directly), then `pbir desktop refresh` and `pbir desktop screenshot` to confirm the canvas. The Desktop Bridge needs the Desktop setting **Enable external tool access to Power BI Desktop through secure local APIs** (Options, Security, Desktop Bridge). It is on by default; in older Desktop versions it is a preview feature that you turn on.
 
 ## Gotchas
 
-- TOM packages: `Microsoft.AnalysisServices.retail.amd64` is frozen at 19.84.1; use `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` (19.120.1) for functions, calendars and compatibility level 1702
+- TOM packages: `Microsoft.AnalysisServices.retail.amd64` is frozen at 19.84.1; use `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` (19.120.4) for functions, calendars and compatibility level 1702
 - A table made through TOM needs explicit `DataColumn` objects with `SourceColumn`; a relationship to a table added in the same script needs the column object and one `SaveChanges()`
 - Filter the hidden `RowNumberColumn` out of column lists
 - `VertiPaqSEQueryCacheMatch` accepts only TextData and EventClass columns

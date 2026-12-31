@@ -4,7 +4,7 @@ For `tabular-editor`, `pbi-desktop`, `pbip` (TMDL), and `semantic-models`. Some 
 
 ## te (Tabular Editor CLI, cross-platform, preview)
 
-Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. The preview expires on 2026-12-31. Check the installed build with `te --version`.
+Use the `te-cli` skill’s `references/get-te-cli.md` for installation and platform-specific download checks. `te` 0.8.2.2 stops working after 2027-02-28, and earlier preview builds stop after 2026-12-31. Check the installed build with `te --version`.
 
 For cloud access use `te auth login` and verify with `te auth status`. For unattended runs use `--auth env` with `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_TENANT_ID`. Deployment and refresh require XMLA write access. For a definition upload without XMLA use `fab import`.
 
@@ -28,7 +28,7 @@ Required by the whole `pbi-desktop` plugin (connect to a live local model) and t
 winget install Microsoft.PowerBI
 ```
 
-There is no macOS build; on a Mac it runs inside a Windows VM. For the Desktop Bridge and `pbir desktop` features, enable the preview feature "Enable external tool access to Power BI Desktop through secure local APIs" (File > Options > Preview features), then restart Desktop. DAX UDF / daxlib work upgrades the model compatibility level to 1702+, which is irreversible.
+There is no macOS build; on a Mac it runs inside a Windows VM. The Desktop Bridge and `pbir desktop` need the setting "Enable external tool access to Power BI Desktop through secure local APIs" (File > Options and settings > Options > Security > Desktop Bridge). It is on by default. Older Desktop versions list it under Preview features; turn it on there and restart Desktop. DAX UDF / daxlib work upgrades the model compatibility level to 1702+, which is irreversible.
 
 ## PowerShell + TOM/ADOMD.NET (the connect-pbid stack)
 

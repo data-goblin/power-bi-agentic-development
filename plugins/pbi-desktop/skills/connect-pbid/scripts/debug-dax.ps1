@@ -17,26 +17,17 @@ Add-Type -Path "$basePath\Microsoft.AnalysisServices.Core.dll"
 Add-Type -Path "$basePath\Microsoft.AnalysisServices.Tabular.dll"
 Add-Type -Path "$env:TEMP\tom_nuget\Microsoft.AnalysisServices.AdomdClient.retail.amd64\lib\net45\Microsoft.AnalysisServices.AdomdClient.dll"
 
-# Auto-detect port if not provided
+. "$PSScriptRoot\find-desktop.ps1"
+
 if ($Port -eq 0) {
-    $portFiles = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt" -ErrorAction SilentlyContinue
-    if (-not $portFiles) {
-        $portFiles = Get-ChildItem "C:\Users\*\Microsoft\Power BI Desktop Store App\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt" -ErrorAction SilentlyContinue
-    }
-    if ($portFiles) {
-        $Port = [int](Get-Content $portFiles[0].FullName).Trim()
-    } else {
-        $pids = (Get-Process msmdsrv -ErrorAction SilentlyContinue).Id
-        if ($pids) {
-            $lines = netstat -ano | Select-String "LISTENING" | Where-Object { $pids -contains ($_ -split "\s+")[-1] }
-            $Port = [int](($lines[0] -split "\s+")[2] -replace ".*:")
-        }
-    }
-    if ($Port -eq 0) { Write-Error "Cannot find Analysis Services port."; exit 1 }
+    $first = @(Get-DesktopPorts) | Select-Object -First 1
+    if (-not $first) { Write-Error "No msmdsrv.exe running. Is Power BI Desktop open with a model loaded?"; exit 1 }
+    $Port = $first.Port
 }
 
 $server = New-Object Microsoft.AnalysisServices.Tabular.Server
 $server.Connect("Data Source=localhost:$Port")
+if ($server.Databases.Count -eq 0) { Write-Error "localhost:$Port hosts no model (thin report)."; $server.Disconnect(); exit 1 }
 $db = $server.Databases[0]
 Write-Output "Connected to: $($db.Name) on port $Port"
 

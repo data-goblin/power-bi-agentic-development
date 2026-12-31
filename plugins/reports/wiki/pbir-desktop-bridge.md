@@ -4,12 +4,13 @@ summary: Requirements, commands and failure modes of pbir desktop (refresh and s
 kind: reference
 status: current
 sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
   - url: https://pypi.org/project/pbir-cli/0.9.33/
 tools:
   pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir desktop screenshot --help
@@ -19,11 +20,11 @@ skills: [reports/pbir-cli]
 
 # pbir Desktop bridge
 
-Not on Learn: `pbir desktop` drives a running Power BI Desktop through its local API. Windows only; on macOS and Linux every `pbir desktop` command fails.
+`pbir desktop` drives a running Power BI Desktop through the [Desktop Bridge](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview). Windows only; on macOS and Linux every `pbir desktop` command fails.
 
 ## Requirements
 
-- The Desktop preview feature "Enable external tool access to Power BI Desktop through secure local APIs" (the name `pbir desktop --help` prints), then restart Desktop
+- The Desktop setting "Enable external tool access to Power BI Desktop through secure local APIs". It is on by default, under Options, Security, Desktop Bridge. Older Desktop versions list it under Preview features, as `pbir desktop --help` still says; turn it on there and restart Desktop
 - The report open as PBIP or PBIR; Desktop in Report view for screenshots
 
 ## Commands

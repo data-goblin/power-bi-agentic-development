@@ -39,5 +39,6 @@ if printf '%s' "$OUT" | grep -qE 'Exception|DAX[0-9]{4}|^Error'; then
 $(printf '%s' "$OUT" | grep -v '^Validating' | head -20)"
     exit 0
 fi
-note_once tefail "pbip hooks: te validate exited $RC without a TMDL error, so this edit was not validated."
+REASON=$(printf '%s' "$OUT" | grep -v '^Validating' | grep -m1 '[^[:space:]]')
+note_once tefail "pbip hooks: te validate exited $RC without a TMDL error, so this edit was not validated${REASON:+: $REASON}"
 exit 0

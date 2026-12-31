@@ -65,7 +65,7 @@ te config set mutationOutput stat    # one line per changed object instead of a 
 
 The shape that works for Power BI / Fabric semantic models: **two pipelines, one artifact**. A PR-validation pipeline that never touches a workspace (validate + BPA gate on the TMDL in the repo), and a deployment pipeline that promotes the same TMDL artifact through workspaces (dev → test → prod), running the regression test suite against each workspace after deploy. Keep the model source (TMDL folder) and the test suite (`.te-tests/`) in the same repo so a PR that changes a measure also shows the test change.
 
-**Preview caveat**: during the limited public preview the binary stops functioning after **2026-12-31**, and commands, flags, output shapes and exit codes may change between preview builds. No license is required during preview. Evaluate in non-production pipelines and plan to refresh the vendored binary (and re-check flags) on each preview build.
+**Preview caveat**: during the limited public preview the binary stops functioning after **2027-02-28**, and commands, flags, output shapes and exit codes may change between preview builds. No license is required during preview. Evaluate in non-production pipelines and plan to refresh the vendored binary (and re-check flags) on each preview build.
 
 ### One-time service setup (Fabric / Power BI)
 

@@ -12,8 +12,8 @@ sources:
   - url: https://github.com/microsoft/fabric-cli
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -58,7 +58,7 @@ Existing models are not converted; republish or update each one. Switching back 
 
 ## Spark settings
 
-- Observed default on a Trial workspace: runtime `1.3`, default pool `Starter Pool` of type `Workspace` with a zero GUID id. Runtime 2.0 (Spark 4.1) is the GA default for new work; 1.3 is end-of-support-announced and 1.2 is retired, so never set `1.2`.
+- New workspaces use runtime `2.0` by default; an older Trial workspace still had `1.3`, with default pool `Starter Pool` of type `Workspace` with a zero GUID id. Runtime 2.0 is Spark 4.1; 1.3 is end-of-support-announced and 1.2 is retired, so never set `1.2`.
 - Set them with `fab set "ws.Workspace" -q sparkSettings.environment.runtimeVersion -i 2.0` and `fab set "ws.Workspace" -q sparkSettings.pool.defaultPool -i '{"name": "Starter Pool", "type": "Workspace"}'`. A custom pool adds its `id`. Both commands are in the [fab workspace examples](https://microsoft.github.io/fabric-cli/examples/workspace_examples/).
 
 ## Git sync check before deploying

@@ -1,15 +1,16 @@
 ---
 title: Desktop Bridge for reload and screenshot of the open report
-summary: The local JSON-RPC pipe of Power BI Desktop, the preview setting that enables it, and the pbir commands that wrap it.
+summary: The local JSON-RPC pipe of Power BI Desktop, the setting that controls it, and the pbir commands that wrap it.
 kind: reference
 status: current
 sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
   - url: https://pypi.org/project/pbir-cli/0.9.33/
 tools:
   pbir: 0.9.32
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 verified_by:
   - pbir desktop refresh --help
@@ -19,7 +20,9 @@ skills: [pbi-desktop/connect-pbid]
 
 # Desktop Bridge
 
-Windows only, preview. Enable the Desktop preview feature named **Enable external tool access to Power BI Desktop through secure local APIs** (File, Options and settings, Options, Preview features), then restart Desktop. Without it no pipe exists. Use that exact label: earlier notes called it "developer mode" and "report bridge".
+Windows only. The Desktop setting **Enable external tool access to Power BI Desktop through secure local APIs** controls the bridge. It is on by default, under File, Options and settings, Options, Security, Desktop Bridge ([Learn](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview)). Older Desktop versions list it under Preview features; turn it on there and restart Desktop. When the setting is off, no pipe exists. Use that exact label: earlier notes called it "developer mode" and "report bridge".
+
+On a managed device, an administrator can turn the bridge on (`1`) or off (`0`) for all users with the registry value `DesktopNamedPipeBridge` under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Power BI Desktop`. Check it when the setting is on and there is still no pipe.
 
 ## Use pbir, not the raw pipe
 
@@ -41,14 +44,14 @@ pbir desktop screenshot "Report.Report" --all
 ```yaml
 pipe: \\.\pipe\pbi-desktop-bridge-<PID>   # one per PBIDesktop.exe; list with [System.IO.Directory]::GetFiles("\\.\pipe\")
 protocol: JSON-RPC 2.0, LSP Content-Length framing, no handshake
-methods (as implemented in the pbir 0.9.33 Desktop bridge client; the bridge is a Desktop preview feature, so the set can change):
+methods (as implemented in the pbir 0.9.33 Desktop bridge client; `bridge.manifest` returns the methods of the running Desktop):
   bridge.manifest: capability manifest, call first
   application.state.get/v1: { currentFilePath, hasUnsavedChanges }
   file.reload/v1: { reloadModelDefinition: bool } -> { success }
   report.snapshot.capture/v1: { pageId, scale 1..3 } -> base64 PNG in payload
 ```
 
-`pageId` is the PBIR page folder id, not the display name. Read header bytes one at a time up to the blank line, then exactly `Content-Length` body bytes; a buffering reader swallows the next frame. `application.state.get/v1` returns the open file, which is more reliable than Desktop's recent-file history for locating the PBIP.
+The bridge runs one operation at a time: a request sent during another one returns an error, so wait and send it again. `pageId` is the PBIR page folder id, not the display name. Read header bytes one at a time up to the blank line, then exactly `Content-Length` body bytes; a buffering reader swallows the next frame. `application.state.get/v1` returns the open file, which is more reliable than Desktop's recent-file history for locating the PBIP.
 
 ## Model and report loop
 

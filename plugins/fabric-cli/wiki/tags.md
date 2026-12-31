@@ -11,8 +11,8 @@ sources:
   - url: https://microsoft.github.io/fabric-cli/commands/api/
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -48,7 +48,7 @@ apply or unapply on a workspace: POST workspaces/<ws>/applyTags and unapplyTags
 - Create body: `{"createTagsRequest": [{"displayName": "Finance FY26"}]}`; add `"scope": {"type": "Domain", "domainId": "<id>"}` for domain tags. Response is `201` with a `tags` array carrying each new id.
 - Apply and unapply take `{"tags": ["<tagId>"]}` and return `200` with an empty body; apply is additive, unapply removes only the listed ids.
 - Deleting a tag removes it from every item and workspace at once; there is no dry run.
-- Applying tags to an item needs contributor or higher; to a workspace needs workspace admin.
+- Applying tags to an item needs Write permission on the item or the contributor role; to a workspace needs workspace admin.
 - Item payloads carry a `tags` array (`id`, `displayName`), so a list of items can be filtered by tag without the Scanner API.
 - Service principals need the tenant settings for read-only admin APIs (list) or admin API updates (create, rename, delete), plus membership in an allowed security group.
 
