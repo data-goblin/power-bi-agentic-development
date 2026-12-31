@@ -4,8 +4,7 @@
 Deneb specs (*.vl.json for Vega-Lite, *.vega.json for Vega):
   error    invalid JSON; __identity__ or __key__ (removed in Deneb 1.9)
   warning  root $schema, usermeta, pbiContainer* signals (deprecated in 2.0),
-           data that does not read the "dataset", data.url or data.values,
-           single quotes (pbir 0.9.33 does not double them when it writes the spec)
+           data that does not read the "dataset", data.url or data.values
 
 DAX files that contain a data:image/svg+xml measure (*.dax):
   error    prefix without ;utf8, ; %23 colours; <script or on*= attributes
@@ -89,10 +88,6 @@ def lint_deneb(path: Path, text: str) -> tuple[list[str], list[str]]:
     if isinstance(data, dict) and ("url" in data or "values" in data):
         warnings.append(
             "data.url or data.values embeds data; AppSource Deneb cannot fetch URLs and the bound fields are ignored"
-        )
-    if any("'" in s for s in flat):
-        warnings.append(
-            'single quote in a string: pbir 0.9.33 visuals deneb does not double it when writing the PBIR literal; use datum["Field"] and double-quoted literals'
         )
     return errors, warnings
 

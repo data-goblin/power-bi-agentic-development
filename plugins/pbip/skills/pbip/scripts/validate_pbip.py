@@ -569,7 +569,7 @@ def run_pbir_validate(report_dir: Path, result: Result) -> None:
         return
     try:
         proc = subprocess.run(
-            ["pbir", "validate", str(report_dir), "--quiet"],
+            ["pbir", "--quiet", "validate", str(report_dir)],
             capture_output=True, text=True, timeout=60,
         )
     except subprocess.TimeoutExpired:
@@ -581,12 +581,13 @@ def run_pbir_validate(report_dir: Path, result: Result) -> None:
         return
     result.pbir_cli_output = (proc.stdout or "") + (proc.stderr or "")
     result.pbir_cli_exit = proc.returncode
-    if proc.returncode not in (0, 1):
+    if proc.returncode == 1:
         result.add(ERROR, "pbir_cli_reported_errors",
                    "pbir validate reported errors (see output below)", report_dir)
-    elif proc.returncode == 1:
-        result.add(WARN, "pbir_cli_reported_warnings",
-                   "pbir validate reported warnings (see output below)", report_dir)
+    elif proc.returncode != 0:
+        result.add(WARN, "pbir_cli_error",
+                   f"pbir validate did not run (exit {proc.returncode}; see output below)",
+                   report_dir)
 
 #endregion
 

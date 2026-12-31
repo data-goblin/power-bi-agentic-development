@@ -106,7 +106,7 @@ Most cloud tools authenticate independently even when they share an identity, so
 ```
 pbir auth login         Fabric access for thin reports and workspace operations
 fab auth login          Fabric CLI; check with `fab auth status`. Works on Pro, PPU, or Fabric
-az login                Azure CLI; underpins tokens for DuckDB, sqlcmd, Livy, pbir usage, lineage
+az login                Azure CLI; underpins tokens for DuckDB, sqlcmd, Livy, lineage
 te auth login           Tabular Editor CLI; browser login cached. CI uses --auth env + SPN vars
 FABRIC_PBI_TOKEN        env var for the fabric-sql MCP; export a bearer token before launching
                         the agent (OAuth over /mcp does not work). Expires ~1h; re-export + restart

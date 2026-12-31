@@ -7,9 +7,9 @@ sources:
   - url: https://github.com/microsoft/json-schemas/blob/main/fabric/item/report/definition/filterConfiguration/1.3.0/schema.json
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
+last_verified: 2026-12-22
 review_cadence_days: 60
 verified_by:
   - pbir add filter --help

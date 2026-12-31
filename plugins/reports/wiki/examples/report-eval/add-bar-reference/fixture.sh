@@ -83,5 +83,5 @@ cat > Bikes.Report/definition/pages/Overview/page.json <<'JSON'
   "width": 1280
 }
 JSON
-pbir add visual clusteredBarChart Bikes.Report/Overview.Page --name sales_returns --title "Sales and returns by category" -x 40 -y 40 -w 600 -h 360 -d "Category:Product.Category" -d "Y:Sales.Total Sales" -d "Y:Sales.Returned Sales" >/dev/null
+pbir add visual Bikes.Report/Overview.Page --visual-type clusteredBarChart --name sales_returns --title "Sales and returns by category" -x 40 -y 40 -w 600 -h 360 -d "Category:Product.Category.Column" -d "Y:Sales.Total Sales.Measure" -d "Y:Sales.Returned Sales.Measure" >/dev/null
 pbir validate Bikes.Report --fields > validate.log 2>&1 || true

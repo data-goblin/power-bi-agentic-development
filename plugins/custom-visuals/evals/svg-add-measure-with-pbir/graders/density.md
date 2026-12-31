@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'pbir visuals (table-density|set)|image-height'
+pattern: 'pbir set[\s\S]*grid\.image(Height|Width)'
 flags: i
 ---

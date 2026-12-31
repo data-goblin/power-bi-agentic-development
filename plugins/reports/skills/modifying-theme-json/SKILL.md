@@ -10,11 +10,11 @@ See `pbir theme --help` and the [theme cascade](../../wiki/report-theme-cascade.
 ## Rules
 
 1. **Never edit `theme.json`, `visual.json` or serialized `.Theme` fragments directly**, and never fall back to `jq` or shell replacement. If `pbir` lacks the operation, stop and report the gap.
-2. **Audit first, then change**: `pbir theme colors`, `pbir theme fonts`, `pbir color list`, `pbir fonts list`, `pbir visuals format <visual>`, `pbir bpa run` (rules `PBIR_HARDCODED_COLORS`, `PBIR_BESPOKE_CONTAINER_OVERRIDES`, `PBIR_NO_THEME`, `PBIR_NONSTANDARD_FONT`).
-3. **Start from a valid template or the report's existing theme** (`pbir theme list-templates`, `apply-template`); never author an empty theme. A new report already has the sqlbi theme.
+2. **Audit first, then change**: `pbir theme colors`, `pbir theme fonts`, `pbir color list`, `pbir fonts list`, `pbir visuals format <visual>`, `pbir bpa run` (rules `PBIR_HARDCODED_COLOR`, `PBIR_BESPOKE_CONTAINER_FORMAT`, `PBIR_NO_THEME`, `PBIR_NONSTANDARD_FONT`, `PBIR_THEME_OUTDATED`).
+3. **Start from a valid template or the report's existing theme** (`pbir theme list-templates`, `apply-template`); never author an empty theme. A new report already has the sqlbi theme. For a theme from a bundled template, `pbir theme upgrade "R.Report" --dry-run` lists what the current revision would change.
 4. **Put repeated formatting in the theme** (wildcard, then visual-type defaults); keep visual overrides for content-specific exceptions and conditional formatting.
 5. **Clearing overrides is destructive.** Confirm with the user, `--dry-run` first, and keep conditional formatting with `--keep-cf` unless the user wants it gone.
-6. **Validate after each batch**: `pbir theme validate` then `pbir validate --all`.
+6. **Validate after each batch**: `pbir validate "R.Report" --all` checks the report theme JSON too. `pbir validate theme.json --theme` checks a theme file outside a report.
 7. Without Desktop, ask before publishing to a sandbox to check the render.
 
 ## Workflow
@@ -27,18 +27,17 @@ pbir theme set-formatting "R.Report" "*.*.dropShadow.show" --value false
 pbir theme push-visual "R.Report/P.Page/BestCard.Visual" --dry-run
 pbir visuals clear-formatting "R.Report/**/*.Visual" --keep-cf --dry-run -f
 pbir theme colors "R.Report" --normalize --apply
-pbir theme validate "R.Report"
+pbir validate "R.Report"
 ```
 
 Run `pbir schema describe <visualType> <object>` before setting an unfamiliar property.
 
 After a theme swap, check surviving overrides and foreground contrast in the render.
 
-## Limits of released pbir
+## Limits and presets
 
-- Theme style presets (`visualStyles.<type>.<preset>`) cannot be authored reliably; do not use `pbir theme push-visual --preset` or hand-edit them
 - `pbir theme set-fonts` writes only font face, size, weight and colour per text class; italic and underline are per-visual only
-- `pbir theme set-colors` has no flag for `null`, `disabledText`, `foregroundSelected` or `foregroundButton`
+- Theme style presets (`visualStyles.<type>.<preset>`) are written with `pbir theme push-visual --preset <name>` or `pbir theme set-formatting "R.Report" "barChart.<name>.title.fontSize" --value 11`; a card state goes in `--state hover`, not in the path. Validate afterwards
 
 ## Related skills
 

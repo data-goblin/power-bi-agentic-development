@@ -7,8 +7,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-modern-usage-metrics
   - url: https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events
 tools:
-  pbir: 0.9.33
-last_updated: 2026-11-23
+  pbir: 1.0.0
+last_updated: 2026-12-22
 last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
