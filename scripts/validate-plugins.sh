@@ -39,6 +39,13 @@ done
 # #endregion
 
 
+echo "=== Codex hooks ==="
+if ! python3 scripts/check_codex_hooks.py; then
+  exit_code=1
+fi
+echo ""
+
+
 if [ $exit_code -eq 0 ]; then
   echo "All plugins passed validation."
 else

@@ -44,6 +44,8 @@ jobs:
           enable-cache: false
       - name: Check skills, wiki pages and cited commands
         run: uv run scripts/check.py
+      - name: Check that Codex can load the plugin hooks
+        run: uv run scripts/check_codex_hooks.py
 
   validate:
     runs-on: ubuntu-latest
