@@ -5,9 +5,9 @@ Tenant-wide reads and governance calls through `fab api`. Needs the Fabric Admin
 ## Learn
 
 ```yaml
-admin REST (Fabric): https://learn.microsoft.com/en-us/rest/api/fabric/admin
+admin REST (Fabric): https://learn.microsoft.com/en-us/rest/api/fabric/admin/items
 admin REST (Power BI): https://learn.microsoft.com/en-us/rest/api/power-bi/admin
-metadata scanner: https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-metadata-scanning
+metadata scanner: https://learn.microsoft.com/en-us/fabric/governance/metadata-scanning-overview
 activity events: https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events
 ```
 
@@ -49,8 +49,8 @@ property type: Boolean | Integer | FreeText | Url | MailEnabledSecurityGroup; va
 - `enabled: false` does not preserve earlier `properties`; resend them
 - Security-group scoping needs `canSpecifySecurityGroups: true` and the group's Entra object id (`graphId`)
 - Updating a parent setting does not rewrite existing capacity, domain or workspace overrides
-- Item recovery is `ConfigureArtifactRetentionPeriod` (property `ArtifactRetentionPeriod`, 7 to 90 days, off by default); it decides whether `fab rm` is recoverable (see [commands.md](./commands.md))
-- Workspace retention is `ConfigureFolderRetentionPeriod` (property `FolderRetentionPeriod`); default 7 days, configurable from 7 to 90 ([workspace retention](https://learn.microsoft.com/en-us/fabric/admin/workspace-retention))
+- Item recovery is `ConfigureArtifactRetentionPeriod` (property `ArtifactRetentionPeriod`, 3 to 90 days). Since December 2026 it is on by default with 3 days for tenants that never set it; a tenant that turned it off keeps it off. It decides whether `fab rm` is recoverable for the supported item types (see [commands.md](./commands.md))
+- Workspace retention is `ConfigureFolderRetentionPeriod` (property `FolderRetentionPeriod`); default 7 days, configurable from 7 to 90 ([workspace retention](https://learn.microsoft.com/en-us/fabric/admin/workspace-retention)). A change also applies to workspaces that are already deleted, so a shorter period can delete them permanently at once
 - Personal workspaces keep a fixed 30 days
 
 ### Delegated overrides
@@ -99,7 +99,7 @@ encryption keys: admin/tenantKeys
 ```
 
 - Refreshable fields worth tracking: `lastRefresh.status`, `lastRefresh.endTime`, `averageDuration`, `refreshFailures`, `refreshesPerDay`
-- Restore a deleted workspace: list with `admin/workspaces?%24filter=state eq 'Deleted'` (Fabric audience), then POST `admin/groups/<id>/restore` with `{"emailAddress": ..., "name": ...}` under `-A powerbi`
+- Restore a deleted workspace: list with `admin/workspaces?%24filter=state eq 'Deleted'` (Fabric audience), then POST `admin/groups/<id>/restore` with `{"emailAddress": ..., "name": ...}` under `-A powerbi`. The Fabric route `admin/workspaces/<id>/restore` is in preview
 - Capacity pause, resume and assign have native commands: `fab stop .capacities/<name>`, `fab start .capacities/<name>`, `fab assign .capacities/<name> -W ws.Workspace`
 
 ## Metadata scanner
@@ -133,10 +133,10 @@ fab api -A powerbi admin/workspaces/scanResult/$SCAN > scan-result.json
 fab api -A powerbi admin/activityevents -P "startDateTime='2026-04-13T00:00:00Z',endDateTime='2026-04-13T23:59:59Z'"
 ```
 
-- One call covers at most one UTC day, history is 30 days, and both datetimes are quoted inside the value
+- One call covers at most one UTC day, history is 28 days, the limit is 200 requests per hour, and both datetimes are quoted inside the value
 - Follow `text.continuationToken` with `admin/activityevents?continuationToken='<token>'` until it is empty
 - Filter with `$filter=Activity eq 'DeleteDataset'`; common values: ViewReport, CreateDataset, DeleteDataset, ExportReport, ShareReport, UpdateWorkspaceAccess, UpdatedAdminFeatureSwitch
 
 ## Permissions
 
-`fab acl` covers workspaces, connections and gateways only, not items. For who can reach an item tenant-wide, use `admin/users/<userGraphId>/artifactAccess` above, or the item-permission REST APIs described in [permissions.md](./permissions.md).
+`fab acl set` covers workspaces, connections and gateways only; `fab acl ls` can read most items as a Fabric Administrator. For who can reach an item tenant-wide, use `admin/users/<userGraphId>/artifactAccess` above, or the item-permission REST APIs described in [permissions.md](./permissions.md).

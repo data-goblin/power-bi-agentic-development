@@ -24,7 +24,7 @@ Show the user a list of `workspace -> target (SKU, region, state)` and stop on a
 
 - the target is not found, is paused (`Inactive`) or is an F SKU that is already throttled (see the `fabric-cli` skill, capacity cost)
 - a workspace region differs from the target region: Learn says a workspace holding Fabric items cannot move across regions without deleting them
-- the trial has expired or expires soon: after expiry, non-Power BI Fabric items are kept for 7 days only (https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial)
+- the trial has expired or expires soon: after expiry, non-Power BI Fabric items become inactive and you have 14 days to assign the workspace to an F or P capacity (https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial)
 
 Moving workspaces adds their background jobs and schedules to the target's CU budget; estimate that before approval.
 

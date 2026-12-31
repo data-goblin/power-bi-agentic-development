@@ -50,7 +50,7 @@ See [permissions.md](./permissions.md) for what `fab acl` covers and the role na
 The relevant tenant settings live under `admin/tenantsettings` and are usually scoped to a security group rather than open to every SP in the tenant:
 
 ```bash
-fab api "admin/tenantsettings" -q "tenantSettings[?contains(settingName,'ServicePrincipal')]"
+fab api "admin/tenantsettings" -q "text.tenantSettings[?contains(settingName,'ServicePrincipal')]"
 ```
 
 Look specifically for `ServicePrincipalAccessPermissionAPIs` ("Service principals can call Fabric public APIs"). If `enabled: true` but `enabledSecurityGroups` lists a group, the SP must be a member of that group:

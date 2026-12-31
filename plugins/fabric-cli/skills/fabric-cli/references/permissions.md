@@ -8,7 +8,7 @@ What `fab` can set, what needs REST, and the access rules that surprise people. 
 workspace roles: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
 content sharing and distribution: https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-content-distribution-sharing
 semantic model permissions: https://learn.microsoft.com/en-us/fabric/security/permission-model
-OneLake data access roles: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+OneLake data access roles: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security
 Entra B2B guests: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b
 pipeline permissions: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process
 capacity and licenses: https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-capacity
@@ -16,7 +16,7 @@ capacity and licenses: https://learn.microsoft.com/en-us/power-bi/developer/embe
 
 ## What `fab acl` covers
 
-`fab acl` works on three scopes only: workspace, connection and gateway. There is no item-level ACL: `fab acl ls` on a semantic model, report or lakehouse returns `[UnsupportedCommand]`.
+`fab acl set` and `fab acl rm` work on three scopes only: workspace, connection and gateway. `fab acl ls` and `fab acl get` also read items (Report, Lakehouse, Notebook, Warehouse and more; `fab desc .<Type>` lists the commands) and OneLake paths. Reading an item needs the tenant-level Fabric Administrator role. A semantic model returns `[UnsupportedCommand]`.
 
 ```yaml
 workspace roles: Admin | Member | Contributor | Viewer
@@ -40,7 +40,7 @@ fab acl rm "ws.Workspace" -I user@contoso.com -f
 
 ## Item permissions need REST
 
-Reading, sharing or restricting a single item (Read, Reshare, Build, Write on a report, model or lakehouse) is not in `fab acl`; use the REST APIs through `fab api`.
+Sharing or restricting a single item (Read, Reshare, Build, Write on a report, model or lakehouse) is not in `fab acl`; use the REST APIs through `fab api`.
 
 ```bash
 fab api -A powerbi "groups/$WS/datasets/$MODEL/users"

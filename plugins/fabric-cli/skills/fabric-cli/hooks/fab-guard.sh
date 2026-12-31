@@ -24,8 +24,8 @@ fi
 if printf '%s' "$cmd" | grep -Eq 'fab[[:space:]]+desc[[:space:]]+all\b'; then
   emit deny "fab desc all does not exist; run fab desc .x to print the valid item types"
 fi
-if printf '%s' "$cmd" | grep -Eq 'fab[[:space:]]+acl[[:space:]]+(ls|get|set|rm)[^|;&]*\.(SemanticModel|Report|Lakehouse|Notebook|Warehouse|Dataflow|DataPipeline)\b'; then
-  emit deny "fab acl works on workspaces, connections and gateways only; item permissions need the REST API (see references/permissions.md)"
+if printf '%s' "$cmd" | grep -Eq 'fab[[:space:]]+acl[[:space:]]+(set|rm)[^|;&]*\.(SemanticModel|Report|Lakehouse|Notebook|Warehouse|Dataflow|DataPipeline)\b|fab[[:space:]]+acl[[:space:]]+(ls|get)[^|;&]*\.SemanticModel\b'; then
+  emit deny "fab acl set and rm work on workspaces, connections and gateways only, and fab acl does not support semantic models; use the REST API (see references/permissions.md)"
 fi
 if printf '%s' "$cmd" | grep -Eq 'fab[[:space:]]+rm[^|;&]*--hard'; then
   emit ask "fab rm --hard permanently deletes the item and cannot be recovered"

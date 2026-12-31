@@ -55,11 +55,11 @@ fab set "ws.Workspace/Report.Report" -q semanticModelId -i "<model-id>"
 
 ## Delete
 
-`fab rm "ws.Workspace/Report.Report" -f` is permanent unless the tenant has item recovery on (see [commands.md](./commands.md)).
+`fab rm "ws.Workspace/Report.Report" -f` is permanent: Learn does not list reports among the types that item recovery supports (see [commands.md](./commands.md)). Export the definition first.
 
 ## Permissions
 
-`fab acl` does not work on reports (workspace, connection and gateway only; `fab acl ls` on a report returns `[UnsupportedCommand]`). Workspace roles: `fab acl ls "ws.Workspace"`. The [Power BI Reports REST reference](https://learn.microsoft.com/en-us/rest/api/power-bi/reports) has no report-user operations, so no REST call manages per-report users; see [permissions.md](./permissions.md).
+`fab acl ls` and `get` read the permissions of a report when you are a Fabric Administrator; `fab acl set` does not work on reports. Workspace roles: `fab acl ls "ws.Workspace"`. The [Power BI Reports REST reference](https://learn.microsoft.com/en-us/rest/api/power-bi/reports) has no report-user operations, so no REST call manages per-report users; see [permissions.md](./permissions.md).
 
 ## Troubleshooting
 

@@ -126,7 +126,7 @@ sensitivity labels: first deploy only, or when the source has a protected label 
 ```
 
 - Direct Lake models do not rebind to the target lakehouse on their own; use a data source rule or rebind after deploying
-- Items pair on type plus name (plus folder path on duplicates); moving folders breaks pairing
+- Items pair on type plus name (plus folder path on duplicates); moving an item to another folder shows it as Different, and the next deployment moves its paired item too
 - First deploy transfers semantic model ownership to the deployer; dataflows must be deployed by their owner
 - Real-time connectivity models, DirectQuery or composite models using auto date/time or variation tables, and circular dependencies refuse to deploy; PBIR reports are listed as unsupported on Learn (deploys worked via the Fabric API in March 2026; validate per tenant); empty folders are not deployed
 - After promoting, refresh: `fab api -A powerbi -X post "groups/$WS/datasets/$MODEL/refreshes" -i '{"type":"Full"}'`
