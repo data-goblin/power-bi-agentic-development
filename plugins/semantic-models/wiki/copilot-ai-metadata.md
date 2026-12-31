@@ -10,8 +10,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-evaluate-data
 tools:
   te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 skills: [semantic-models/semantic-model]
 ---
@@ -21,7 +21,7 @@ skills: [semantic-models/semantic-model]
 Learn (preview, updated 2026-11): Prep data for AI has an AI data schema, verified answers and AI instructions, plus object descriptions. All are saved on the semantic model, never the report. Authoring works in Desktop and the service; Desktop supports Import, DirectQuery and local composite models only. Q&A must be enabled on the model. AI instructions and the AI data schema save to the model's LSDL (linguistic schema).
 
 ```yaml
-descriptions: object property; Learn gives no length limit that Copilot applies
+descriptions: object property; Copilot uses only the first 200 characters ([Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-evaluate-data))
 ai data schema: selects the fields Copilot prioritises; fields hidden in the model start excluded from a new schema, but creating report pages, data search and DAX queries ignore the schema and use the whole model
 verified answers: trigger phrases mapped to a pinned visual
 ai instructions: free text, steering rather than binding; limited to 10,000 characters

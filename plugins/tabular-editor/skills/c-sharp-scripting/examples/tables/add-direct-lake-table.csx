@@ -10,6 +10,12 @@ var entityName = "FactSales";  // Table name in the lakehouse
 var workspaceId = "YOUR-WORKSPACE-ID";  // Replace with actual workspace GUID
 var resourceId = "YOUR-LAKEHOUSE-ID";   // Replace with actual lakehouse/warehouse GUID
 
+if (Model.Database.CompatibilityLevel < 1604)
+{
+    Error("Direct Lake on OneLake needs compatibility level 1604 or higher. Current level: " + Model.Database.CompatibilityLevel);
+    return;
+}
+
 // Create or get the shared expression for Direct Lake connection
 var sharedExpressionName = "DatabaseQuery";
 var sharedExpression = Model.Expressions.Contains(sharedExpressionName)
@@ -21,7 +27,8 @@ sharedExpression.Kind = ExpressionKind.M;
 sharedExpression.Expression = string.Format(@"
 let
     database = AzureStorage.DataLake(
-        ""https://onelake.dfs.fabric.microsoft.com/{0}/{1}.Lakehouse/Tables""
+        ""https://onelake.dfs.fabric.microsoft.com/{0}/{1}"",
+        [HierarchicalNavigation = true]
     )
 in
     database

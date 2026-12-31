@@ -37,7 +37,7 @@ deployment pipelines:
 gateways: neither flavor works through a gateway
 ```
 
-Which flavor a table is: a SQL endpoint URL in the shared expression means SQL; an `abfss` OneLake path means OneLake.
+Which flavor a table is: a SQL endpoint URL in the shared expression means SQL; `AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/...")` means OneLake.
 
 ## Commands
 

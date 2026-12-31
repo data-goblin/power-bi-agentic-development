@@ -46,7 +46,7 @@ When two skills trigger on the same intent, or a skill has gone stale or pins an
 
 ## Own and measure skills: skill-creator, `claude plugin eval`, `/skill-doctor`
 
-When the setup is mostly untouched vendor and community skills. `skill-creator` lets the person write, tune, and eval their own skills instead of renting someone else's defaults. Two built-in measurements come first and need no install: `/skill-doctor` reports the context cost and invocation frequency of every skill (Claude Code 2.1.252 or newer), which settles the skills-and-ownership and usage themes with data; `claude plugin eval <plugin-dir>` runs a plugin's eval cases with and without the plugin and reports the difference, so a skill that scores the same without it is dead weight. A per-user skill can be silenced with `skillOverrides`. Pair this with the knowledge-system fixes; a person who authors their own skills is building a compounding asset.
+When the setup is mostly untouched vendor and community skills. `skill-creator` lets the person write, tune, and eval their own skills instead of renting someone else's defaults. Two built-in measurements come first and need no install: `/skill-doctor` reports the context cost and invocation frequency of every skill (Claude Code 2.1.261 or newer), which settles the skills-and-ownership and usage themes with data; `claude plugin eval <plugin-dir>` (2.1.269 or newer) runs a plugin's eval cases with and without the plugin and reports the difference, so a skill that scores the same without it is dead weight. A per-user skill can be silenced with `skillOverrides`. Pair this with the knowledge-system fixes; a person who authors their own skills is building a compounding asset.
 
 ## Version and share the skills dir
 

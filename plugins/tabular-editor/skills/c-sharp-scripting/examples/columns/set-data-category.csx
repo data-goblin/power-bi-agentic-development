@@ -17,7 +17,7 @@
 var tableName = "Locations";
 
 // Map: Column Name → Data Category
-// See full list: https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.datacategory
+// See full list: https://learn.microsoft.com/en-us/dotnet/api/microsoft.analysisservices.tabular.column.datacategory
 var dataCategoryMappings = new Dictionary<string, string>
 {
     // Geographic categories
