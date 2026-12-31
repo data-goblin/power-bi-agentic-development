@@ -81,3 +81,5 @@ One line per check: `YYYY-MM-DD <page> <what was checked against what>`.
 2026-11-23 plugins/fabric-cli/wiki/paginated-reports.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
 2026-11-23 plugins/fabric-cli/wiki/scorecards.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
 2026-11-23 plugins/etl/wiki/livy-api.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
+2026-12-31 plugins/pbi-desktop/wiki/desktop-bridge.md setting location, default, registry policy and one-operation limit checked on the Learn bridge overview
+2026-12-31 plugins/reports/wiki/pbir-desktop-bridge.md setting location and default checked on the Learn bridge overview

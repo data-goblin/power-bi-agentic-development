@@ -32,7 +32,7 @@ macOS with Desktop in Parallels: wiki/parallels-macos.md
 
 ## Model and report loop
 
-Change the model with te or TOM, change visuals with `pbir-cli` (never patch report JSON directly), then `pbir desktop refresh` and `pbir desktop screenshot` to confirm the canvas. The Desktop Bridge needs the Desktop preview feature **Enable external tool access to Power BI Desktop through secure local APIs**.
+Change the model with te or TOM, change visuals with `pbir-cli` (never patch report JSON directly), then `pbir desktop refresh` and `pbir desktop screenshot` to confirm the canvas. The Desktop Bridge needs the Desktop setting **Enable external tool access to Power BI Desktop through secure local APIs** (Options, Security, Desktop Bridge). It is on by default; in older Desktop versions it is a preview feature that you turn on.
 
 ## Gotchas
 
