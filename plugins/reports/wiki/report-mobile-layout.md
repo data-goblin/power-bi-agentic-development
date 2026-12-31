@@ -4,11 +4,11 @@ summary: How the portrait layout is stored per visual, how to set it with pbir, 
 kind: gotcha
 status: current
 sources:
-  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-about
 tools:
   pbir: 0.9.33
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir visuals mobile --help
@@ -17,7 +17,7 @@ skills: [reports/pbi-report-design]
 
 # Phone layout
 
-[Learn: mobile-optimized reports](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report). A mobile-optimized view shows only in the Power BI mobile apps for iOS and Android; a web browser always shows the standard view, so a browser or Playwright screenshot cannot verify the portrait layout.
+[Learn: mobile-optimized reports](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-about). A mobile-optimized view shows only in the Power BI mobile apps for iOS and Android; a web browser always shows the standard view, so a browser or Playwright screenshot cannot verify the portrait layout.
 
 ## Storage
 

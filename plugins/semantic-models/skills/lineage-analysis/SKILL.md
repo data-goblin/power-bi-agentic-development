@@ -13,7 +13,7 @@ fab api -A powerbi "groups" -q "text.value[].id"
 fab api -A powerbi "groups/<workspaceId>/reports" -q "text.value[?datasetId=='$MODEL_ID'].{name:name,id:id,type:reportType}"
 ```
 
-Loop the reports call over every workspace you can read. Reports in unreadable workspaces do not show. The report list has no PBIR versus PBIRLegacy field (the REST response has none); use `pbir` on the report or the item definition format to tell them apart.
+Loop the reports call over every workspace you can read. Reports in unreadable workspaces do not show. Learn documents a `format` field on each report (`PBIR`, `PBIRLegacy`, or `RDL` for paginated reports), but the API can leave it out, depending on the call and your permissions. When it is missing, read the item definition format or use `pbir` on the report.
 
 With a tenant admin token, use the scanner API instead: `fab api -A powerbi -X post "admin/workspaces/getInfo?lineage=true&datasourceDetails=true" -i body.json`, then poll `admin/workspaces/scanStatus/{scanId}` and read `admin/workspaces/scanResult/{scanId}`.
 

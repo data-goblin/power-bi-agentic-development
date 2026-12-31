@@ -1,12 +1,12 @@
 ---
 title: Community Deneb template repositories
-summary: Public GitHub repositories with Deneb or Vega templates; all returned 200 or a redirect on 2026-11-23.
+summary: Public GitHub repositories with Deneb or Vega templates; all returned 200 on 2026-12-31.
 kind: reference
 status: current
 sources:
   - url: https://deneb.guide/docs/templates
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 180
 skills: [custom-visuals/deneb-visuals]
 ---
@@ -17,7 +17,7 @@ These are link-only. Fetch the repository and read a template before copying it;
 
 ```yaml
 - https://github.com/PBI-David/Deneb-Showcase
-- https://github.com/PBIQueryous/Deneb
+- https://github.com/PBI-DataVizzle/Deneb
 - https://github.com/avatorl/Deneb-Vega-Templates
 - https://github.com/avatorl/DataViz-Vega
 - https://github.com/PowerBI-tips/Deneb-Templates

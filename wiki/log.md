@@ -97,3 +97,47 @@ One line per check: `YYYY-MM-DD <page> <what was checked against what>`.
 2026-12-31 plugins/fabric-cli/wiki/tags.md permission to apply tags checked on the Learn tags overview
 2026-12-31 plugins/custom-visuals/wiki/svg-measure-wiring-by-visual.md SVG image steps checked on the Learn card page
 2026-12-31 plugins/fabric-cli/wiki/workspaces.md default Spark runtime checked on the Learn Runtime 2.0 page
+2026-12-31 plugins/pbip/wiki/pbir-theme-cascade.md checked against its cited sources
+2026-12-31 plugins/pbip/wiki/pbir-schema-map.md corrected and checked against its cited sources
+2026-12-31 plugins/pbip/wiki/pbip-copilot-folder.md checked against its cited sources
+2026-12-31 plugins/pbip/wiki/tmdl-user-defined-functions.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-theme-cascade.md corrected and checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-interactivity.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-filter-pane.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-mobile-layout.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-performance-audit.md corrected and checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-usage-sources.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-usage-interpretation.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-accessibility-audit.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/pbir-conditional-formatting.md corrected and checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-tooltips-and-annotations.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/pbir-structural-gotchas.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/pbir-render-verification.md checked against its cited sources
+2026-12-31 plugins/reports/wiki/report-governance-audit.md corrected and checked against its cited sources
+2026-12-31 plugins/reports/wiki/pbir-extension-measures.md checked against its cited sources
+2026-12-31 plugins/pbi-desktop/wiki/desktop-bridge.md corrected and checked against its cited sources
+2026-12-31 plugins/pbi-desktop/wiki/trace-capture.md checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/script-visuals-retirement.md corrected and checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/script-visual-dataset-and-limits.md corrected and checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/r-visual-service-traps.md checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/pbiviz-7-gotchas.md corrected and checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/deneb-2-migration.md corrected and checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/deneb-pbir-objects.md checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/svg-measure-gotchas.md corrected and checked against its cited sources
+2026-12-31 plugins/paginated-reports/wiki/paginated-limits-and-differences.md checked against its cited sources
+2026-12-31 plugins/paginated-reports/wiki/paginated-publish-and-export.md corrected and checked against its cited sources
+2026-12-31 plugins/dashboards/wiki/dashboard-crossfilter-parameters.md checked against its cited sources
+2026-12-31 plugins/dashboards/wiki/dashboard-query-benchmarks.md checked against its cited sources
+2026-12-31 plugins/fabric-cli/wiki/workspaces.md corrected and checked against its cited sources
+2026-12-31 plugins/fabric-cli/wiki/folders.md corrected and checked against its cited sources
+2026-12-31 plugins/fabric-cli/wiki/paginated-reports.md checked against its cited sources
+2026-12-31 plugins/fabric-cli/wiki/connections.md corrected and checked against its cited sources
+2026-12-31 plugins/etl/wiki/livy-api.md checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/incremental-refresh.md checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/copilot-ai-metadata.md corrected and checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/daxlib-formatstring-udfs.md checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/udf-authoring.md checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/calculation-groups.md corrected and checked against its cited sources
+2026-12-31 plugins/semantic-models/wiki/direct-lake.md corrected and checked against its cited sources
+2026-12-31 plugins/custom-visuals/wiki/deneb-community-templates.md every repository link returned 200; one moved link replaced
+2026-12-31 plugins/tabular-editor/wiki/bpa-rule-format.md rule count and verified_by command run on te 0.8.2.2

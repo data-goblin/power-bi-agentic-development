@@ -8,8 +8,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/analysis-services/tabular-models/calculation-groups
 tools:
   te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - te validate -m plugins/semantic-models/wiki/examples/calc-group-format --errors-only
@@ -42,7 +42,7 @@ te set "Variants" -p CalculationGroupPrecedence=20 --save
 
 ## Selection expressions
 
-Without `MultipleOrEmptySelectionExpression`, a multi-select returns the unfiltered base measure with no signal. Set it (and its own `MultipleOrEmptySelectionFormatStringExpression`) to return a deliberate value. `NoSelectionExpression` applies when the group is unfiltered. A single valid selection never triggers either. The model property `SelectionExpressionBehavior` (Automatic, Visual, NonVisual) changes existing report numbers: baseline key measures with `te test snapshot` before and after.
+Without `MultipleOrEmptySelectionExpression`, a multi-select returns the unfiltered base measure with no signal (`SelectionExpressionBehavior` Automatic or NonVisual), or blank (Visual). Set it (and its own `MultipleOrEmptySelectionFormatStringExpression`) to return a deliberate value. `NoSelectionExpression` applies when the group is unfiltered. A single valid selection never triggers either. The model property `SelectionExpressionBehavior` (Automatic, Visual, NonVisual) changes existing report numbers: baseline key measures with `te test snapshot` before and after.
 
 ## Sideways recursion
 

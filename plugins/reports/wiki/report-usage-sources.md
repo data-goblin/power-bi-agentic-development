@@ -11,7 +11,7 @@ sources:
 tools:
   pbir: 0.9.33
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 60
 verified_by:
   - pbir usage --help

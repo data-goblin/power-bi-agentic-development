@@ -9,8 +9,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -52,4 +52,4 @@ for ID in $(fab api "workspaces/$WS_ID/items?type=Notebook" -q "text.value[?star
 done
 ```
 
-`fab rm` on an item is permanent unless tenant item recovery is on.
+`fab rm` on an item is permanent when its type does not support item recovery (reports and semantic models do not) or when an admin turned item recovery off.

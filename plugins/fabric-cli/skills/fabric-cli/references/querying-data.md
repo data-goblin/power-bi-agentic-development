@@ -106,7 +106,7 @@ fab api -A powerbi "groups/$WS/datasets/$MODEL/executeQueries" -X post -i dax.js
 
 - DAX sits inside a JSON string inside a shell string: write the body to a file with a quoted heredoc instead of escaping; inline needs `\"` for DAX double quotes and `'\''` for DAX single quotes inside bash single quotes
 - Results: `text.results[0].tables[0].rows`; limits and permissions are in [semantic-models.md](./semantic-models.md)
-- To query a lakehouse table with DAX when DuckDB is unavailable: `uv run ${CLAUDE_SKILL_DIR}/scripts/create_direct_lake_model.py "src.Workspace/LH.Lakehouse" "dest.Workspace/Model.SemanticModel" -t schema.table`, query it, then remove the temporary model (permanent unless item recovery is on; see [commands.md](./commands.md))
+- To query a lakehouse table with DAX when DuckDB is unavailable: `uv run ${CLAUDE_SKILL_DIR}/scripts/create_direct_lake_model.py "src.Workspace/LH.Lakehouse" "dest.Workspace/Model.SemanticModel" -t schema.table`, query it, then remove the temporary model (permanent; see [commands.md](./commands.md))
 
 ## Related
 

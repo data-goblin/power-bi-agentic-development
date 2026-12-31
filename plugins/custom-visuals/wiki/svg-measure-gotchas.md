@@ -6,8 +6,8 @@ status: current
 sources:
   - url: https://www.sqlbi.com/articles/creating-custom-visuals-in-power-bi-with-dax/
   - url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [custom-visuals/svg-visuals]
 ---
@@ -15,7 +15,7 @@ skills: [custom-visuals/svg-visuals]
 # SVG measure limits and traps
 
 ```yaml
-colours: plain #RRGGBB; the service encodes the data URI itself, so %23 breaks every colour (earlier render check in this repository, not repeated)
+colours: plain #RRGGBB after data:image/svg+xml;utf8, (in an earlier render check here %23 broke every colour; not repeated). Learn also shows icons with a fully percent-encoded URI after data:image/svg+xml, where # is %23; never mix the two forms
 measure_names: unique across the model, case-insensitively ("Turnover vs budget color" clashes with "Turnover vs Budget color")
 future_months: a measure-only chart with blank future months drops them even with "show items with no data"; return 0 and use a format with an empty zero section (#,##0;-#,##0;"")
 sentiment_colours: green and red only for good and bad

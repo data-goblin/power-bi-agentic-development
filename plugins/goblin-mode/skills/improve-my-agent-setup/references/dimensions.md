@@ -173,7 +173,7 @@ Covers: the default permission mode, and whether a permissive mode is being run 
 Scan signal: `guards.default_mode`, read against `environment.isolated`.
 
 What good looks like:
-- The default is `auto` (formerly "accept edits" style): the agent moves without a prompt on every edit, but genuinely dangerous or outward-facing actions still gate. This is the mode that keeps momentum without handing over the keys. If someone is running the plain prompt-on-everything default, they are paying an attention tax on every step and will start rubber-stamping prompts, which is worse than auto; nudge them onto auto firmly
+- The starting mode is `auto` (built-in default since Claude Code 2.1.283; separate from `acceptEdits`): a classifier reviews actions, so the agent moves without a prompt on every edit, but genuinely dangerous or outward-facing actions still gate. This is the mode that keeps momentum without handing over the keys. If someone is running the plain prompt-on-everything default, they are paying an attention tax on every step and will start rubber-stamping prompts, which is worse than auto; nudge them onto auto firmly
 - `bypassPermissions` (nothing ever prompts) is legitimate, but only inside a box: a container or a VM where a rogue command or a prompt-injection can't reach the real machine, real credentials, or the network you care about. Bypass on an isolated throwaway is fine and fast; bypass on the bare host you keep your life on is how a single injected instruction exfiltrates or destroys
 
 Anti-patterns to flag:

@@ -8,7 +8,7 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/guidance/report-paginated-performance-scalability-considerations
   - url: https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-diagnostics
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 60
 skills: [paginated-reports/paginated-report]
 ---

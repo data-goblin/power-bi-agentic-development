@@ -8,8 +8,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 tools:
   pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 30
 verified_by:
   - pbir validate plugins/pbip/wiki/examples/bikes/Bikes.Report --strict
@@ -42,7 +42,7 @@ URL shapes: `https://developer.microsoft.com/json-schemas/fabric/item/report/def
 
 ## Learn limits for PBIR
 
-Per the Learn report-folder page: at most 1,000 pages per report, 1,000 visuals per page and 300 MB of definition files. Names (folder and `name`) are letters, digits, underscore or hyphen, at most 50 characters, in the schema for pages and visuals.
+Per the Learn report-folder page: at most 1,000 pages per report, 1,000 visuals per page, 300 MB for all report files, and 1,000 resource package files with 300 MB in total. Names (folder and `name`) are letters, digits, underscore or hyphen, at most 50 characters, in the schema for pages and visuals.
 
 ## Find a type or property
 

@@ -129,7 +129,7 @@ winget install --id Microsoft.Sqlcmd
 brew install sqlcmd
 ```
 
-Linux: https://learn.microsoft.com/en-us/sql/tools/sqlcmd/go-sqlcmd-utility (install section).
+Linux: https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-download-install (package managers can have only version 1.6; the page links the direct download).
 
 Auth reuses `az login` via `--authentication-method ActiveDirectoryAzCli`; endpoint discovery uses `fab auth login`. Needs at least Viewer on the workspace plus Read on the SQL object.
 

@@ -30,7 +30,7 @@ livy sessions: always Spark compute with a `spark` session; there is no lightwei
 
 ## Metadata that selects the kernel
 
-Wrong or missing fields give the wrong kernel or a silent import failure.
+Wrong or missing fields give the wrong kernel or a silent import failure. Python notebooks offer 3.11 and 3.12, and 3.12 is the default; support for 3.10 ended in October 2026 ([runtime lifecycle](https://learn.microsoft.com/en-us/fabric/data-engineering/python-notebook-runtime-lifecycle)).
 
 ```yaml
 python:
@@ -139,4 +139,4 @@ fab cp "Dev.Workspace/ETL.Notebook" "Prod.Workspace" -f
 ```
 
 - `--format ipynb` (default) keeps cell structure; `py` is flat source
-- `fab rm` is permanent unless the tenant has item recovery on (see [commands.md](./commands.md))
+- `fab rm` can be undone for 3 days by default, and is permanent when an admin turned item recovery off (see [commands.md](./commands.md))

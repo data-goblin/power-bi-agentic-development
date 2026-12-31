@@ -7,9 +7,9 @@ sources:
   - url: https://docs.tabulareditor.com/getting-started/bpa.html
   - url: https://docs.tabulareditor.com/en/cli/
 tools:
-  te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+  te: 0.8.2.2
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - te bpa run --model plugins/pbip/wiki/examples/bikes/Bikes.SemanticModel/definition -r plugins/tabular-editor/wiki/examples/bpa/rules.json --no-defaults --no-model-rules --non-interactive --output-format json
@@ -41,7 +41,7 @@ An unknown scope (`Role`, `Member`, `Expression`) makes `te` refuse the whole fi
 ## Where rules are read from
 
 ```yaml
-built-in: 32 rules in te 0.8.1.1 (te bpa rules list --all)
+built-in: 32 rules in te 0.8.2.2 (te bpa rules list --all)
 model: annotation BestPracticeAnalyzer on the model (see bpa-model-annotations.md)
 rule file or URL: -r, --rules on te bpa run; a file added to the model in TE3 beats the model's own rules
 local user: %LocalAppData%\TabularEditor3\BPARules.json

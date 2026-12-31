@@ -10,7 +10,7 @@ sources:
 tools:
   te: 0.8.1.1
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - te validate -m plugins/semantic-models/wiki/examples/daxlib-formatstring --errors-only --non-interactive

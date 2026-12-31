@@ -55,7 +55,7 @@ te test snapshot --output-file before.json   # then --diff before.json after a c
 - Incremental refresh needs `RangeStart`/`RangeEnd` DateTime parameters, a half-open filter that folds, and the policy on the table. See [wiki/incremental-refresh.md](../../wiki/incremental-refresh.md)
 - Calculation items do not apply to implicit measures; Desktop forces `DiscourageImplicitMeasures` on when the first group is added, so set it (`te set . -p DiscourageImplicitMeasures=true`) when adding groups with `te`
 - Storage mode is `--mode` on `te add -t Table`, or a partition-level property on an existing table
-- Copilot reads only the first 200 characters of a description. Prep data for AI, AI data schema, verified answers and AI instructions are separate features; hiding a field does not remove it from Copilot. See [wiki/copilot-ai-metadata.md](../../wiki/copilot-ai-metadata.md)
+- Copilot reads only the first 200 characters of a description. Prep data for AI holds three separate features: the AI data schema, verified answers and AI instructions; hiding a field does not remove it from Copilot. See [wiki/copilot-ai-metadata.md](../../wiki/copilot-ai-metadata.md)
 - Hybrid (real-time) tables force related dimensions to Dual and need automatic page refresh in reports to show the live partition
 - Aggregations: map `AlternateOf` with `te set` on the aggregation column (`te get <column> --properties` shows it read/write) and hide the aggregation table
 - Time intelligence: calendar-based is preview and authored only in Desktop or TMDL; a date table needs "mark as date table" for classic functions

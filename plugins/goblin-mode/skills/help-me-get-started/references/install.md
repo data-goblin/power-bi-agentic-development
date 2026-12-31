@@ -26,7 +26,7 @@ tabular-editor:
 
 pbi-desktop:
   needs: [Power BI Desktop, PowerShell, NuGet CLI, TOM + ADOMD.NET NuGet packages, jq]
-  optional: [.NET 8 SDK (daxlib model ops), gh (daxlib registry), Parallels Desktop (Mac -> Windows VM)]
+  optional: [.NET 10 SDK (daxlib model ops), gh (daxlib registry), Parallels Desktop (Mac -> Windows VM)]
   note: Windows-only, runs against a live local model; good for querying and tracing
   install: models.md
 
@@ -36,7 +36,7 @@ pbip:
 
 semantic-models:
   needs: [te CLI, fab (Fabric CLI), az (Azure CLI)]   # te is the primary path for every model change
-  optional: [pbir CLI (rename propagation), Power BI Modeling MCP, connect-pbid/TOM (fallback)]
+  optional: [pbir CLI (rename propagation), Power BI Authoring MCP server (hosted for models in Fabric; the local server does not run on macOS), connect-pbid/TOM (fallback)]
   python: [requests, azure-identity, pyarrow]    # auto-installed via uv run --with
   install: models.md   # te + local model tools; fab/az live in fabric.md
 

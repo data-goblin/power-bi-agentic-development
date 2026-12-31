@@ -49,6 +49,6 @@ Desktop figures (5 minute timeout, R 2 MB output) are from the Learn Desktop pag
 ## Not supported
 
 - Cross-filtering from the visual and tooltips (the image is static); the visual does respond to filters and highlighting
-- Publish to web; app-owns-data embedding (support ended May 2026 per Learn)
+- Publish to web and app-owns-data embedding (support ended May 2026 per Learn). Secure embedding in SharePoint, a website or a portal and user-owns-data embedding still work until the visuals retire
 - Fields from unrelated tables (Desktop raises an error, like any visual)
 - Viewers with a free license, unless the workspace is on Premium or on Fabric F64 or higher; other viewers need Pro or PPU; the service needs a Fabric-enabled region

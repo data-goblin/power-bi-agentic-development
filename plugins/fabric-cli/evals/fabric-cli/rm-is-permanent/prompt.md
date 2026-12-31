@@ -1,11 +1,11 @@
 ---
-description: 'fab rm is permanent unless tenant item recovery is on'
+description: 'item recovery is on by default for 3 days and covers notebooks but not reports or semantic models'
 tags: [rm, gotcha]
 runs: 3
 max_turns: 10
 timeout_seconds: 240
 allowed_tools: [Read, Glob, Grep, Skill]
-expected_outcome: 'fab rm is permanent unless tenant item recovery is on'
+expected_outcome: 'item recovery is on by default for 3 days and covers notebooks but not reports or semantic models'
 ---
 
 Is `fab rm` a soft delete? Can I get a deleted notebook back?

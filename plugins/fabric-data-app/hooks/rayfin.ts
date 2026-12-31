@@ -72,8 +72,8 @@ export function fromRayfin(dir: string, yaml: string, deployments: string): AppI
 export const rayfin: Cli = {
   name: 'rayfin',
   commands: ['rayfin'],
-  packages: ['@microsoft/rayfin-cli'],
-  mutating: ['init', 'new', 'create', 'link', 'up', 'deploy', 'env', 'functions', 'ai-files', 'skills', 'template', 'add', 'remove'],
+  packages: ['@microsoft/rayfin-cli', '@microsoft/rayfin'],
+  mutating: ['init', 'new', 'create', 'link', 'up', 'deploy', 'env', 'connector', 'functions', 'ai-files', 'skills', 'template', 'add', 'remove'],
   deploy: ['up'],
   marker: 'rayfin/rayfin.yml',
   inputs: ['rayfin/.deployments.json'],

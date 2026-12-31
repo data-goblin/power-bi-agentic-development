@@ -27,7 +27,7 @@ te bpa run --model <model> --fix
 
 ## Where rules come from
 
-Built-in rules (32 in te 0.8.1.1), rules embedded in the model (`annotation BestPracticeAnalyzer`), rule files or URLs, the local user file `%LocalAppData%\TabularEditor3\BPARules.json` and the machine file `%ProgramData%\TabularEditor\BPARules.json` (note: no `3` in the machine path). For the same `ID`, the model beats the user file, which beats the machine file; a rule file added to the model beats the model's own rules. Details and the embedded-rule annotations: [bpa-model-annotations](../../wiki/bpa-model-annotations.md).
+Built-in rules (32 in te 0.8.2.2), rules embedded in the model (`annotation BestPracticeAnalyzer`), rule files or URLs, the local user file `%LocalAppData%\TabularEditor3\BPARules.json` and the machine file `%ProgramData%\TabularEditor\BPARules.json` (note: no `3` in the machine path). For the same `ID`, the model beats the user file, which beats the machine file; a rule file added to the model beats the model's own rules. Details and the embedded-rule annotations: [bpa-model-annotations](../../wiki/bpa-model-annotations.md).
 
 ## Wiki and examples
 

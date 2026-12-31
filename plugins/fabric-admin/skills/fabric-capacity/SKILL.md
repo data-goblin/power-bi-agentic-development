@@ -66,7 +66,7 @@ Seen on one tenant; install steps: https://learn.microsoft.com/en-us/fabric/ente
 - The data source OAuth token expires after 90 days without use (`AADSTS700082`); refresh stops silently. Re-enter the credential, then refresh
 - Saving the credential with "Skip test connection" ticked refreshes fine but fails every DirectQuery with `The credentials provided for the CapacityMetricsCES source are invalid` (`QueryUserError`). Save again with the box unticked; open the settings page with `?alwaysPromptForContentProviderCreds=true` to force a fresh OAuth prompt and choose the capacity admin account
 - If credentials still fail, propose a fresh installation and get explicit permission before deleting any workspace (`UTC_offset` in standard time, OAuth2); a fresh install has new workspace and model IDs
-- Updating an old app version (47 from 2024 could not serve DirectQuery) keeps the IDs but appends a date to the workspace name; rename it back, since fab and te paths break on `/`
+- Updating the app: the default option replaces the app and its workspace, so read the workspace and model IDs again ([update options](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app-install)). In one update of version 47 from 2024 the IDs stayed and a date was added to the workspace name; rename it back, since fab and te paths break on `/`
 - The credential account must be a capacity admin of every capacity queried. Keep the workspace on shared capacity; moving it to PPU for XMLA did not help
 
 ## Cost hazards

@@ -15,7 +15,7 @@ const PREFIX_VALUED: Record<string, Set<string>> = {
   nice: new Set(['-n']),
   exec: new Set(['-a']),
 }
-const RUNNERS: Record<string, string[]> = { npx: [], bunx: [], pnpx: [], bun: ['x'], npm: ['exec', 'x'], pnpm: ['dlx', 'exec'], yarn: ['dlx', 'exec'] }
+const RUNNERS: Record<string, string[]> = { npx: [], bunx: [], pnpx: [], bun: ['x', 'create'], npm: ['exec', 'x', 'create'], pnpm: ['dlx', 'exec', 'create'], yarn: ['dlx', 'exec', 'create'] }
 const MAX_CALLS = 50
 const REDIRECT = /^(\d*>>?|\d*<|\d*>&\d*|&>>?)$/
 
@@ -288,7 +288,7 @@ export function cliCalls(command: string, cwd: string, home: string): CliCall[] 
       if (k < 0) continue
       while (k < args.length && (args[k] ?? '').startsWith('-')) k++
       head = (args[k] ?? '').replace(/(.)@[^/]*$/, '$1')
-      args = args.slice(k + 1)
+      args = args[0] === 'create' ? ['create', ...args.slice(k + 1)] : args.slice(k + 1)
     }
     const cli = CLIS.find(c => c.commands.includes(head) || c.packages.includes(head))
     if (cli) out.push({ cli, args, cwd: inv.cwd })

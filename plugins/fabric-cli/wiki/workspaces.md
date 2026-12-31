@@ -35,7 +35,7 @@ fab get "Quarterly.Workspace" -q sparkSettings
 - `fab get ws.Workspace -q "."` dumps these top-level fields (observed on fab 1.7.0; the release notes up to 1.9.0 do not mention a change): `id`, `displayName`, `description`, `type`, `capacityId`, `capacityRegion`, `oneLakeEndpoints`, `capacityAssignmentProgress`, `licensingInfo`, `managedPrivateEndpoints`, `sparkSettings`.
 - Writable through `fab set -q <path> -i <value>`: `displayName` (renames in place, id stays), `description`, `sparkSettings.environment.runtimeVersion`, `sparkSettings.pool.defaultPool`. `capacityId` and `roleAssignments` change through `fab assign` and `fab acl`.
 - `fab acl set -I` takes an Entra objectId; roles are `Admin`, `Member`, `Contributor`, `Viewer`.
-- `fab rm "ws.Workspace" -f` deletes the workspace and all its items, and tenant item recovery does not cover a workspace; treat it as permanent.
+- `fab rm "ws.Workspace" -f` deletes the workspace and all its items, and tenant item recovery does not cover a workspace. An administrator can restore a collaborative workspace during the workspace retention period (7 days by default); `admin.md` in the fabric-cli skill has the call.
 - Search across workspaces with `fab find 'text' -P type=[Report,SemanticModel] -l`; the DataHub script in this plugin adds last visited, last refreshed and owner fields that `fab find` lacks.
 
 ## Capacity

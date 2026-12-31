@@ -60,7 +60,7 @@ fab api "operations/<id>/result"
 ```
 
 - The id is in the `Location` or `x-ms-operation-id` header; poll until `Succeeded` or `Failed`
-- Honour `Retry-After` on 429
+- Honour `Retry-After` on 429. Error code `RequestBlocked` is the API rate limit of the calling identity (Platform APIs 500 calls per minute, Job Scheduler 200, long-running operations 500, unless the page of the API gives its own limit); `CapacityLimitExceeded` means that the capacity is overloaded
 - Results expire (24 hours for deployment operations)
 - An empty-body 202 can surface `[UnexpectedError] Expecting value: line 1 column 1 (char 0)` from the JSON parser; the operation still ran, so verify with a read
 

@@ -7,7 +7,7 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/service-r-visuals
   - url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-r-packages-support
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 60
 skills: [custom-visuals/script-visuals]
 ---

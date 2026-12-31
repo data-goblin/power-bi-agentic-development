@@ -22,18 +22,15 @@ var levelNames = new Dictionary<int, string>
     { 1465, "SQL Server 2019 / Azure AS / Power BI (1465)" },
     { 1470, "SQL Server 2019 / Azure AS / Power BI (1470)" },
     { 1500, "SQL Server 2019 / Azure AS / Power BI (1500)" },
-    { 1520, "Power BI / Azure AS (1520)" },
-    { 1530, "Power BI / Azure AS (1530)" },
-    { 1540, "Power BI / Azure AS (1540)" },
-    { 1550, "Power BI / Azure AS (1550)" },
-    { 1560, "Power BI / Azure AS (1560)" },
-    { 1565, "Power BI / Azure AS (1565)" },
-    { 1570, "Power BI / Azure AS (1570)" }
+    { 1600, "SQL Server 2022 / Azure AS / Power BI (1600)" },
+    { 1604, "Power BI / Fabric (1604)" },
+    { 1700, "SQL Server 2025 / Azure AS / Power BI (1700)" },
+    { 1702, "Power BI / Fabric (1702)" }
 };
 
 var levelName = levelNames.ContainsKey(currentLevel)
     ? levelNames[currentLevel]
-    : "Unknown (" + currentLevel + ")";
+    : "Level " + currentLevel;
 
 // ============================================================================
 // BUILD OUTPUT MESSAGE
@@ -63,7 +60,7 @@ if (upgradeLevels.Count > 0)
 }
 else
 {
-    message += "Model is at the highest known compatibility level.\n";
+    message += "No higher level in the list of this script.\n";
 }
 
 // ============================================================================
@@ -74,18 +71,8 @@ message += "\n";
 message += "KEY FEATURES BY COMPATIBILITY LEVEL\n";
 message += "───────────────────────────────────────────────────────────\n\n";
 
-message += "1200+: Calculated tables, many-to-many relationships\n";
-message += "1400+: Object-level security, detail rows, metadata translations\n";
-message += "1450+: Improved calculation groups\n";
-message += "1465+: Composite models (Power BI)\n";
-message += "1470+: Enhanced refresh policies\n";
-message += "1500+: Query interleaving, DirectQuery improvements\n";
-message += "1520+: Field parameters (Power BI)\n";
-message += "1530+: Format string expressions (Power BI)\n";
-message += "1540+: Hybrid tables (Power BI Premium)\n";
-message += "1550+: DirectLake support (Fabric)\n";
-message += "1560+: Enhanced DirectLake features (Fabric)\n";
-message += "1565+: Calculation groups in DirectLake (Fabric)\n";
-message += "1570+: Latest features (Fabric)\n";
+message += "1500+: Calculation groups\n";
+message += "1604+: Direct Lake on OneLake\n";
+message += "1702+: DAX user-defined functions\n";
 
 Info(message);

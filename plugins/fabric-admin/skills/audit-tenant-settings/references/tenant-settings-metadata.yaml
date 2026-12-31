@@ -658,16 +658,16 @@ CertifyDatasets:
 
 ConfigureArtifactRetentionPeriod:
   human_name: Fabric item recovery
-  description: When on, deleted Fabric items are retained for a configurable period (minimum 7, maximum
+  description: When on, deleted Fabric items are retained for a configurable period (minimum 3, maximum
     90 days) before permanent deletion; when off, deletion is immediate and some Fabric item types do
     not support recovery.
   preview: false
   source_url: https://aka.ms/FabricItemRecovery
   recommended: "on"
-  default: 'off'
+  default: 'on'
   default_properties:
-    retentionPeriod: '7'
-  default_source: https://learn.microsoft.com/en-us/fabric/admin/retention-recovery#item-soft-delete-and-recovery-preview
+    retentionPeriod: '3'
+  default_source: https://learn.microsoft.com/en-us/fabric/admin/item-recovery#set-up-the-retention-period-for-deleted-items
   risk: low
   recommendation_nuance: Soft-deleted items continue to incur OneLake storage billing for the retention
     window, so long retentions can add cost. Name collisions on same-name re-create are blocked for a
@@ -1155,8 +1155,8 @@ ExportToImage:
   recommendation_nuance: Only enable for people who have permission to set up specific automated workflows.
 
 ExportToMHTML:
-  human_name: Export reports as HTML documents
-  description: Users in the organization can export paginated reports to HTML documents.
+  human_name: Export reports as MHTML documents
+  description: Users in the organization can export paginated reports as MHTML documents.
   preview: false
   source_url: https://learn.microsoft.com/en-us/fabric/admin/tenant-settings-index
   recommended: "on"

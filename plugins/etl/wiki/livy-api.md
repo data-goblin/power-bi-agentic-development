@@ -12,7 +12,7 @@ sources:
 tools:
   fab: 1.9.0
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [etl/executing-spark]
 ---

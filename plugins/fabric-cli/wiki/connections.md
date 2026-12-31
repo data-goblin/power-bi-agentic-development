@@ -12,8 +12,8 @@ sources:
   - url: https://microsoft.github.io/fabric-cli/commands/fs/set/
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -38,7 +38,7 @@ not accepted: OAuth2 (the create API defines no OAuth2 credential)
 ```
 
 - OAuth2 needs interactive browser consent. Create it once in the portal and reference its id from automation, or use `WorkspaceIdentity` or `ServicePrincipal`.
-- `WorkspaceIdentity` uses the workspace's managed identity: no secret, for Fabric data sources such as SQL endpoints and ADLS. Learn does not list the connectors; it points to the Fabric connector overview and says workspace identity is not supported for gateway connections ([workspace identity](https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate)).
+- `WorkspaceIdentity` uses the workspace's managed identity: no secret, for ADLS Gen2 shortcuts, pipeline activities (Copy, Lookup, GetMetadata), semantic models and Dataflow Gen2. Learn points to the Fabric connector overview for the connectors, and says workspace identity is not supported for gateway connections ([workspace identity](https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate)).
 - Windows credentials belong to on-premises gateway connections; the caller needs permission on the gateway.
 - Update Connection accepts the same credential types as create, without OAuth2.
 

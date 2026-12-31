@@ -9,7 +9,7 @@ fab docs: https://microsoft.github.io/fabric-cli/
 settings: https://microsoft.github.io/fabric-cli/essentials/settings/
 environment variables: https://microsoft.github.io/fabric-cli/essentials/env_vars/
 release notes: https://microsoft.github.io/fabric-cli/release-notes
-item recovery: https://learn.microsoft.com/en-us/fabric/admin/recycle-bin
+item recovery: https://learn.microsoft.com/en-us/fabric/admin/retention-recovery
 ```
 
 ## Versions
@@ -22,7 +22,7 @@ Minimum versions per feature are in the Version floor list of [SKILL.md](../SKIL
 
 ## rm and recovery
 
-`fab rm` is permanent unless the tenant has Fabric item recovery on (tenant setting `ConfigureArtifactRetentionPeriod`, 7 to 90 days; see [admin.md](./admin.md)). With it on, deleted items go to the workspace recycle bin. `--hard` (items only) always deletes permanently and bypasses the bin; use it only after explicit confirmation. Workspace deletion follows the separate workspace retention setting.
+Item recovery (tenant setting `ConfigureArtifactRetentionPeriod`, 3 to 90 days; see [admin.md](./admin.md)) is on by default with 3 days, unless an admin turned it off. Deleted items of a supported type go to the workspace recycle bin. `fab rm` is permanent for every other type: Learn does not list reports, semantic models, paginated reports, dashboards, dataflows or eventhouses. Supported types include Lakehouse, Warehouse, WarehouseSnapshot, Notebook, DataPipeline, SparkJobDefinition, Environment, SQLDatabase, MirroredDatabase, CopyJob, VariableLibrary and UserDataFunction; check the [Learn list](https://learn.microsoft.com/en-us/fabric/admin/retention-recovery#supported-item-types) before you rely on it. `--hard` (items only) always deletes permanently and bypasses the bin; use it only after explicit confirmation. Workspace deletion follows the separate workspace retention setting.
 
 ```bash
 fab api "workspaces/$WS/recoverableItems"
@@ -30,7 +30,7 @@ fab api -X post "workspaces/$WS/recoverableItems/$ITEM/recover"
 fab api -X delete "workspaces/$WS/recoverableItems/$ITEM"
 ```
 
-Recover needs Contributor or above; the permanent delete needs workspace Admin. Consequences of enabling recovery:
+Recover needs Contributor or above; the permanent delete needs workspace Admin. Consequences while recovery is on:
 
 - Deleted items keep billing OneLake storage for the retention window and may consume small amounts of capacity
 - Re-creating an item with the same display name right after `fab rm` fails with `ItemDisplayNameNotAvailableYet` for several minutes
@@ -38,7 +38,7 @@ Recover needs Contributor or above; the permanent delete needs workspace Admin. 
 - Shared item permissions are not restored; re-share
 - `Microsoft.Fabric.ItemDeleteSucceeded` events fire only on permanent delete
 - Git sync or deployment pipelines can re-create a soft-deleted item as an empty definition-only shell
-- Warehouse snapshots do not come back with a recovered warehouse
+- The snapshots of a warehouse are deleted and recovered together with it
 - Recovery fails if a same-name item exists; rename it and retry, restoring dependencies first
 
 ## ln (shortcuts)

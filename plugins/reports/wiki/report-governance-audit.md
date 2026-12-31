@@ -10,8 +10,8 @@ sources:
 tools:
   pbir: 0.9.33
   fab: 1.7.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir access --help
@@ -33,7 +33,7 @@ No API field says it. Infer: a report in a different workspace than its model is
 endorsement:  scanner API (POST admin/workspaces/getInfo, then GET admin/workspaces/scanResult/<id>) returns endorsementDetails and sensitivity label
 sensitivity:  same scan, or the report entry from admin Get Reports as Admin
 pipelines:    admin pipelines list and stages; match the workspace id to find the pipeline
-format:       report entry 'format' (PBIX or PBIR) from groups/{ws}/reports/{id}
+format:       report entry 'format' (PBIR or PBIR-Legacy; RDL for paginated reports) from groups/{ws}/reports/{id}
 ```
 
 Review guidance: Certified for production, Promoted for team use; a sensitivity label where tenant policy requires one; production workspaces belong to a pipeline.

@@ -4,12 +4,12 @@ summary: Why visual count is a weak proxy, reading a Performance Analyzer export
 kind: gotcha
 status: current
 sources:
-  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  - url: https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer
   - url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
 tools:
   pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir visuals test --help
@@ -20,7 +20,7 @@ skills: [reports/review-report]
 
 # Report performance audit
 
-[Learn: optimization guide](https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization) and [Performance Analyzer](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer) are the base. Learn gives no visual-count threshold, so do not apply one.
+[Learn: optimization guide](https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization) and [Performance Analyzer](https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer) are the base. Learn gives no visual-count threshold, so do not apply one.
 
 ## Query cost, not visual count
 
@@ -39,7 +39,7 @@ pbir visuals test "R.Report/P.Page"
 
 ## Performance Analyzer export
 
-The Desktop-only JSON export splits each visual into: DAX query (model work, the modeler's problem), Direct query (source round trip), Visual display (render; high display with low DAX is report-layer cost you can fix), Other (queuing, serialisation) and Evaluated parameters (field parameters). Map each `objectId` to a visual name, fix in PBIR, re-validate. Durations include queueing, so isolate one visual before calling it slow, and use the export for relative attribution, not millisecond promises.
+The JSON export of Performance Analyzer (Desktop, or View in the edit mode of the service) splits each visual into: DAX query (model work, the modeler's problem), Direct query (source round trip), Visual display (render; high display with low DAX is report-layer cost you can fix), Other (queuing, serialisation) and Evaluated parameters (field parameters). Map each `objectId` to a visual name, fix in PBIR, re-validate. Durations include queueing, so isolate one visual before calling it slow, and use the export for relative attribution, not millisecond promises.
 
 ## Report-layer levers for DirectQuery
 

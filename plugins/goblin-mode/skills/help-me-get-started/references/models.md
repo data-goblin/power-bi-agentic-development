@@ -57,25 +57,25 @@ nuget install Microsoft.AnalysisServices.retail.amd64 -OutputDirectory $pkgDir -
 nuget install Microsoft.AnalysisServices.AdomdClient.retail.amd64 -OutputDirectory $pkgDir -ExcludeVersion
 ```
 
-Load the DLLs with `Add-Type -Path`. The connection is `localhost:<port>` only (no auth); the skill discovers the port from `msmdsrv.exe`. If a TOM type is missing (for example `TmdlSerializer`), the `.retail.amd64` package is too old; the newer `Microsoft.AnalysisServices` package (.NET 8+) has current types.
+Load the DLLs with `Add-Type -Path`. The connection is `localhost:<port>` only (no auth); the skill discovers the port from `msmdsrv.exe`. If a TOM type is missing (for example `TmdlSerializer`), the `.retail.amd64` package is too old; the newer `Microsoft.AnalysisServices` package has current types.
 
-## .NET 8 SDK (for daxlib model operations)
+## .NET SDK (for daxlib model operations)
 
-The `daxlib` model operations in `connect-pbid` run a small .NET 8 console project (`daxlib-tom`), so add/update/remove/installed need the .NET 8 SDK. Read-only daxlib browsing does not.
+The `daxlib` model operations in `connect-pbid` run a small .NET console project (`daxlib-tom`), so add/update/remove/installed need a .NET SDK. Use .NET 10 (LTS until November 2028); support for .NET 8 ended on 2026-11-10. Read-only daxlib browsing does not.
 
 ```bash
 # Windows
-winget install Microsoft.DotNet.SDK.8
+winget install Microsoft.DotNet.SDK.10
 
 # macOS (cask; note that daxlib model ops still route through the Windows VM)
 brew install --cask dotnet-sdk
 ```
 
-Verify: `dotnet --version` (expect 8.x). Official downloads: [dotnet.microsoft.com/download/dotnet/8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+Verify: `dotnet --version` (expect 10.x). Official downloads: [dotnet.microsoft.com/download/dotnet/10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 
 ## daxlib (bundled)
 
-The `daxlib` CLI is a bundled bash script in the plugin (`plugins/pbi-desktop/skills/connect-pbid/daxlib.sh`); nothing to install. It browses and installs DAX UDF packages from [daxlib.org](https://daxlib.org). Its prerequisites are `jq`, `bash` 3.2+, optionally `gh` (registry browsing, else `curl`), the .NET 8 SDK for model ops, and Power BI Desktop open.
+The `daxlib` CLI is a bundled bash script in the plugin (`plugins/pbi-desktop/skills/connect-pbid/daxlib.sh`); nothing to install. It browses and installs DAX UDF packages from [daxlib.org](https://daxlib.org). Its prerequisites are `jq`, `bash` 3.2+, optionally `gh` (registry browsing, else `curl`), the .NET 10 SDK for model ops, and Power BI Desktop open.
 
 ## TMDL checks
 

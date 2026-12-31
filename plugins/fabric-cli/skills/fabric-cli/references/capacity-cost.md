@@ -30,7 +30,8 @@ error:                  CapacityLimitExceeded, "Your organization's Fabric compu
 - A background operation of X CU-h adds X / (24 * n) to every timepoint of the next day. On an F2, 1 CU-h adds about 2.1 percent
 - An interactive operation bigger than 10 minutes of capacity (n * 600 CU-s) starts delaying users at once
 - Overage beyond the 10-minute window becomes *carry forward*. Only idle capacity burns it down, so payback takes `carry_forward / ((1 - utilization) * n)` hours of the SKU's CU. The Monitoring hub's "Carry forward CUs" figure did not match the billed CU-hours in one observed case (3.1M shown, about 200 CU-h billed for the day), so check the bill by meter before quoting a settlement cost
-- Ways out: pause then resume (bills the whole carry forward and smoothed backlog at once, clears throttling); scale the SKU up temporarily (faster burndown, similar total cost); capacity overage billing (3x the normal rate)
+- Ways out: pause then resume (bills the whole carry forward and smoothed backlog at once, clears throttling); scale the SKU up temporarily (faster burndown, similar total cost); capacity overage billing (3x the normal rate, F SKUs only)
+- [Capacity overage](https://learn.microsoft.com/en-us/fabric/enterprise/enable-capacity-overage) is on by default for every new Fabric capacity, with a rolling 24-hour threshold of 25%. Such a capacity bills the excess instead of throttling, so check the setting before you call throttling the cost limit
 - `fab stop` pauses; the pause is itself the billing event for the carry forward
 
 ## Before any operation that consumes CUs

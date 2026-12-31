@@ -8,7 +8,8 @@ description: Build or repair a DAX measure that returns a static SVG data URI. U
 ## Rules
 
 - The measure returns `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' ...>...</svg>` and has data category `ImageUrl` and type Text. Without the category the cell shows the markup as text
-- Inside the DAX string: single-quoted SVG attributes, colours as `#RRGGBB` (never `%23`, never named colours), no `<script>` and no event attributes (stripped); the image is static
+- Inside the DAX string: single-quoted SVG attributes, colours as `#RRGGBB` (not `%23` in this unencoded form, never named colours), no `<script>` and no event attributes (stripped); the image is static
+- For a trend in a card, try the built-in [trend chart](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card#trend-charts-preview) first (preview, Desktop November 2026 or later); it needs no measure
 - Store it as an extension (report-level) measure with `pbir dax measures add`; it does not belong in the semantic model
 - Guard the total rows: a matrix evaluates the measure at subtotals and grand total. Use `ISINSCOPE` or `HASONEVALUE`, and scale bars against the maximum at the same hierarchy level or subtotals dwarf detail rows
 - Use `viewBox`, integer coordinates, and one `<polyline>` built with `CONCATENATEX` for sparklines instead of one element per point

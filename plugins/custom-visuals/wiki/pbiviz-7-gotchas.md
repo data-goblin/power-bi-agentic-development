@@ -6,8 +6,8 @@ status: current
 sources:
   - url: https://github.com/microsoft/PowerBI-visuals-tools/blob/main/Changelog.md
   - url: https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals-certified
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - gh api repos/microsoft/PowerBI-visuals-tools/contents/Changelog.md
@@ -16,7 +16,7 @@ skills: [custom-visuals/powerbi-custom-visuals]
 
 # pbiviz 6.x and 7.x build gotchas
 
-Source of truth is the [tools changelog](https://github.com/microsoft/PowerBI-visuals-tools/blob/main/Changelog.md). The npm registry lists 7.2.1 as latest and `engines.node >= 20.19.0` (checked 2026-11-23); the changelog already lists 7.2.2 (audit fixes only).
+Source of truth is the [tools changelog](https://github.com/microsoft/PowerBI-visuals-tools/blob/main/Changelog.md). The npm registry lists 7.2.2 (audit fixes only) as latest and `engines.node >= 20.19.0` (checked 2026-12-31).
 
 ```yaml
 7.2.0: the build fails when a visual version part has a leading zero (1.01.0.0); the marketplace rejects such packages

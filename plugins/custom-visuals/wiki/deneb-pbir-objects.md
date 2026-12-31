@@ -7,7 +7,7 @@ sources:
   - url: https://deneb.guide/docs/pbir-guide
   - url: https://github.com/deneb-viz/deneb/blob/main/apps/deneb/capabilities.json
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 60
 tools:
   pbir: 0.9.33

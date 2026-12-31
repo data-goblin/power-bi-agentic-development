@@ -9,7 +9,7 @@ sources:
 tools:
   te: 0.8.1.1
 last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - python3 plugins/dashboards/skills/querying-fabric/scripts/lint_dax.py plugins/dashboards/wiki/examples/selection-filter.dax
