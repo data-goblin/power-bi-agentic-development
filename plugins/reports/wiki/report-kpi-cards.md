@@ -5,11 +5,11 @@ kind: reference
 status: current
 sources:
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi
-  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-new-card
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card
 tools:
   pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - pbir schema roles kpi
@@ -20,7 +20,7 @@ skills: [reports/pbi-report-design]
 
 # KPI and card visuals in PBIR
 
-Design judgement (a number needs a target, a gap and a trend) is in the `pbi-report-design` skill. This page holds the Power BI specifics. [Learn: KPI visual](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi), [Learn: new card](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-new-card).
+Design judgement (a number needs a target, a gap and a trend) is in the `pbi-report-design` skill. This page holds the Power BI specifics. [Learn: KPI visual](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi), [Learn: card](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card).
 
 ## Pick the type by roles
 
@@ -31,7 +31,7 @@ card:       legacy single value; role Values
 multiRowCard: several related values in one visual
 ```
 
-Confirm with `pbir schema roles <type>`; role names differ per type. A `kpi` has the built-in goal and trend line; a card needs extension measures for the gap and its colour.
+Confirm with `pbir schema roles <type>`; role names differ per type. A `kpi` has the built-in goal and trend line; a card needs extension measures for the gap and its colour. Since the November 2026 Desktop release the card also has a built-in trend chart (preview, field well Trend axis). `pbir` 0.9.33 has no role for it, so add it in Desktop.
 
 ```bash
 pbir add visual kpi "R.Report/P.Page" --name RevenueKPI --title "Revenue MTD" \

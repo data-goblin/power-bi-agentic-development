@@ -6,8 +6,8 @@ status: current
 sources:
   - url: https://www.sqlbi.com/articles/creating-custom-visuals-in-power-bi-with-dax/
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 tools:
   pbir: 0.9.33
@@ -19,7 +19,7 @@ skills: [custom-visuals/svg-visuals]
 
 # SVG measure wiring by host visual
 
-Learn has no page for SVG measures; the table below is our wiring. The new card and button slicer blocks and the image visual block were reported as rendered in the Power BI service on 2026-09-19 in this repository's earlier notes; that render check was not repeated for this edit. The table, matrix and `pbir` steps were run on a scratch report with released pbir 0.9.33.
+Learn documents SVG measures only for the card visual; the wiring for the other visuals below is ours. The new card and button slicer blocks and the image visual block were reported as rendered in the Power BI service on 2026-09-19 in this repository's earlier notes; that render check was not repeated for this edit. The table, matrix and `pbir` steps were run on a scratch report with released pbir 0.9.33.
 
 ## Table and matrix (`tableEx`, `pivotTable`)
 

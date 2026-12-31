@@ -8,8 +8,8 @@ sources:
   - url: https://github.com/microsoft/powerbi-desktop-samples/tree/main/Report%20Theme%20JSON%20Schema
 tools:
   pbir: 0.9.33
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 verified_by:
   - pbir theme validate plugins/reports/wiki/examples/DataGoblins2021.json
@@ -60,7 +60,7 @@ pbir theme colors "R.Report" --normalize --apply
 
 ## Desktop does not reload themes
 
-`pbir desktop refresh` re-reads pages and visuals but not StaticResources. Close and reopen the report in Desktop before judging a theme change ([bridge limits](pbir-desktop-bridge.md)).
+`pbir desktop refresh` re-reads pages and visuals but not StaticResources. Learn says to restart Desktop and open the project after you change a theme file; do that before you judge a theme change ([bridge limits](pbir-desktop-bridge.md)).
 
 ## Examples
 

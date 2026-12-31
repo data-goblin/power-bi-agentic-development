@@ -12,8 +12,8 @@ sources:
   - url: https://microsoft.github.io/fabric-cli/release-notes/
 tools:
   fab: 1.9.0
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [fabric-cli/fabric-cli]
 ---
@@ -43,5 +43,5 @@ workspace app (legacy Power BI app): one per workspace; versioned snapshot; publ
 - Adding or removing items or changing access needs write and reshare on the included items and their models. In practice that means workspace admin or member; contributors can edit only when access is unaffected.
 - No automatic access for a paginated report visual's paginated report, or for the related items a Fabric App uses; grant those directly.
 - Dashboards and scorecards cannot be included.
-- Not supported yet: report toolbar comments, SSO for custom visuals, audience tabs and Fabric items on mobile.
+- Not supported: report toolbar comments, SSO for custom visuals, and email subscriptions for paginated reports. An org app can have up to 25 audiences.
 - Audiences exist only in new org apps and are child items (`OrgAppAudience`).

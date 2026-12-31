@@ -8,8 +8,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works
 tools:
   te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 skills: [semantic-models/semantic-model]
 ---
@@ -26,7 +26,7 @@ composite:
   OneLake: can mix Import tables (and DirectQuery over XMLA)
   SQL: no mixing storage modes in the model
 calculated columns and tables over Direct Lake columns:
-  OneLake: calculated columns supported, user context only (preview)
+  OneLake: calculated columns supported, user context only; calculated tables that reference Direct Lake columns are in preview
   SQL: not supported; calculation groups, what-if and field parameters are allowed
 row security:
   OneLake: SQL-endpoint RLS is not applied; use semantic model RLS with a fixed identity cloud connection

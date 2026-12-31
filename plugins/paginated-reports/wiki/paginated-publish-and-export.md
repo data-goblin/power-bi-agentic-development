@@ -9,8 +9,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/rest/api/fabric/articles/item-management/definitions/paginatedreport-definition
   - url: https://learn.microsoft.com/en-us/rest/api/fabric/paginatedreport/items/create-paginated-report
   - url: https://learn.microsoft.com/en-us/rest/api/power-bi/reports/export-to-file-in-group
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [paginated-reports/paginated-report]
 ---
@@ -31,8 +31,8 @@ datasetDisplayName: must end in .rdl
 nameConflict: Abort or Overwrite only; Overwrite on a report that does not exist returns 404 and Abort on an existing name errors, so the script detects which one applies
 size: 20 MB maximum per .rdl; larger files usually carry big embedded images, so use external images or shrink them
 completion: asynchronous; poll the import until Succeeded or Failed
-after_publish: Azure SQL needs its authentication type set in workspace settings; on-premises sources need a gateway bound; a PBIDATASET source with ClaimsToken needs nothing
-capacity: the workspace must be on Premium, Embedded or Fabric capacity; shared capacity accepts the upload and does not render the report
+after_publish: Azure SQL needs its authentication type and credentials set in the report's data source settings (More options, Manage); on-premises sources need a gateway bound; a PBIDATASET source with ClaimsToken needs nothing
+capacity: people with Pro or PPU can view the report in a workspace on shared capacity; people with a free license need Fabric F64 or higher or Premium P1 or higher; the export API below needs Premium, Embedded or Fabric capacity
 ```
 
 ## Export ([export-to-file](https://learn.microsoft.com/en-us/rest/api/power-bi/reports/export-to-file-in-group))

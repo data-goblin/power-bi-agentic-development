@@ -83,3 +83,17 @@ One line per check: `YYYY-MM-DD <page> <what was checked against what>`.
 2026-11-23 plugins/etl/wiki/livy-api.md fab commands checked against 1.9.0 help; tools bumped to fab 1.9.0
 2026-12-31 plugins/pbi-desktop/wiki/desktop-bridge.md setting location, default, registry policy and one-operation limit checked on the Learn bridge overview
 2026-12-31 plugins/reports/wiki/pbir-desktop-bridge.md setting location and default checked on the Learn bridge overview
+2026-12-31 plugins/fabric-cli/wiki/dataflows.md service principal refresh and definition parts checked on the Learn dataflow and service principal pages
+2026-12-31 plugins/semantic-models/wiki/direct-lake.md calculated columns and calculated tables checked on the Learn overview
+2026-12-31 plugins/pbi-desktop/wiki/tom-gotchas.md client library versions checked on Learn and NuGet
+2026-12-31 plugins/reports/wiki/report-custom-visual-choice.md tenant setting names and AppSource updates checked on the Fabric admin page
+2026-12-31 plugins/reports/wiki/report-tables-and-matrices.md column width options checked on the Learn table and matrix pages and in pbir schema describe
+2026-12-31 plugins/paginated-reports/wiki/paginated-publish-and-export.md capacity, license and Azure SQL sign-in checked on the Learn FAQ and data sources pages
+2026-12-31 plugins/custom-visuals/wiki/script-visual-dataset-and-limits.md viewer license checked on the Learn R visuals page
+2026-12-31 plugins/reports/wiki/report-kpi-cards.md card trend chart checked on the Learn card page
+2026-12-31 plugins/reports/wiki/report-theme-cascade.md theme update step checked on the Learn report themes page
+2026-12-31 plugins/fabric-cli/wiki/org-apps.md limits checked on the Learn org apps page
+2026-12-31 plugins/paginated-reports/wiki/pbidataset-connection-and-fields.md time limits checked on the Learn FAQ and data sources pages
+2026-12-31 plugins/fabric-cli/wiki/tags.md permission to apply tags checked on the Learn tags overview
+2026-12-31 plugins/custom-visuals/wiki/svg-measure-wiring-by-visual.md SVG image steps checked on the Learn card page
+2026-12-31 plugins/fabric-cli/wiki/workspaces.md default Spark runtime checked on the Learn Runtime 2.0 page

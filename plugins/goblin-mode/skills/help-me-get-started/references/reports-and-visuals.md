@@ -67,7 +67,7 @@ Use `pbir dax measures add` for a report-level measure. Only install model UDF p
 
 The publishing and rendering scripts need `curl`, `jq`, `python3` and an authenticated Azure CLI. Use `az account show` to confirm the account without printing an access token.
 
-Publishing and rendering need a workspace on Premium, Embedded, or Fabric capacity; shared capacity accepts the upload but will not render, and PPU export-to-file is rate-limited to about one request per five minutes.
+The export script needs a workspace on Premium, Embedded, or Fabric capacity, and PPU export-to-file is rate-limited to about one request per five minutes. On shared capacity you can publish a report, and people with Pro or PPU can view it in the service.
 
 Two optional local tools:
 

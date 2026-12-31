@@ -36,7 +36,7 @@ Change the model with te or TOM, change visuals with `pbir-cli` (never patch rep
 
 ## Gotchas
 
-- TOM packages: `Microsoft.AnalysisServices.retail.amd64` is frozen at 19.84.1; use `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` (19.120.1) for functions, calendars and compatibility level 1702
+- TOM packages: `Microsoft.AnalysisServices.retail.amd64` is frozen at 19.84.1; use `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` (19.120.4) for functions, calendars and compatibility level 1702
 - A table made through TOM needs explicit `DataColumn` objects with `SourceColumn`; a relationship to a table added in the same script needs the column object and one `SaveChanges()`
 - Filter the hidden `RowNumberColumn` out of column lists
 - `VertiPaqSEQueryCacheMatch` accepts only TextData and EventClass columns

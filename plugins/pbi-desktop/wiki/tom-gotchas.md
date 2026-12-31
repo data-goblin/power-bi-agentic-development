@@ -8,8 +8,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/analysis-services/client-libraries
 tools:
   te: 0.8.1.1
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 skills: [pbi-desktop/connect-pbid]
 ---
@@ -21,7 +21,7 @@ For ordinary CRUD, prefer `te --local` (Windows): `te add`, `te set`, `te valida
 ## Packages
 
 - `Microsoft.AnalysisServices.retail.amd64` and `...AdomdClient.retail.amd64` stopped at 19.84.1 (DLLs under `lib\net45`). They lack types for newer metadata (`Function`, calendars) and compatibility level 1702
-- `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` are current (19.120.1 checked 2026-11-23): `lib\net472` for Windows PowerShell 5.1, `lib\net8.0` for PowerShell 7. The Tabular package depends on Microsoft.Identity.Client; install with `nuget install <id> -OutputDirectory <dir>` so dependencies land beside it
+- `Microsoft.AnalysisServices` and `Microsoft.AnalysisServices.AdomdClient` are current (19.120.4 checked 2026-12-31): `lib\net472` for Windows PowerShell 5.1, `lib\net8.0` for PowerShell 7. The Tabular package depends on Microsoft.Identity.Client; install with `nuget install <id> -OutputDirectory <dir>` so dependencies land beside it
 
 ## Model behaviour
 

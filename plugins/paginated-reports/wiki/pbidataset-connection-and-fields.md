@@ -7,8 +7,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-data-sources
   - url: https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-faq
   - url: https://github.com/PowerBiDevCamp/App-Owns-Data-Starter-Kit
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 90
 verified_by:
   - python3 plugins/paginated-reports/skills/paginated-report/scripts/validate_rdl.py plugins/paginated-reports/skills/paginated-report/assets/semantic-model-starter.rdl
@@ -62,4 +62,4 @@ multi_value: needs RSCustomDaxFilter(@param, EqualToCondition, [Table].[Column],
 
 ## Timeouts
 
-Learn's [FAQ](https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-faq) says an embedded dataset's `Timeout` defaults to 600 seconds and can be raised to 2147483646 in Dataset Properties.
+Learn's [FAQ](https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-faq) says an embedded dataset's `Timeout` defaults to 600 seconds and can be raised to 2147483646 in Dataset Properties. A query against a DirectQuery semantic model still stops after 10 minutes; use the XMLA endpoint for longer queries ([data sources](https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-data-sources)).

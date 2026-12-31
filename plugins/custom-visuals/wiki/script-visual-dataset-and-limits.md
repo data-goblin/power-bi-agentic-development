@@ -7,8 +7,8 @@ sources:
   - url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-python-visuals
   - url: https://learn.microsoft.com/en-us/power-bi/visuals/service-r-visuals
   - url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-r-visuals
-last_updated: 2026-11-23
-last_verified: 2026-11-23
+last_updated: 2026-12-31
+last_verified: 2026-12-31
 review_cadence_days: 60
 verified_by:
   - pbir visuals bind --help
@@ -51,4 +51,4 @@ Desktop figures (5 minute timeout, R 2 MB output) are from the Learn Desktop pag
 - Cross-filtering from the visual and tooltips (the image is static); the visual does respond to filters and highlighting
 - Publish to web; app-owns-data embedding (support ended May 2026 per Learn)
 - Fields from unrelated tables (Desktop raises an error, like any visual)
-- Viewers outside Premium or Fabric capacity unless the author has Pro or PPU; the service needs a Fabric-enabled region
+- Viewers with a free license, unless the workspace is on Premium or on Fabric F64 or higher; other viewers need Pro or PPU; the service needs a Fabric-enabled region
