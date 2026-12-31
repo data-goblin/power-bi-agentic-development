@@ -23,6 +23,7 @@ targets = [
     marketplace,
     *sorted(root.glob("plugins/*/.claude-plugin/plugin.json")),
     *sorted(root.glob("plugins/*/.github/plugin/plugin.json")),
+    *sorted(root.glob("plugins/*/.codex-plugin/plugin.json")),
 ]
 readme = root / "README.md"
 writes: dict[pathlib.Path, str] = {}

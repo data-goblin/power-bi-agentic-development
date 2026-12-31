@@ -9,6 +9,7 @@ Instructions for agents working in this repository. Contributors also read [CONT
 plugins/<plugin>/
   .claude-plugin/plugin.json      Claude Code manifest (version moves in lockstep with the marketplace)
   .github/plugin/plugin.json      Copilot CLI manifest, where present (Copilot reads it first)
+  .codex-plugin/plugin.json       Codex manifest, for plugins whose hooks.json has `modules` (Codex reads it first and rejects that key)
   skills/<skill>/SKILL.md         one skill; reference files one level deep under references/
   agents/, commands/, hooks/      subagents, slash commands, hooks
 release-notes/v<version>.md       notes of the current release; older ones in release-notes/previous-releases/

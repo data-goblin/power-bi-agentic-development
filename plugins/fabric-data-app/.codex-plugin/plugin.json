@@ -1,0 +1,21 @@
+{
+  "name": "fabric-data-app",
+  "version": "0.27.3",
+  "description": "A Fabric data app pane that follows the rayfin CLI: browse every Fabric App under your working directory with its data sources and files, and see what Claude reads, deploys or changes.",
+  "author": {
+    "name": "Kurt Buhler",
+    "url": "https://data-goblins.com"
+  },
+  "homepage": "https://data-goblins.com",
+  "repository": "https://github.com/data-goblin/power-bi-agentic-development",
+  "license": "GPL-3.0",
+  "keywords": [
+    "microsoft-fabric",
+    "fabric-apps",
+    "rayfin",
+    "data-app",
+    "mod",
+    "pane"
+  ],
+  "hooks": {}
+}

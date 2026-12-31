@@ -22,4 +22,6 @@ fontHint:    on | off; a one-time hint about the fonts when icons fall back to p
 
 A `PreToolUse` hook on `Write` and `Edit` of files under `*.Report/definition/` and `*.Report/StaticResources/`. It adds context telling the model to change the report with `pbir`, and to report an operation that `pbir` does not support instead of editing the JSON by hand. It speaks once per session (on every edit when the payload has no session id) and never blocks. When `pbir` is not on `PATH` it does nothing; the `pbip` plugin's hooks report the missing tool.
 
+Codex rejects a `hooks.json` with a `modules` key, so `../.codex-plugin/plugin.json` points it at `codex-hooks.json`, which runs the same script on `apply_patch`. The script then reads the file paths from the patch. The report pane does not appear in Codex.
+
 PBIR structure checks after an edit belong to the `pbip` plugin's hooks.

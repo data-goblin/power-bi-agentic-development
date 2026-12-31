@@ -2,11 +2,9 @@
 INPUT=$(cat 2>/dev/null)
 field() { printf '%s' "$INPUT" | sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\\($2\\)\".*/\\1/p" | head -n 1; }
 
-FILE=$(field file_path '[^"]*')
-case "${FILE//\\\\//}" in
-    *.Report/definition/*.json | *.Report/StaticResources/*.json) ;;
-    *) exit 0 ;;
-esac
+FILES=$(field file_path '[^"]*')
+[[ -n "$FILES" ]] || FILES=$(printf '%s' "$INPUT" | grep -oE '\*\*\* (Add|Update|Delete) File: ([^"\\]|\\\\)*')
+printf '%s\n' "${FILES//\\\\//}" | grep -qE '\.Report/(definition|StaticResources)/.*\.json[[:space:]]*$' || exit 0
 command -v pbir >/dev/null 2>&1 || exit 0
 
 SID=$(field session_id '[A-Za-z0-9_-]\{1,\}')
